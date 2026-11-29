@@ -36,7 +36,9 @@ test('admin manages a topic and guests see only the published page-specific answ
       await page.locator('input[name="password"]').fill(password);
       await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
       await expect(page).toHaveURL(/\/admin\/?$/);
-      await page.goto('/admin/collections/support-topics/create');
+      await expect(page.locator('#card-support-topics')).toBeVisible();
+      await page.locator('#card-support-topics a[href$="/create"]').click();
+      await expect(page).toHaveURL(/\/admin\/collections\/support-topics\/create$/);
       await page.locator('#field-title').fill(title);
       await page.locator('#field-page').getByRole('combobox').click();
       await page.getByRole('option', { name: 'Buchung', exact: true }).click();
