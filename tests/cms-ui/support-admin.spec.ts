@@ -22,7 +22,7 @@ test('admin manages a topic and guests see only the published page-specific answ
   const { CMS_TEST_EMAIL: email, CMS_TEST_PASSWORD: password, CMS_TEST_PREFIX: prefix } = process.env;
   if (!email || !password || !prefix) throw new Error('Run through pnpm test:cms:ui with an isolated test database.');
   const title = `${prefix} ${testInfo.project.name}`;
-  const question = 'Synthetische Testfrage – keine Gästeinformation?';
+  const question = `${title}: Synthetische Testfrage – keine Gästeinformation?`;
   const answer = 'Nur ein Entwicklungstest. Keine freigegebene Gästeinformation. '.repeat(35).trim();
   const revisedAnswer = 'Geänderte Testantwort – keine Gästeinformation.';
   const guestContext = await browser.newContext({ baseURL: 'http://127.0.0.1:5144',
@@ -97,13 +97,14 @@ test('admin manages a topic and guests see only the published page-specific answ
       await expect(guest).toHaveURL(/\/kontakt$/);
       await expect(guest.getByRole('dialog')).toHaveCount(0);
       await guest.goto('/faq');
-      await guest.locator('main summary', { hasText: question }).click();
-      await expect(guest.locator('main').getByText(revisedAnswer, { exact: true })).toBeVisible();
+      const faq = guest.locator('main details').filter({ has: guest.locator('summary', { hasText: question }) });
+      await faq.locator('summary').click();
+      await expect(faq.getByText(revisedAnswer, { exact: true })).toBeVisible();
     });
 
     await test.step('Remove an individual question without deleting the topic', async () => {
       await page.locator('#field-questions .array-actions__button').nth(1).click();
-      await page.locator('.array-actions__remove').click();
+      await page.locator('.array-actions__remove:visible').click();
       await expect(page.locator('#field-questions__1__question')).toHaveCount(0);
       await save(page);
       const help = await openHelp(guest, '/buchen');
