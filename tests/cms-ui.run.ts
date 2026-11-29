@@ -18,6 +18,7 @@ const password = randomBytes(24).toString('base64url');
 const { default: config } = await import('../src/payload.config.ts');
 const payload = await getPayload({ config });
 let adminId: number | undefined;
+let browserExitCode = 1;
 try {
   await payload.db.migrate();
   const admin = await payload.create({ collection: 'admins', data: { email, password },
@@ -29,7 +30,7 @@ try {
     env: { ...process.env, CMS_TEST_EMAIL: email, CMS_TEST_PASSWORD: password, CMS_TEST_PREFIX: prefix },
     stdio: 'inherit',
   });
-  process.exitCode = await new Promise<number>((resolve, reject) => {
+  browserExitCode = await new Promise<number>((resolve, reject) => {
     child.once('error', reject);
     child.once('exit', code => resolve(code ?? 1));
   });
@@ -40,3 +41,6 @@ try {
   if (adminId) await payload.delete({ collection: 'admins', id: adminId, overrideAccess: true });
   await payload.destroy();
 }
+// `payload run` exits with 0 after a resolved import, ignoring process.exitCode.
+// Throw only after cleanup so failed browser tests also fail the CI job.
+if (browserExitCode !== 0) throw new Error(`CMS browser tests failed (exit ${browserExitCode}).`);
