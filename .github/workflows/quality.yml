@@ -48,7 +48,7 @@ jobs:
             exit 1
           fi
           cat "$probe_log"
-          rg --fixed-strings 'CMS browser tests failed (exit 1).' "$probe_log"
+          grep -F 'CMS browser tests failed (exit 1).' "$probe_log"
         env:
           TEST_DATABASE_URL: postgresql://review:isolated-ci-only@127.0.0.1:5432/support_review_test
       - run: pnpm test:cms:ui
