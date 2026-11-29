@@ -1,62 +1,67 @@
 # Test plan and evidence
 
-## Latest review: 2026-11-23
+Review date: 2026-11-29. See QUALITY_REVIEW.md for scores and release boundaries.
 
-See QUALITY_REVIEW.md for task-specific scores and release blockers.
+## Verified remote execution
+
+[CI run 46306534838](https://github.com/tannaz-sh/Vacation-Apartment-Booking-Website/actions/runs/46306534838),
+commit `568ef11b2abb2249729f20b399790ee9018efc29`:
 
 | Check | Actual result |
 | --- | --- |
-| Frozen dependency install, typecheck, lint, production build | Passed |
-| Domain tests (`pnpm test`) | 8 passed |
-| Real isolated PostgreSQL + built HTTP CMS (`pnpm test:cms`) | 37 assertions passed |
-| HTTP-only Playwright selection | 21 passed (7 scenarios × 3 project names, not device UI tests) |
-| Cloud Browser Smoobu search | Form loaded and searched for 23–24 November 2026 / one guest within own page; no availability found, no booking or charge submitted |
-| Cloud Browser support panel | Empty state, topic/answer expansion, draft exclusion, page scope, focus/Escape and contact link verified |
-| Admin page rendering | Authenticated dashboard/list/create/edit output and anonymous redirection pass HTTP checks; interactive form editing remains unverified |
-| Full automated UI/mobile/tablet suite | Blocked by Chromium socket EPERM; not reported as passed |
-| New CMS UI suite setup/discovery (`pnpm test:cms:ui -- --list`) | Passed: real migration, disposable admin, 3 device-project cases and cleanup; browser assertions have not run |
+| Frozen install, typecheck, lint, production build | Passed |
+| Domain tests | 8 passed |
+| Real PostgreSQL/Payload/HTTP checks | 37 assertions passed |
+| Public Playwright suite | 51 passed: 30 browser + 21 HTTP executions |
+| Deliberate CMS child-failure probe | Passed: actual failing child yields nonzero runner exit after cleanup |
+| Authenticated admin lifecycle | 3 passed: desktop, tablet and mobile Chromium configurations |
 
-Run CMS checks only after a production build and only with a dedicated local
-`support_review_test` database. The suite runs migrations, creates synthetic
-records, verifies local/API access and cookie auth/CSRF, and cleans up its records.
-Do not use a customer database. CI now provisions disposable PostgreSQL.
+Dashboard entry via the support card passes in all three admin cases.
+The missing-component warning is absent from the final logs. Local typecheck,
+lint and production build also passed after generating the import map.
 
-Run `TEST_DATABASE_URL=.../support_review_test pnpm test:cms:ui` for actual
-admin-form tests across desktop, tablet and mobile. The runner creates a unique
-synthetic administrator, passes temporary credentials only in the child process
-environment and removes its own test records afterward. Tracing/video are off;
-no auth state file is saved. All topic and question mutations use the real UI.
-Tests verify draft privacy, publication, edits, individual-question removal,
-unpublication/deletion, page scope, FAQ reuse and long-answer panel bounds.
+Each admin workflow logs in, creates a private draft, publishes, verifies guest
+visibility by page and section label, expands a long answer, checks panel bounds
+and keyboard focus, edits a draft without changing the public version, republishes,
+adds/removes individual questions, checks FAQ reuse and contact navigation,
+unpublishes, then deletes through the real admin controls. Every workflow starts through the actual dashboard card and its create link.
 
-HTTP selection used:
-`pnpm exec playwright test --grep 'contact rejects|contact accepts|contact API|all public routes|unconfigured CMS'`
+## Reproduce
 
-New browser tests cover support keyboard/focus behavior, narrow panel bounds,
-widget load/failure with a deterministic script harness and no top-level redirect.
-The script harness is not proof of provider behavior. Initial real provider load
-was separately checked manually. The complete automated suite still needs a
-browser-capable runner. Never disable isolation to manufacture a passing run.
+Use the locked Node/pnpm versions from package.json. Run frozen install,
+`pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `pnpm test:cms`,
+`pnpm exec playwright install --with-deps chromium`, `pnpm test:e2e` and
+`pnpm test:cms:ui`. CMS commands require TEST_DATABASE_URL pointing at a local,
+isolated database named exactly `support_review_test`; never use customer data.
+The workflow provisions disposable PostgreSQL and supplies this setting.
 
-The 23 November continuation reran a targeted UI case after the environment
-restart; Chromium still failed before application assertions (socket EPERM).
-Extended CMS checks additionally cover protected page rendering, anonymous
-administrator/version/draft access and unauthenticated HTTP edits/deletes. Tests
-account for Next streamed redirects and browser Fetch Metadata on navigation;
-no application access controls were weakened to make them pass.
+The CMS UI runner creates unique synthetic credentials and records, passes the
+credentials only in the child environment and cleans up its data in finally.
+Auth traces, video and persisted session files are disabled. Failure screenshots
+are CI artifacts with seven-day retention. The failure probe runs the real runner
+with a deliberately nonexistent Playwright project and asserts its diagnostic.
 
-## Release-required acceptance still open
+## Why earlier runs do not establish success
 
-Authenticated admin visual create/edit/publish/delete, narrow-screen UI and final
-artwork, full apartment/media CMS, reset email and backups/restore, real contact
-delivery/abuse controls, Smoobu inventory/date/rate/minimum-stay/fee/payment/
-confirmation and later navigation behavior under an approved test procedure.
+- 45354144651: three of 51 public executions failed on unknown routes. Resolved
+  with global German fallback and explicit legal routes.
+- 46293255326: UI logs failed despite a green outer job. The prior Payload CLI
+  wrapper discarded process.exitCode. Its result is explicitly not accepted.
+- 46293768116: failure propagation worked, but its log assertion required an
+  unavailable ripgrep executable. Replaced with grep; subsequent probe passed.
+- 46294003803: all assertions passed; server logs identified missing dashboard
+  component registration, subsequently repaired and covered by the follow-up.
+- 46306534838: complete suite passes with actual dashboard entry and no missing
+  import-map component warning. This is the accepted current result.
 
-## Historical evidence (not a claim about the current branch)
+## Provider and release limits
 
-## Execution record
-Pending dependency installation and local execution. Do not interpret written tests as passed tests. Actual command results will be appended.
+Cloud Browser previously loaded the real Smoobu form and searched 23–24 November
+2026 for one guest inside /buchen. No availability, redirect, booking or charge
+occurred; the provider displayed English. Deterministic widget harness tests do
+not establish provider checkout/payment/confirmation behavior.
 
-2026-11-20 foundation verification: 4/4 domain tests passed; TypeScript passed; ESLint passed without warnings; Next.js production build passed. Playwright against local production output: 18/18 passed in 39.8s across desktop/tablet/mobile Chromium (installed Chrome channel). Development-server runs exposed and fixed contact origin and streamed 404 issues; one cold development navigation remained unstable, so CI/browser suite now uses built production output. Smoobu and CMS authentication/publishing remain unverified.
-
-2026-11-20 screenshot-adapted slice: production build including TypeScript passed; ESLint passed without warnings; 4/4 domain tests passed. Final Playwright run against local production build: 24/24 passed in 1.3m, covering desktop/tablet/mobile, capacity/amenity search, mobile navigation, contact validation and error states, 404, approved FAQ fallback, overflow/keyboard skip link and rental-only text across public routes. A select-label naming issue found by the expanded suite was fixed with explicit aria-labelledby. Desktop/tablet/mobile screenshots inspected; final photography/font fidelity remains pending.
+Device projects emulate Chromium viewports/input. Physical devices and Safari,
+customer-approved visual/content acceptance, live contact delivery, recovery mail,
+backups/restore, full apartment/media CMS and provider transaction acceptance
+remain open. No production-readiness claim follows from these passing tests.

@@ -48,14 +48,12 @@ unfinished. No real reservation or charge was initiated.
 
 ## Verification and delivery
 
-Typecheck, lint, domain tests, production build and isolated PostgreSQL checks
-were executed locally; the exact latest counts are in TEST_PLAN.md. The Cloud
-Browser verified the real initial Smoobu form and support interactions. CLI browser
-launch is blocked by the environment; the full automated UI suite is not claimed
-as passing. Remote CI has not run.
+The authorized `review/quality-gate` branch is published exclusively to
+`tannaz-sh/Vacation-Apartment-Booking-Website` as `pashmak2233`.
+GitHub CI executes real PostgreSQL and Chromium checks. See TEST_PLAN.md for
+verified commit/run links and exact results, and QUALITY_REVIEW.md for scores.
+An explicit negative probe prevents browser failures being reported as success.
 
-The user approved pushing `review/quality-gate` exclusively to
-`tannaz-sh/Vacation-Apartment-Booking-Website` as `pashmak2233` to run remote CI.
-The reviewed changes are committed locally. The remote test branch exists at the
-original baseline; integration writes currently return 403 despite the correct
-user identity. No merge or production deployment is authorized.
+The Cloud Browser separately verified the initial real Smoobu form/search.
+Automated widget harnesses do not validate provider checkout or payments.
+No default-branch merge or production deployment is authorized or performed.

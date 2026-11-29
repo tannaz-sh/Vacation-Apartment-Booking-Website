@@ -28,6 +28,13 @@ account has been created. Do not send credentials in chat or commit them.
    Password-reset delivery is deliberately unavailable until then; it must not
    log reset secrets or pretend to send mail. Agree a secure recovery procedure.
 
+### Developer maintenance
+
+The generated `src/app/(payload)/admin/importMap.ts` registers Payload's dashboard
+components. Its explicit path is configured in payload.config.ts. When changing
+admin components, run `pnpm exec payload generate:importmap` and commit the result
+before building. The UI test enters the support create form from the dashboard.
+
 ### Editing support answers
 
 Open **Support-Themen** and create a topic. Set the title, page, optional page

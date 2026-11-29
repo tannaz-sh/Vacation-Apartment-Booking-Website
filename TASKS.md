@@ -1,6 +1,6 @@
 # Actionable backlog
 
-## Current quality gate (2026-11-23)
+## Current quality gate (2026-11-29)
 
 Latest source of truth: [QUALITY_REVIEW.md](QUALITY_REVIEW.md),
 [TEST_PLAN.md](TEST_PLAN.md) and [WORK_LOG.md](WORK_LOG.md). Older milestones below
@@ -13,11 +13,11 @@ are historical; do not read them as current acceptance or a new delivery promise
 - [x] Verify real PostgreSQL and HTTP auth/CRUD/draft/write/CSRF restrictions (37 checks), including protected admin page output.
 - [x] Verify desktop support interactions with labeled isolated test records.
 - [x] Update setup/configuration/CI and preserve previous contact fixes.
-- [ ] Complete authenticated admin visual editing and full responsive browser suite.
+- [x] Complete real admin form workflows and responsive browser suite in Chromium (desktop/tablet/mobile emulation); final customer design acceptance remains separate.
 - [ ] Configure persistent hosting/database/customer admin and recovery transport.
 - [ ] Obtain approved content, finish broader CMS/mail features and provider acceptance.
 - [x] User approved test-branch push to tannaz-sh/Vacation-Apartment-Booking-Website only (2026-11-23).
-- [ ] Authenticate the write-capable connection as pashmak2233 and run remote CI.
+- [x] Publish the authorized review branch as pashmak2233 and execute real remote CI.
 
 ## Foundation slice
 - [x] Inspect empty workspace and remote; clone; create feature branch.
@@ -29,7 +29,7 @@ are historical; do not read them as current acceptance or a new delivery promise
 - [x] Approved-answer-only FAQ search with unknown-answer fallback.
 - [x] Error/404/loading/empty states and noindex defaults.
 - [x] Foundation typecheck/lint/unit/build and 18 browser checks passed; visual-slice verification follows.
-- [ ] Commit and push feature branch where write access permits.
+- [x] Commit and push the authorized review branch to tannaz-sh.
 
 ## Next: design and CMS (days 1–6)
 - [x] Obtain and inspect user-supplied desktop/mobile screenshots; implement rental-adapted visual direction.
@@ -41,7 +41,8 @@ are historical; do not read them as current acceptance or a new delivery promise
 - [ ] Configure private preview URLs/session, publish invalidation, migrations and backups.
 - [x] Test support anonymous draft/write denial and admin CRUD/publishing with isolated PostgreSQL.
 - [ ] Rehearse database restoration.
-- [ ] CI checks and approved private staging.
+- [x] CI checks with disposable PostgreSQL and Chromium.
+- [ ] Approved persistent private staging.
 
 ## Public pages/content (days 7–13 and 19–22)
 - [ ] Client inventory/count, real photos/rights, galleries, alt/order/featured, amenities/capacity/arrival/rules.
@@ -70,4 +71,4 @@ Target is 30 working days, dependent on access, content and approvals. No schedu
 Final current-slice checks: lint, TypeScript, production build, 4 domain tests and 24 browser tests passed. Local production preview: http://127.0.0.1:3000. Historical result only: current support CMS and initial Smoobu verification are documented above. Actual mail delivery remains unimplemented.
 
 - [x] Local commits saved on feat/rental-foundation; working tree verified clean before delivery notes.
-- [ ] Push blocked by missing CLI GitHub authentication; connector has no push permission. CI workflow is written but has not run remotely.
+- [x] Historical push blocker resolved through authorized GitHub browser access; remote CI executed.

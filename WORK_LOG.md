@@ -1,82 +1,64 @@
 # Current work checkpoint
 
-Updated for the user's Smoobu snippet and support feature request (continued 2026-11-23).
-Repo baseline f5fa3ba, branch review/quality-gate. Feature checkpoint: 4c81e94.
-The user authorized push and CI on 2026-11-23, exclusively to
-tannaz-sh/Vacation-Apartment-Booking-Website as pashmak2233. Never push this
-project to a Thirtyfold repository. No default-branch merge or deployment.
-Connector and Cloud Browser now verify pashmak2233; repository metadata confirms
-push rights. However create_tree and create_blob both return 403 "Resource not
-accessible by integration". The only app installation reported is on pashmak2233,
-not tannaz-sh. CLI has no authentication. The feature commit is not uploaded.
+Updated 2026-11-29. Repository: tannaz-sh/Vacation-Apartment-Booking-Website.
+Remote branch: review/quality-gate. Push authorized as pashmak2233 only.
+Never push this project to Thirtyfold. No default-branch merge or deployment.
 
-The authorized remote review/quality-gate branch was created through GitHub UI
-and verified with ls-remote at baseline f5fa3ba. No source changes were sent.
-The user explicitly approved github.dev/vscode.dev. The correct-branch editor
-now loads at vscode.dev/github/tannaz-sh/Vacation-Apartment-Booking-Website/tree/review/quality-gate.
-It displays: "The extension GitHub Repositories wants to sign in using GitHub."
-Automatic approval review blocked clicking Allow because OAuth permissions are
-not yet established. A manual authentication handoff is required for the user
-to inspect those permissions. No feature files have been uploaded. Do not
-extract browser credentials or bypass this authorization check.
+## Current status
+
+All feature work and fixes are on the authorized remote branch. Connector writes
+returned 403, so the user-authorized GitHub browser workflow was used. No browser
+credentials were extracted. CLI authentication is not required for continuation
+through that existing browser session.
+
+Last fully verified CI: run 46306534838, commit 568ef11.
+Frozen install, types, lint, build, 8 domain tests, 37 real CMS assertions,
+51 public executions and 3 complete admin workflows pass. Read the actual logs:
+an earlier green job concealed failed browser cases until its runner was fixed.
+The deliberate failure-path probe now also passes.
+
+Current remote commit 568ef11 adds the generated dashboard import map and
+requires entering the support create form through the dashboard card.
+CI run 46306534838 passed all checks and all three full admin workflows, including
+dashboard entry. The missing import-map warning is gone. Local types/lint/build
+also pass. The final subsequent commit changes review documentation only.
 
 ## Implemented
 
-- Preserve existing contact parser fixes and regression coverage.
-- Public route group separated from Payload layout/styles, URLs unchanged.
-- Payload/PostgreSQL admins and support topics with drafts/versions, published
-  public reads, admin-only writes, blocked first-register and CLI bootstrap.
-- Floating help icon/panel, topic tiles, question expansion, page/section labels,
-  keyboard handling, honest empty/unavailable states and contact link.
-- Shared published support content on FAQ page. No invented customer policies.
-- Official Smoobu BookingToolIframe initializer using supplied account 1947006;
-  guest-initiated loading, fallback state, no own-site provider link-out.
-- Types, initial migration, setup docs, test/CI updates and configuration example.
+- Official guest-initiated Smoobu initializer for account 1947006 within /buchen.
+- Floating help panel: page scope, section labels, topics, expandable answers,
+  keyboard/focus behavior, long-text layout and contact navigation.
+- Payload/PostgreSQL support topics and administrators, drafts/versions,
+  server-side authorization, no public registration and private CLI bootstrap.
+- Shared published FAQ content; no invented customer policy or generative AI.
+- German global 404 and explicit legal page routes for multiple root layouts.
+- Real database/API/UI tests and reliable CI failure propagation.
 
-## Evidence
+## Investigation and fixes
 
-See QUALITY_REVIEW.md and TEST_PLAN.md. Types/lint/build, 8 domain cases,
-37 real PostgreSQL/HTTP CMS assertions and 21 HTTP scenario executions pass.
-Cloud Browser observed the actual Smoobu form and a no-availability search result
-in place (23–24 November 2026, one guest; English provider UI), plus
-support panel/topic/answer/navigation/keyboard behavior. Temporary support test
-records never represent approved customer content.
+1. Initial CI 45354144651 passed 48/51 public cases and failed three German 404
+   cases. Fixed routing and verified all 51 executions pass.
+2. Run 46293255326 appeared green but its logs contained three failed admin UI
+   cases. Fixed hidden-action selection, device-test data isolation and the
+   Payload CLI exit-code behavior; did not weaken application access controls.
+3. Run 46293768116 proved the failure path but failed because ripgrep was absent
+   from the runner. Used available grep for the diagnostic assertion.
+4. Run 46294003803 passed all tests including all three admin workflows. Logs
+   revealed missing dashboard CollectionCards; follow-up now repairs this and
+   tests the actual dashboard entry path.
+5. Run 46306534838 passed the full suite after that fix. All admin workflows
+   start through the real dashboard card; no missing-component warning remains.
 
-## Latest continuation
+## Remaining work and boundaries
 
-- Verified all uncommitted files survived the environment restart.
-- Added and passed 12 more CMS checks (37 total), including protected admin page
-  output and anonymous account/version/draft access. Streamed redirect assertions
-  and Fetch Metadata headers model documented Next/Payload browser behavior.
-- Retried one CLI UI test; Chromium remains blocked by socket EPERM before tests.
-- Restored the managed preview at http://127.0.0.1:4173/ and left the live booking
-  page open for review. The normal preview is database-unconfigured, so support
-  has an honest empty state and no customer admin login has been provisioned.
-- Temporary UI test records and synthetic admin were removed in the prior cleanup.
-  No live reservations, secrets in Git, commits or pushes were created.
+See QUALITY_REVIEW.md for 2–10 scores and TEST_PLAN.md for exact evidence.
+No customer admin, production database, mail recovery or hosting is provisioned.
+Contact navigation works, but sending remains deliberately unavailable.
+Full apartment/media/page CMS, approved assets/content/legal/FAQ, final design,
+provider checkout/confirmation/QR acceptance and backups remain open.
+No reservation, charge, production deployment or default-branch merge occurred.
 
-## Outstanding
-
-- Full CLI UI suite cannot launch Chromium in this environment (socket EPERM).
-  Do not bypass protections or report unwritten/unrun results as passed.
-- Admin form editing after login and narrow-screen UI acceptance remain open.
-  Backend login/CRUD/authorization is tested, not equivalent to complete UI QA.
-- The new tests/cms-ui suite covers actual admin form mutations and guest
-  visibility for desktop/tablet/mobile. Isolated fixture setup, migration,
-  three-project test discovery and cleanup pass. CI execution remains required.
-- Real deployment database/admin credentials and reset email are not configured.
-- Smoobu full booking/search/payment/confirmation acceptance, language and
-  results-in-new-tab settings need agreed verification; no transaction performed.
-- Full apartment/media CMS, approved content/legal/assets, mail delivery,
-  backups/restore, hosting and client acceptance remain unfinished.
-- The supported preview adapter under ignored `.local/cloud-preview` runs the
-  built Next app. Never include its temporary local database/test setup in Git.
-
-## Continuation
-
-Resume from this checkpoint, inspect git status and current test evidence, and
-preserve all local changes. Use the existing push authorization once correct
-authentication is available; do not request the same approval again.
-No automatic quota-reset continuation is
-scheduled: available automations expose no reliable quota reset event/time.
-Never promise autonomous continuation that is not configured.
+Local Chromium previously failed before assertions because AF_UNIX sockets were
+restricted. GitHub's isolated runner executes the real UI suite successfully.
+Do not bypass local sandbox protections to repeat those tests.
+No automatic quota-reset continuation is scheduled; do not promise one.
