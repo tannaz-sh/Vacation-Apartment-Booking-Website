@@ -29,9 +29,11 @@ test('contact API rejects abuse and never claims delivery',async({request})=>{
  expect((await request.post('/api/kontakt',{data:{...data,message:'x'.repeat(25000)},headers})).status()).toBe(413);
 });
 test('unknown pages and admin have no accidental public access',async({page})=>{
- for(const path of ['/missing','/ferienwohnungen/missing']) {
+ for(const path of ['/missing','/ferienwohnungen/missing','/missing/nested']) {
   const response=await page.goto(path); expect(response?.status()).toBe(404);
+  await expect(page.locator('html')).toHaveAttribute('lang','de');
   await expect(page.getByRole('heading',{name:'Seite nicht gefunden'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Zur Startseite',exact:true})).toBeVisible();
  }
  await page.goto('/admin'); await expect(page.getByRole('heading',{name:'Verwaltung noch nicht eingerichtet'})).toBeVisible();
 });
