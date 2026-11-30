@@ -7,6 +7,9 @@ export const apartmentSchema = z.object({
   capacity: z.number().int().positive(), bedrooms: z.number().int().nonnegative(),
   amenities: z.array(z.string()), smoobuApartmentId: z.string().nullable(),
   status: z.enum(['draft', 'published']), fixture: z.boolean(),
+  gallery: z.array(z.object({ url: z.string(), alt: z.string(), caption: z.string(), credit: z.string() })).optional(),
+  arrival: z.string().optional(), houseRules: z.string().optional(), featured: z.boolean().optional(),
+  seo: z.object({ title: z.string().optional(), description: z.string().optional() }).optional(),
 });
 export type Apartment = z.infer<typeof apartmentSchema>;
 export const contactSchema = z.object({

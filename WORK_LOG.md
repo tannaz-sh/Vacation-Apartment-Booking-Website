@@ -62,3 +62,113 @@ Local Chromium previously failed before assertions because AF_UNIX sockets were
 restricted. GitHub's isolated runner executes the real UI suite successfully.
 Do not bypass local sandbox protections to repeat those tests.
 No automatic quota-reset continuation is scheduled; do not promise one.
+
+
+## 30 November 2026 — content, mail and user-led acceptance
+
+- Added protected apartments/media/pages, safe published rendering, SEO fields,
+  real gallery uploads and revocation, private rights records and delete guards.
+- Added SMTP/HTTPS mail configuration, operator-fixed contact recipient/reply-to,
+  privacy publication prerequisite, durable concurrent quotas and admin recovery.
+- Added Render-compatible host command, health check and private staging guard.
+- Latest lint/type/build passed; 11 unit/config/adapter tests; 37 original and 37
+  new PostgreSQL/Payload/HTTP checks passed on fresh migrated PostgreSQL 17.
+  Email adapters/acceptance are captured; no real messages or transactions sent.
+- Visual/form tests assigned to user. CI browser suites are explicit opt-in;
+  no new automatic browser suite executed. Manual preview has a separate DB/admin.
+- Environment isolates loopback between command sessions. Database and test app
+  run together in one isolated process tree; managed preview owns its own DB.
+- GitHub connector identity confirmed pashmak2233; blob write still returns 403
+  Resource not accessible by integration. No remote publish claimed for this update.
+- Render access, verified sender, customer assets/legal content, actual Smoobu
+  guest/QR/payment acceptance and backups/release remain open.
+
+## 30 November 2026 — manual support save failure
+
+- User reported `Failed to fetch` when saving drafts or publishing support topics.
+  The managed preview was stopped; its previous execution session no longer
+  existed. The browser retained the filled form and logged failed fetch calls.
+  The reason the preview process stopped is not established.
+- The failure recurred on the next user report: preview status was again stopped
+  and the previous command session no longer existed. Restarted and confirmed
+  the managed preview remained running during the active diagnostic turn; user
+  save result is still pending. Render discovery confirms it is not connected.
+- Restarted the supported managed preview without reloading the user's form.
+  A temporary synthetic topic exercised the real multipart HTTP endpoints:
+  login 200, create draft 201, persisted draft verified, publish 200, anonymous
+  published read verified. The synthetic record was removed successfully.
+- No application defect reproduced; no application code changed. Backend saving
+  remains 8/10 pending the user's browser retry. Preview availability is 6/10,
+  still open: a restart is not evidence of reliable long-running hosting.
+- No automatic UI save/publish test, customer content modification, deployment
+  or GitHub push performed for this diagnosis. Existing Render staging remains
+  the pending route for reliable manual acceptance outside this temporary preview.
+
+## 30 November 2026 — supplied image and agent-led tests
+
+- User confirmed that save/publish succeeds, supplied a JPEG for upload testing,
+  and explicitly authorized the agent to perform the remaining tests.
+- Added real multipart HTTP regression coverage for media upload, optimized
+  file/thumbnail decoding, re-read persistence, anonymous denial, image assignment
+  to an apartment draft, publication, actual rendered gallery/caption updates,
+  internal-note redaction, reference deletion guard and approval revocation.
+- Ran against fresh isolated PostgreSQL with TEST_UPLOAD_IMAGE pointing to the
+  supplied local file: 22 new + 37 CMS + 37 content/mail checks passed (96 total).
+  Typecheck and lint for changed tests passed. Generated owned fixture used for
+  public rendering; supplied artwork remained unapproved. Test records removed.
+- Environment restart removed all cloud browser tabs and the login session.
+  Opened the admin login; the secure browserAuth helper returned locator_invalid
+  for both inspected locator representations. No credential values were read,
+  printed or entered via browser tools. Actual browser upload awaits sign-in.
+- Test source and evidence retained locally; no new GitHub push or deployment.
+
+## 30 November 2026 — additional guest browser checks
+
+- Resumed after the user requested autonomous testing. The existing browser tab
+  is logged out; no authenticated session could be reused. Did not enter secrets
+  with ordinary browser tools or bypass CMS authentication.
+- Actual cloud-browser checks passed: homepage navigation to apartment overview,
+  help panel opening and Escape closure, guest filter excluding the saved
+  ten-person apartment for eleven guests, filter reset restoring its detail link,
+  and the detail page displaying the user's saved title/description/amenity and
+  capacity. FAQ and support show their honest empty state; no published FAQ is
+  currently visible in those checked scopes. No answer-selection success claimed.
+- Guest navigation/filter/details: 8/10 for these checks. Interactive admin file
+  selection remains open (6/10) until a signed-in session is available. Previous
+  96 backend checks remain valid; they were not redundantly rerun this turn.
+- Restarted the managed preview after another stopped status. Long-running
+  preview availability remains open. No source behavior or customer data changed.
+
+## 30 November 2026 — isolated recovery rehearsal
+
+- Continued independent work while admin browser authentication remains blocked.
+  Added a guarded recovery fixture and local same-version PostgreSQL harness.
+- Seeded a fresh disposable database with generated admin, FAQ published/draft,
+  apartment/gallery/provider-ID, page and owned generated image records. Stopped
+  all writers and the source cluster, copied the entire cluster plus media, and
+  restored into separate directories. Source paths were renamed out of service.
+- All 15 recovery assertions passed, including original/thumbnail SHA-256 checks,
+  normal Payload password authentication, HTTP session issuance, health, image
+  delivery and rendered gallery. An intentional missing-image probe failed with
+  the expected error and nonzero process status; it produced no success record.
+- Latest measured restore/start/verify/negative-probe time was 2945 ms for the
+  tiny synthetic dataset. This is not a production recovery-time estimate.
+- Initial typecheck found a required fixture order field; added the explicit
+  existing default. Final lint/typecheck passed. No application
+  behavior, customer data, hosted services or authentication controls changed.
+- Local recovery is 9/10; actual Render backup configuration/retention/restore
+  remains 6/10 open. Prior 96 backend checks were not redundantly rerun.
+
+## 30 November 2026 — sequential tested delivery
+
+- User explicitly requested one-item-at-a-time delivery: passing relevant tests,
+  recorded results, authorized review-branch transfer, then the next open item.
+- Confirmed GitHub identity pashmak2233 and repository push permission. The
+  connector still rejects blob creation with `Resource not accessible by
+  integration`; local Git has no usable authentication. The existing GitHub
+  browser session is signed in as pashmak2233 and provides the authorized web
+  editor fallback. Remote baseline is f5c06dc.
+- Preparing the accumulated locally verified CMS/media/mail/recovery work for
+  transfer before starting another feature. Previously recorded test evidence
+  remains unchanged; external email, Render, Smoobu and admin file-chooser
+  acceptance are still open. Transfer and remote CI are not yet claimed here.

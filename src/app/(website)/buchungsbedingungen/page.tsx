@@ -1,6 +1,7 @@
+import { pageMetadata } from '@/lib/content';
 import { LegalNotice } from '@/components/legal-notice';
 
-export const metadata = { title: 'Buchungs- und Stornierungsbedingungen', robots: { index: false, follow: false } };
+export async function generateMetadata() { return { ...await pageMetadata('buchungsbedingungen', 'Buchungs- und Stornierungsbedingungen'), robots: { index: false, follow: false } }; }
 export default function Buchungsbedingungen() {
   return <LegalNotice title="Buchungs- und Stornierungsbedingungen" />;
 }

@@ -5,6 +5,9 @@ import { buildConfig } from 'payload';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { de } from '@payloadcms/translations/languages/de';
 import { Admins, SupportTopics } from './cms/collections.ts';
+import { Apartments, Media, Pages } from './cms/content-collections.ts';
+import sharp from 'sharp';
+import { emailAdapter } from './cms/email.ts';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 export default buildConfig({
@@ -17,12 +20,13 @@ export default buildConfig({
     meta: { titleSuffix: ' | RF Sauerland Verwaltung' } },
   i18n: { supportedLanguages: { de }, fallbackLanguage: 'de' },
   cors: [], csrf: process.env.SITE_URL ? [process.env.SITE_URL] : [],
-  collections: [Admins, SupportTopics],
+  collections: [Admins, SupportTopics, Media, Apartments, Pages],
+  sharp,
+  upload: { limits: { fileSize: 10 * 1024 * 1024 }, abortOnLimit: true },
   db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 5000 },
     push: false, migrationDir: path.resolve(dirname, 'migrations') }),
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   graphQL: { disable: true },
   telemetry: false,
-  email: () => ({ name: 'disabled-until-configured', defaultFromAddress: 'unconfigured@example.invalid',
-    defaultFromName: 'RF Sauerland Immobilien', sendEmail: async () => { throw new Error('Email transport is not configured.'); } }),
+  email: await emailAdapter(),
 });

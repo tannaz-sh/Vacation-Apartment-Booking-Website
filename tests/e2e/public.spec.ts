@@ -18,7 +18,7 @@ test('contact browser validation and honest unavailable state',async({page})=>{
  await page.getByLabel('Name',{exact:true}).fill('Test Guest'); await page.getByLabel('E-Mail',{exact:true}).fill('guest@example.test');
  await page.getByLabel('Nachricht',{exact:true}).fill('This is a development test.');
  await page.getByRole('checkbox').check(); await page.getByRole('button',{name:'Nachricht senden'}).click();
- await expect(page.getByRole('status')).toContainText('nicht gesendet');
+ await expect(page.getByRole('status')).toContainText('Bitte versuchen Sie es später erneut.');
 });
 test('contact API rejects abuse and never claims delivery',async({request})=>{
  const headers={origin:'http://127.0.0.1:3000'};

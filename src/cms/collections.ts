@@ -1,15 +1,29 @@
 import { APIError, type CollectionConfig } from 'payload';
 import { isAdmin, publishedOrAdmin } from './access.ts';
 import { supportPages } from '../lib/support.ts';
+import { consumeMailQuota } from '../lib/mail-quota.ts';
+import { mailConfigured } from '../lib/mail-settings.ts';
 
 export const Admins: CollectionConfig = {
   slug: 'admins', labels: { singular: 'Administrator', plural: 'Administratoren' },
   admin: { useAsTitle: 'email' },
   auth: { tokenExpiration: 7200, maxLoginAttempts: 5, lockTime: 600000,
+    forgotPassword: { expiration: 1800000, minRequestInterval: 60000 },
     cookies: { sameSite: 'Strict', secure: process.env.SITE_URL?.startsWith('https://') ?? false } },
   access: { admin: ({ req }) => req.user?.collection === 'admins', create: isAdmin, read: isAdmin,
     update: isAdmin, delete: isAdmin },
-  hooks: { beforeChange: [({ operation, req, data }) => {
+  hooks: { beforeOperation: [async ({ operation, args, req }) => {
+    if (operation === 'forgotPassword') {
+      if (!mailConfigured()) throw new APIError('Passwort-Wiederherstellung ist noch nicht eingerichtet.', 503);
+      const email = 'data' in args && args.data && 'email' in args.data ? String(args.data.email) : '';
+      if (email.length > 254 || !await consumeMailQuota(req.payload.db.pool, 'recovery', email, process.env.PAYLOAD_SECRET || '')) {
+        throw new APIError('Bitte versuchen Sie es später erneut.', 429);
+      }
+    }
+  }], beforeChange: [({ operation, req, data }) => {
+    if (data.password && (typeof data.password !== 'string' || data.password.length < 14)) {
+      throw new APIError('Das Passwort muss mindestens 14 Zeichen lang sein.', 400);
+    }
     // Payload's first-register route bypasses create access. Block it here too.
     if (operation === 'create' && req.user?.collection !== 'admins' && req.context.bootstrapAdmin !== true) {
       throw new APIError('Öffentliche Registrierung ist nicht erlaubt.', 403);

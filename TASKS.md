@@ -1,5 +1,20 @@
 # Actionable backlog
 
+## Update — 30 November 2026
+
+- [x] Apartment, image and page collections with protected editing and draft isolation.
+- [x] Published listings/details/galleries and approved page/legal content rendering.
+- [x] Configurable contact/recovery transport, shared quotas and backend tests.
+- [x] Render host command, health endpoint and private staging access preparation.
+- [x] Isolated migrations and 74 backend assertions; 11 unit/config/adapter tests; build/typecheck/lint.
+- [ ] User browser acceptance using MANUAL_ACCEPTANCE.md (browser CI now opt-in).
+- [ ] Inspect existing Render service; configure persistent database/media/admin.
+- [ ] Configure approved sender and verify real inbox delivery and recovery.
+- [ ] Approved content; Smoobu/guest/QR and final release acceptance.
+
+Older implementation entries below are superseded where applicable. Hosting,
+customer assets and external acceptance are not completed by isolated tests.
+
 ## Current quality gate (2026-11-29)
 
 Latest source of truth: [QUALITY_REVIEW.md](QUALITY_REVIEW.md),

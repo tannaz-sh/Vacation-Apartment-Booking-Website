@@ -1,5 +1,33 @@
 # Quality review and release plan
 
+## Update — 30 November 2026
+
+The user confirmed save/publish in the preview, then authorized the agent to
+perform the remaining tests. No new completed browser suite is claimed. Eleven
+domain/configuration/mail-adapter tests passed earlier. An isolated PostgreSQL 17
+database now passed migrations, 37 CMS/HTTP checks, 37 content/mail checks and
+22 multipart media/relationship/rendering checks (96 total). The new media checks
+used the supplied JPEG for private upload and an owned generated fixture for
+publication. Latest test lint/typecheck pass; the earlier production build passed.
+Transport is intercepted: this is not real external mail delivery.
+
+| New work | Score | Evidence and remaining boundary |
+| --- | --- | --- |
+| Apartment/page editing and publication | 8/10 | User confirmed preview save/publish; HTTP tests additionally verify saved image assignments and edited captions; full page acceptance remains pending |
+| Media uploads and release controls | 9/10 | Supplied JPEG passes real multipart upload, decoding and thumbnail checks; relationship persistence, public rendering and access controls pass; interactive file chooser still pending |
+| Contact and recovery backend | 8/10 | Fixed recipient/sender, reply-to, privacy prerequisite, atomic concurrent quotas, rejection handling and single-use recovery token |
+| Actual email delivery | 6/10 — open | SMTP/HTTPS adapters added; approved sender/account and real inbox delivery still required |
+| Render preparation and staging protection | 7/10 — open | Host command, health endpoint, private staging access and guide; actual Render service not yet inspected/deployed |
+| Visual/form acceptance | 6/10 — open | Agent now authorized; environment restart removed browser login. Secure login helper could not bind fields; manual sign-in needed for actual file-chooser test |
+| Temporary preview reliability | 6/10 — open | Repeated stopped sessions observed; restarts restore API but do not establish long-running availability |
+| Isolated database/media recovery rehearsal | 9/10 | 15 assertions pass after full stopped-cluster/media restore with original paths unavailable; missing-media probe correctly fails |
+| Provider backup operations | 6/10 — open | Local rehearsal does not verify Render backup jobs, encryption, retention, offsite storage or restore procedures |
+
+Temporary preview uses an isolated local database/admin, not the permanent Render
+setup. Customer content, actual Smoobu acceptance, guest account/QR functionality
+and production recovery/release remain open. Older tables below are historical
+where this update supersedes them.
+
 Review date: 2026-11-29. Baseline `f5fa3ba`; remote branch `review/quality-gate`.
 Authorized destination: `tannaz-sh/Vacation-Apartment-Booking-Website`, identity
 `pashmak2233`. No default-branch merge, production deployment or live reservation.

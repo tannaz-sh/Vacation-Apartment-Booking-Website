@@ -3,6 +3,8 @@ import { randomBytes } from 'node:crypto';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { getPayload } from 'payload';
+import { checkContent } from './content.integration.ts';
+import { checkMediaHTTP } from './media-http.integration.ts';
 
 // Explicit isolated database only. Never run this against a customer database.
 const raw = process.env.TEST_DATABASE_URL;
@@ -110,6 +112,8 @@ try {
   await payload.delete({ collection: 'support-topics', id: topic.id, overrideAccess: false, user: auth });
   topicId = undefined;
   verify((await payload.find({ collection: 'support-topics', where: { id: { equals: topic.id } }, overrideAccess: false, user: null })).docs.length === 0);
+  await checkContent(payload, auth, origin);
+  await checkMediaHTTP(payload, origin, cookie);
   console.log(`CMS integration: ${assertions} checks passed (real PostgreSQL, Payload auth, draft/read/write/delete restrictions).`);
 } finally {
   if (server && server.exitCode === null) {

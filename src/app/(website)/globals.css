@@ -19,3 +19,5 @@
 .support-footer{padding:14px 20px;border-top:1px solid var(--line);background:var(--paper)}.support-footer p{font-size:.875rem;margin:0 0 2px}.support-footer a{font-size:1rem}
 .booking-embed{margin-block:28px}.booking-frame-container iframe{width:100%;border:0;min-height:600px}.booking-embed .status-panel p:last-child{margin-top:16px}
 @media(max-width:400px){.support-widget{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}.support-panel{width:calc(100vw - 24px)}.support-header,.support-content{padding:16px}}
+
+.preserve-lines{white-space:pre-line;overflow-wrap:anywhere}.content-image{width:100%;height:auto;border-radius:12px;object-fit:cover}.apartment-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.5rem}.apartment-gallery figure,.editorial-content figure{margin:1rem 0}.editorial-content section{margin-block:2rem}figcaption{font-size:.875rem;color:var(--muted,#58665b);margin-top:.5rem}

@@ -1,10 +1,26 @@
 # Administrator guide
 
-## Implemented: support content
+## Current administration
 
-The website now includes Payload administration at `/admin` for support topics
-and administrator accounts. This is **not** an apartment/media CMS or a booking
-administration system. Reservations and payments remain in Smoobu.
+Payload administration at `/admin` includes support topics, administrator
+accounts, apartments, images and page texts. Reservations, prices, availability
+and payments remain in Smoobu.
+
+Apartment and page drafts stay private; publish only approved information. The
+apartment slug creates its public detail URL without rebuilding. Gallery order
+is editable; only approved images are displayed. Supply descriptive alt text and
+an internal rights note before approving an image. Remove references before
+deleting an image. Unapproving an image denies public file access immediately.
+
+Page entries cover home, About, contact information and legal notices; they have
+drafts, sections and SEO fields. Text is rendered safely without executing HTML.
+Do not invent legal text or policy; obtain the operator's approved copy.
+
+Mail now supports configured SMTP or Resend. Set an approved sender and inbox in
+the hosting secret store. Contact additionally requires `CONTACT_ENABLED=true`
+and a published privacy page. Admin recovery uses a 30-minute single-use token,
+request throttling and the same transport. No email leaves the local preview.
+See RENDER_SETUP.md and MANUAL_ACCEPTANCE.md for hosting and user checks.
 
 The preview disables administration until PostgreSQL and a persistent
 `PAYLOAD_SECRET` (at least 32 characters) are configured. No customer administrator
