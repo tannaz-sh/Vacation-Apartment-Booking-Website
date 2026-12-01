@@ -18,6 +18,14 @@ continues to apply; no default-branch merge or production release is authorized.
 
 ## Implementation sequence
 
+Latest delivery gate passed: `b324623` / Quality run `46561283463` (11 unit tests,
+99 backend assertions, lint/typecheck/build). Browser suites were skipped by
+the optional workflow condition and must not be reported as passing this run.
+Per the user's 1 December instruction, keep the remaining interactive upload
+acceptance to one image and one select/preview/save/reopen workflow. Reuse the
+already verified backend evidence; do not repeat it or infer batch-upload
+support from a single-file test. Admin browser sign-in remains a prerequisite.
+
 1. Complete protected apartment, media and page content editing and published-only
    public rendering. Preserve the existing visual direction and Smoobu pricing.
 2. Implement configurable contact mail and administrator password recovery with

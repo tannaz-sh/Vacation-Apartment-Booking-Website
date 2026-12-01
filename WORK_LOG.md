@@ -191,3 +191,22 @@ No automatic quota-reset continuation is scheduled; do not promise one.
   then supplied JPEG plus generated small image. Lint/typecheck and whitespace
   checks passed. Fixture correction is 9/10 locally; remote verification follows
   publication. All external acceptance gaps remain open, not upgraded by this fix.
+
+## 1 December 2026 — verified delivery and minimal upload acceptance
+
+- Published the fixture fix as `b32462341fac176aaa68e5d98373470803f1b55d` and its
+  reports as `3db3a92`, only to `tannaz-sh` / `review/quality-gate`. Full-tree
+  comparison matched `59db2c93c83f8a4ba9fb301b0802bc19084a1166`.
+- GitHub Quality run 46561283463, job 142349108059, completed successfully.
+  Logs confirm 11 unit tests and 37 + 37 + 25 backend assertions. Frozen install,
+  typecheck, lint and build passed. Optional browser steps were skipped.
+- The user narrowed further upload acceptance to one image to reduce redundant
+  work. The server-side single-file upload, persistence, decoding and apartment
+  assignment are already verified. Do not infer simultaneous multi-file support.
+- Remaining interactive scope: choose one file, see preview, save, reopen record.
+  Preview starts through `.local/cloud-preview`; its previous browser session
+  is logged out. Secure authentication requests returned `locator_invalid`
+  after visible field checks; no secret entry or authentication bypass occurred.
+  On resumption the browser inventory was empty and preview stopped again.
+  Interactive file-chooser acceptance remains 6/10 open; backend/fixture delivery
+  is 9/10. No passing suite was rerun solely for this documentation update.

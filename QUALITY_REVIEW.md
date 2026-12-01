@@ -21,10 +21,23 @@ behavior or assertion was weakened.
   optimization, omitted oversize thumbnail and actual decoded dimensions.
 - Lint, typecheck and diff whitespace check passed. The original missing-thumbnail
   failure is preserved above as negative evidence. No external email was sent.
-- Fixture correction: **9/10 locally**. Publication must be followed by the new
-  revision's successful Quality run; local results do not imply remote CI passed.
+- Fixture correction and remote delivery: **9/10**. Published as
+  `b32462341fac176aaa68e5d98373470803f1b55d`; [Quality run
+  46561283463](https://github.com/tannaz-sh/Vacation-Apartment-Booking-Website/actions/runs/46561283463)
+  passed frozen install, typecheck, lint, all 11 unit tests, production build and
+  all 99 backend assertions. The full remote and local trees matched
+  `59db2c93c83f8a4ba9fb301b0802bc19084a1166`. Optional browser steps were skipped,
+  not passed. A GitHub action-runtime deprecation warning remains non-blocking.
 - Interactive admin image selection, real mail/Render/Smoobu acceptance and the
   other external boundaries below remain open. Older counts are historical.
+
+The user's reduced browser acceptance scope is one image in one uninterrupted
+workflow: select, preview, save and reopen the saved record. Do not repeat the
+passing backend suites just to demonstrate another upload. A single-image pass
+does not establish simultaneous multiple-file uploads. The interactive check
+remains **6/10, open**: no signed-in preview session is available and the secure
+browser sign-in helper returned `locator_invalid` for the visible login fields.
+No credentials were exposed and authentication was not bypassed.
 
 ## Update — 30 November 2026
 
