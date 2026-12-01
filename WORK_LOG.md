@@ -172,3 +172,22 @@ No automatic quota-reset continuation is scheduled; do not promise one.
   transfer before starting another feature. Previously recorded test evidence
   remains unchanged; external email, Render, Smoobu and admin file-chooser
   acceptance are still open. Transfer and remote CI are not yet claimed here.
+
+## 1 December 2026 — repair reproducible media CI fixture
+
+- Confirmed publication of accumulated work as `2c72ee5` to the authorized
+  `tannaz-sh/Vacation-Apartment-Booking-Website` review branch. A fresh Git fetch
+  and complete tree comparison matched the tested local source exactly.
+- Inspected failed Quality run 46516570845. Install, typecheck, lint, unit tests
+  and production build passed; multipart media checks failed because the default
+  64×48 fixture cannot produce the expected 800×600 thumbnail. Reproduced that
+  exact failure locally with no supplied image and inspected Payload's installed
+  resize decision code, which intentionally omits that derivative.
+- Replaced the large-image fallback with an owned 3200×2400 fixture; retained
+  the 64×48 public fixture and added three checks for no enlargement, omission
+  of an oversize thumbnail and decoded output dimensions. Product behavior is
+  unchanged. The supplied JPEG remains an optional private-only input.
+- Both isolated backend runs passed all 99 assertions: generated fixtures only,
+  then supplied JPEG plus generated small image. Lint/typecheck and whitespace
+  checks passed. Fixture correction is 9/10 locally; remote verification follows
+  publication. All external acceptance gaps remain open, not upgraded by this fix.

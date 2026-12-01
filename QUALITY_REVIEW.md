@@ -1,5 +1,31 @@
 # Quality review and release plan
 
+## Update — 1 December 2026: reproducible media regression checks
+
+The accumulated work was published as `2c72ee52b4740daa45337db4b5e202fad0dcd9d3`
+on `review/quality-gate`. Its complete remote tree matched the locally tested
+tree (`7e44ea503ebba41b8b9c4b4b422da794068a1cc4`). However, [Quality run
+46516570845](https://github.com/tannaz-sh/Vacation-Apartment-Booking-Website/actions/runs/46516570845)
+failed in the media integration test; that revision is not a passing CI release.
+
+The failure was reproduced locally without `TEST_UPLOAD_IMAGE`. The fallback
+fixture was 64×48, while the assertion required an 800×600 derivative. Payload
+intentionally omits derivatives larger than both source dimensions. The revised
+test supplies its own 3200×2400 image for downscaling/thumbnail checks and retains
+the small fixture as a separate no-enlargement regression. No application image
+behavior or assertion was weakened.
+
+- Fresh isolated PostgreSQL: **99 backend checks passed** (37 CMS/HTTP,
+  37 content/mail, 25 multipart media), both without a supplied image and with
+  the user's JPEG kept private. The three added assertions cover small-image
+  optimization, omitted oversize thumbnail and actual decoded dimensions.
+- Lint, typecheck and diff whitespace check passed. The original missing-thumbnail
+  failure is preserved above as negative evidence. No external email was sent.
+- Fixture correction: **9/10 locally**. Publication must be followed by the new
+  revision's successful Quality run; local results do not imply remote CI passed.
+- Interactive admin image selection, real mail/Render/Smoobu acceptance and the
+  other external boundaries below remain open. Older counts are historical.
+
 ## Update — 30 November 2026
 
 The user confirmed save/publish in the preview, then authorized the agent to
