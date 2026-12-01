@@ -1,0 +1,55 @@
+# Temporary form/upload acceptance only. Not a production hosting configuration.
+# Free uploads are lost on restart/redeploy; the free database expires after 30 days.
+# Create a plan with autoSync=false and review it before approving resource creation.
+services:
+  - type: web
+    name: rf-sauerland-form-test
+    runtime: node
+    repo: https://github.com/tannaz-sh/Vacation-Apartment-Booking-Website
+    branch: review/quality-gate
+    region: frankfurt
+    plan: free
+    autoDeployTrigger: 'off'
+    buildCommand: corepack pnpm install --frozen-lockfile && env -u DATABASE_URL corepack pnpm build
+    startCommand: corepack pnpm cms:migrate && corepack pnpm start:host
+    initialDeployHook: corepack pnpm cms:bootstrap
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.3
+      - key: SITE_URL
+        fromService:
+          type: web
+          name: rf-sauerland-form-test
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: DATABASE_URL
+        fromDatabase:
+          name: rf-sauerland-form-test-db
+          property: connectionString
+      - key: PAYLOAD_SECRET
+        generateValue: true
+      - key: DEVELOPMENT_FIXTURES
+        value: 'false'
+      - key: SITE_INDEXABLE
+        value: 'false'
+      - key: CONTACT_ENABLED
+        value: 'false'
+      - key: STAGING_MODE
+        value: 'true'
+      - key: STAGING_ACCESS_USER
+        value: review
+      - key: STAGING_ACCESS_PASSWORD
+        generateValue: true
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        value: review@example.test
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        generateValue: true
+      - key: MEDIA_DIR
+        value: /tmp/rf-sauerland-test-media
+databases:
+  - name: rf-sauerland-form-test-db
+    databaseName: rental_form_test
+    postgresMajorVersion: '17'
+    region: frankfurt
+    plan: free
+    ipAllowList: []

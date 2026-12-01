@@ -1,5 +1,44 @@
 # Render staging setup
 
+## Temporary form acceptance blueprint
+
+`render.test.yaml` proposes a separate free Node web service and free PostgreSQL
+17 database in Frankfurt, using only `review/quality-gate` in the tannaz-sh repo.
+The operator confirmed the workspace on 1 December 2026; read-only discovery
+found no services or Postgres databases. Prepare the Blueprint with `autoSync:
+false` and `existingResources: create_new`; review its actual Render plan before
+approval. No production release or paid provisioning is authorized by this file.
+
+This temporary configuration has the following boundaries:
+
+- Both compute plans are explicitly free. Included bandwidth/build allowances
+  still apply; check account spending settings before applying the plan. No paid
+  disk, custom domain, worker, cron, mail transport or automatic deploy is added.
+- PostgreSQL accepts private-network connections only. Database credentials and
+  three independent secrets are generated/referenced by Render, never committed.
+- The entire site is protected by staging Basic authentication; Payload's admin
+  login remains required separately. Test username: `review`; test admin email:
+  `review@example.test`. Retrieve their generated passwords only through the
+  operator's secure Render configuration; do not copy them to Git, chat or logs.
+- Build runs without a database connection. Startup migrates the empty test DB
+  before listening. `initialDeployHook` runs the existing protected bootstrap
+  once after the first successful deploy. Verify its completion separately from
+  the health endpoint, then remove both bootstrap variables from the service.
+  Do not reset an existing admin or rerun bootstrap as a login workaround.
+- `/tmp/rf-sauerland-test-media` is deliberately ephemeral. Perform the one-image
+  select/preview/save/reopen check in the same running instance. Upload survival
+  after a restart is NOT covered; free Postgres expires 30 days after creation.
+- Use only synthetic content and owned test images. No guest data, real booking,
+  payment, external mail or publication/indexing acceptance occurs in this test.
+
+The Blueprint is preparation, not evidence that a service is deployed or that
+the previously blocked browser test has passed. After applying an approved plan,
+verify the deploy, health endpoint, access protection, migrations and admin
+bootstrap before testing the form. A free 512 MB instance may need additional
+resources; diagnose an actual failure before proposing any paid alternative.
+
+## Durable staging and production requirements
+
 Use the existing operator-owned Render account. This document does not create,
 upgrade or deploy any service. Inspect existing services and costs first.
 

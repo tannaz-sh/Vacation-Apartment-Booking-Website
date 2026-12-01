@@ -210,3 +210,25 @@ No automatic quota-reset continuation is scheduled; do not promise one.
   On resumption the browser inventory was empty and preview stopped again.
   Interactive file-chooser acceptance remains 6/10 open; backend/fixture delivery
   is 9/10. No passing suite was rerun solely for this documentation update.
+
+## 1 December 2026 — Render workspace discovery and test blueprint
+
+- The operator confirmed the connected Render workspace. Read-only service and
+  Postgres discovery returned no existing resources. No prior hosting setup was
+  modified.
+- Added `render.test.yaml`: one free Node web service and one free PostgreSQL 17
+  database in Frankfurt, private DB connectivity, staging access protection,
+  generated secrets, no indexing/contact delivery and manual deployments only.
+  Uses the already tested tannaz-sh `review/quality-gate` source. The separate
+  unverified UI-test branch is not included in this delivery.
+- Validation passed against Render's current published JSON schema, all three
+  shell commands passed Bash syntax checks, and repository/plan/secret/network
+  boundaries were checked. No application source changed and no previously
+  passing application suite was repeated. Render-side planning is next.
+- Configuration preparation: 8/10. Hosting execution and browser acceptance
+  remain open; preparing or planning a Blueprint is not a deployment or UI pass.
+  Approval of the concrete plan is required before Render applies it.
+- The free test design intentionally does not prove durable image storage: its
+  upload directory is ephemeral and the free database has a 30-day lifetime.
+  Check usage allowances/spending settings before applying; no paid resources,
+  production domains, bookings, external mail or payments were activated.
