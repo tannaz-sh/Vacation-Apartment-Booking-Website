@@ -1,5 +1,21 @@
 # Completion plan — 30 November 2026
 
+## Current handoff — 1 December 2026
+
+The operator authorized the exact free Frankfurt test Blueprint and assigned
+browser/acceptance tests to external Antigravity. Follow `ANTIGRAVITY_HANDOFF.md`
+for the deployed URL, secure credential locations, one-image procedure, 1–10
+report format and production cost-planning constraints. Scores below 8 remain
+open; unexecuted tests are not passes. Codex retains deployment/fix/regression
+responsibility. There is no direct cross-agent connection; use the operator or
+sanitized reports in the authorized review branch to exchange results.
+
+Free web/Postgres are deployed; health and unauthenticated access gates pass.
+Admin bootstrap/login is still unverified and is the first acceptance gate.
+No paid upgrade or live release is authorized. Earlier status below is history.
+
+## Previous plan
+
 Destination: `tannaz-sh/Vacation-Apartment-Booking-Website`, review branch only.
 The user initially performed visual/browser acceptance to reduce duplicated work,
 then explicitly authorized the agent to execute the remaining tests. The agent

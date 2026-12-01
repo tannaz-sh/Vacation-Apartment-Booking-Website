@@ -232,3 +232,32 @@ No automatic quota-reset continuation is scheduled; do not promise one.
   upload directory is ephemeral and the free database has a 30-day lifetime.
   Check usage allowances/spending settings before applying; no paid resources,
   production domains, bookings, external mail or payments were activated.
+
+## 1 December 2026 — free Render deployment and external QA handoff
+
+- The operator explicitly approved applying the reviewed free Frankfurt plan.
+  Approved Blueprint `exs-dc7dic97lnhs73balt2g`, sync
+  `exe-dc7did17lnhs73balulg`, source `8032b0eaecbe947029d981d0a03877f2701d4aa4`.
+  Created only free web `srv-dc7k2cp7lnhs73c0o7ng` and private free PostgreSQL 17
+  `dpg-dc7k1np7lnhs73c0m46g-a`. Existing workspace subscription was not changed.
+- Render queued two deploys from the same Blueprint; both succeeded. Final
+  deploy `dep-dc7k2d9gpsas73f6k090` reached live at 21:56:08 UTC. Migrations
+  completed; health returned HTTP 200 with status ok; anonymous root/admin
+  returned HTTP 401 Basic challenges. The follow-up plan returned no_changes.
+- Startup memory observations reached about 246 MiB of the 512 MiB limit;
+  no server_failed event was returned. This is not an image-load capacity test.
+  Initial pre-live probes timed out; probes succeeded after the service became
+  live. A lifecycle exit line during replacement does not establish an OOM.
+- Deployment gate: 8/10. Admin bootstrap/login: 6/10 open, because the tools
+  returned neither a bootstrap completion event nor Administrator created log.
+  No secrets were retrieved and no signed-in browser result is claimed. A
+  read-only external database count was denied by the empty IP allowlist;
+  isolation was preserved. Render browser detail access needs account sign-in.
+- Added ANTIGRAVITY_HANDOFF.md with exact URLs, secret-variable names only,
+  the one-image UI flow, later manual acceptance, diagnostics and score/report
+  format. The user now assigns browser acceptance to Antigravity; its report
+  must return before those checks can be closed. No direct connector exists.
+- Captured production planning gates for 2 apartments / 14–20 images: no sleep,
+  durable S3 storage, managed DB with daily backups and no trial expiry, tested
+  capacity and an itemized quote before any paid resource or release approval.
+  Documentation validation only; unchanged application suites were not rerun.

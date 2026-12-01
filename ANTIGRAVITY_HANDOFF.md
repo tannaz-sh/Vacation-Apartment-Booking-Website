@@ -1,0 +1,189 @@
+# Antigravity QA handoff
+
+Updated: 1 December 2026. Owner: Amir. Client brand: RF Sauerland Immobilien.
+
+## Shared working agreement
+
+- Antigravity performs browser and acceptance tests; Codex handles deployment,
+  code fixes and the relevant regression checks. Exchange a sanitized report
+  through the operator or this repository; no direct agent connection exists.
+- Only use `tannaz-sh/Vacation-Apartment-Booking-Website`, review branch
+  `review/quality-gate`. GitHub operator: `pashmak2233`. Never write to Thirtyfold,
+  merge the default branch, deploy production or purchase/upgrade services.
+- Complete one item, retain evidence, fix and retest failures, then move on.
+  Score observed checks from 1 to 10. A score below 8 stays open. Do not assign a
+  passing score to blocked/unexecuted work or hide a defect behind an average.
+- Use synthetic records and one owned test image. Do not create real bookings,
+  charges, guest messages, real guest accounts or unapproved customer content.
+- Smoobu remains the source of booking, availability, pricing, payments and
+  confirmations. Do not add a competing checkout or independent guest database.
+
+## Verified baseline and open work
+
+- Source requested for the initial Render deployment:
+  `8032b0eaecbe947029d981d0a03877f2701d4aa4`.
+- GitHub Quality run `46561283463`, job `142349108059`, passed for the preceding
+  application revision: install, typecheck, lint, build, 11 unit tests and 99
+  backend assertions. The subsequent commit added deployment configuration/docs.
+  Optional browser suites were skipped; backend success is not UI acceptance.
+- Backend multipart image upload/assignment checks: 9/10. The admin file chooser,
+  preview, save and reopen flow remains open. A separately prepared local UI-test
+  branch was not browser-verified and is not included in the deployed revision.
+- Provider mail delivery, approved content/legal texts, Smoobu guest journey and
+  confirmation/QR behavior, authorized payment tests, durable storage and actual
+  provider backup/restore remain separate release gates.
+
+## Render deployment checkpoint
+
+- Workspace: `tea-dc29knd6e07s73b6g760` (My Workspace).
+- Blueprint: `exs-dc7dic97lnhs73balt2g`, file `render.test.yaml`.
+- Approved sync: `exe-dc7did17lnhs73balulg`.
+- Dashboard: https://dashboard.render.com/blueprint/exs-dc7dic97lnhs73balt2g/sync/exe-dc7did17lnhs73balulg
+- Region: Frankfurt. Requested plans: free Node web service (512 MB) and free
+  PostgreSQL 17. Auto-sync and auto-deploy are disabled.
+- The operator authorized applying this exact free test plan on 1 December.
+  Both resources were created. PostgreSQL is available and the final initial
+  deploy `dep-dc7k2d9gpsas73f6k090` reached `live` at 21:56:08 UTC.
+  The Blueprint queued two deployments of the same commit; both succeeded.
+  A subsequent read-only Blueprint plan returned `no_changes`.
+- Database: `dpg-dc7k1np7lnhs73c0m46g-a`, name
+  `rf-sauerland-form-test-db-cjwe`, private-network-only connections.
+- Database expiry reported by Render: 31 December 2026, 21:49:20 UTC
+  (22:49:20 Europe/Berlin). Export required test evidence before expiry.
+- Web service: `srv-dc7k2cp7lnhs73c0o7ng`, name `rf-sauerland-form-test-cjwe`.
+- Service dashboard: https://dashboard.render.com/web/srv-dc7k2cp7lnhs73c0o7ng
+- Allocated test URL: https://rf-sauerland-form-test-cjwe.onrender.com
+- Admin URL: https://rf-sauerland-form-test-cjwe.onrender.com/admin
+- HTTP probes passed: `/api/health` returned 200 / `{"status":"ok"}`;
+  unauthenticated `/` and `/admin` returned 401 with the Basic challenge.
+  Runtime logs confirm migrations completed and Next.js listens on port 10000.
+- Observed startup memory samples reached 258,154,500 bytes (about 246 MiB) out
+  of 512 MiB. No `server_failed` event was reported in this startup window.
+  This is not a measurement of admin/image processing load. A single lifecycle
+  exit message occurred during the first instance's replacement; the final
+  deployment succeeded. Diagnose new crashes using their instance and event.
+- Deployment/readiness/access gate: **8/10** for this limited verified scope.
+  **Admin bootstrap/login remains 6/10, open:** no initial-hook completion event
+  or `Administrator created` log was returned. Passwords have not been read and
+  no signed-in test was performed. The private database correctly rejects the
+  connector's external SQL query; its network isolation was not weakened.
+- **Antigravity must verify admin login before image acceptance.** If the
+  bootstrap is missing or login fails, return that precise blocker to Codex;
+  do not declare upload failure or reset/create an admin through a workaround.
+
+Free services can sleep, and uploaded files are ephemeral: restart, redeploy or
+sleep can remove them. This phase proves the form within the same running
+instance, not permanent storage. Do not add keep-alive traffic to evade free
+limits. A prior paid workspace subscription, if present, is separate from these
+free resources; it has not been changed. Build/bandwidth allowances still apply.
+
+## Secure access (operator action)
+
+In Render, open the test **Web Service > Environment**. The operator retrieves
+the following privately, using their password manager or secure local session:
+
+| Access layer | Username variable | Password variable |
+| --- | --- | --- |
+| Browser Basic Auth | `STAGING_ACCESS_USER` (review) | `STAGING_ACCESS_PASSWORD` |
+| Payload `/admin` | `BOOTSTRAP_ADMIN_EMAIL` (review@example.test) | `BOOTSTRAP_ADMIN_PASSWORD` |
+
+These are different logins. Do not put secrets in Git, chat, shell history,
+screenshots, reports, URLs or exported HAR files. Use secure interactive credential
+entry; do not ask a language model to read Render secret values.
+
+Before testing, verify the migration finished, `/api/health` is HTTP 200 with
+`{"status":"ok"}`, unauthenticated site/admin access is HTTP 401, and the initial
+bootstrap hook completed with `Administrator created` (no password output).
+The first three checks have passed; bootstrap/login remains open as noted above.
+Once bootstrap and login are confirmed, the operator saves the admin credentials privately and removes both
+`BOOTSTRAP_ADMIN_*` environment variables. Removing them does not delete the
+database admin. Keep staging protection and `PAYLOAD_SECRET`; do not rerun
+bootstrap, reset an existing admin, or use the first-admin screen as a workaround.
+Coordinate any resulting deploy/restart before uploading the test image.
+
+## First acceptance: exactly one image
+
+1. Authenticate through Basic Auth, open `/admin`, and sign into Payload. Open
+   DevTools Console and Network. Use a second, non-admin browser context for
+   guest visibility checks; it still needs Basic Auth for this private preview.
+2. Under **Ferienwohnungen**, create a record named `QA image test <timestamp>`.
+   Use slug `qa-image-<timestamp>`, a synthetic description, capacity 2, bedrooms
+   1, and order 0. Leave Smoobu ID empty. Save as a draft.
+3. Under **Bildergalerie**, add one row. In **Bild**, create a new media record.
+   Select exactly one owned PNG or JPEG, ideally at least 1200 x 900 pixels and
+   below 10 MiB. Record its dimensions and file size, not private file paths.
+4. Confirm file selection/preview works. Enter **Bildbeschreibung
+   (Alternativtext)** and **Interner Nachweis der Nutzungsrechte**. Leave the
+   publication approval unchecked. Save the media and select it for the gallery.
+5. Save the apartment draft. Navigate away, reopen it and reload the page.
+   The same image/reference and thumbnail must still load, without a second
+   upload. The guest context must not see the draft or unapproved image.
+6. Record PASS/FAIL, score, timestamps, browser/viewport, sanitized evidence and
+   relevant request statuses. Stop and report reproducible errors before moving
+   to later tests. One successful image does not verify simultaneous multi-upload
+   or the ordering of multiple distinct images.
+
+Expected: no `Failed to fetch`, stuck spinner, failed save or missing thumbnail;
+the media upload/save requests under `/api/cms/media` and apartment save under
+`/api/cms/apartments` succeed (2xx), and reloaded persisted data matches the form.
+
+## Next acceptance items (MANUAL_ACCEPTANCE.md)
+
+Run these in order after the image flow passes. Reuse the same image.
+
+| ID | Action | Required result |
+| --- | --- | --- |
+| FAQ-1 | Create a support topic with question/answer; save a draft. | Guest context cannot see it. |
+| FAQ-2 | Publish for the booking page with a section label; open `/buchen` and `/kontakt`. | Floating support opens; topic appears on booking but not contact; section label and answer match. The general `/faq` page may aggregate published topics. |
+| FAQ-3 | Edit questions/answers and order; remove a question, unpublish and delete the test topic. | Each change persists after reload; hidden/deleted content disappears. |
+| APT-1 | Add amenities to the synthetic apartment and publish it. | `/ferienwohnungen/<slug>` works; capacity/amenity filters behave correctly. |
+| IMG-2 | Approve the same image; reload the guest detail page. Revoke approval and reload. | Approved image and alt/caption appear; revoked image is no longer accessible to guests. |
+| PAGE-1 | If no existing About page is present, draft, publish and edit a synthetic About page. | Draft private; published changes visible at `/ueber-uns`. Preserve existing content. |
+| NAV-1 | Open `/`, `/ferienwohnungen`, `/buchen`, `/faq`, `/kontakt` in desktop and narrow/mobile viewport. | Navigation, layout, embedded booking area and support button usable; no accidental booking. |
+| CLEAN-1 | Try deleting the still-referenced test image, then detach it and delete only your synthetic records. | Referenced deletion blocked; cleanup succeeds after detaching; content disappears. |
+
+Multiple-image order remains explicitly untested in this one-upload session.
+`CONTACT_ENABLED=false` means real contact email delivery is intentionally blocked;
+do not report inbox delivery as passed. Production copy, legal approval, Smoobu
+payment/confirmation and QR checks need separate agreed inputs/test procedures.
+
+## Diagnostics and report format
+
+- Note the exact reproduction, expected/actual result, timestamp with timezone,
+  deployed commit, browser and viewport. Retain sanitized screenshots.
+- For failed requests record method, pathname, status and sanitized response.
+  Remove Authorization, Cookies, Set-Cookie, tokens, passwords and guest details.
+  Do not attach raw HAR or unrestricted logs.
+- Check Render **Events / Logs / Metrics** around each failure: memory use and
+  limit, CPU, health-check failures, deploy/restart events, OOM or exit 137, 5xx
+  and timeouts. Initial cold-start delay is different from a failed save.
+- If 512 MB is exhausted or the process crashes, report immediately and pause.
+  Never switch to a paid plan automatically. Keep the instance stable throughout
+  the one-image test; an ephemeral-file loss after sleep is not durable-storage
+  success or proof of a form bug.
+- Return one row per check: `ID | PASS/FAIL/BLOCKED | score 1-10 or not run |
+  expected | observed | evidence | next action`. A fix requires a targeted retest.
+  Send the report back through Amir or commit a sanitized report only to the
+  authorized review branch when Git access is available.
+
+## Production planning gate (after acceptance, before purchase)
+
+Prepare an explicit recommendation and current, itemized quote before any paid
+provisioning. Initial content: **2 apartments, 7-10 images each (14-20 total)**;
+allow growth without overprovisioning. Stack: TypeScript, Next.js 16, React 19,
+Payload CMS, PostgreSQL 16+, own HTML/CSS and embedded Smoobu booking engine.
+
+Compare Hobby workspace plus the smallest **measured stable** paid web instance,
+managed PostgreSQL with daily backups and no 30-day expiry, and durable S3 image
+storage (e.g. Cloudflare R2 via `@payloadcms/storage-s3`). No sleeping production
+service; TLS, private environment secrets and migrations must be supported.
+Verify actual webhook requirements rather than assuming an iframe provides them.
+
+Break out workspace, compute, DB compute/storage, backup retention/restore,
+object storage/API requests, transfer/egress, build quotas and email costs. State
+currency, VAT/exchange-rate assumptions and overage limits. Include Smoobu/domain
+fees separately if applicable. Confirm the already-purchased workspace plan to
+avoid double payment; do not downgrade it automatically. R2 is not yet configured
+or part of this test deployment. Test asset access control, image variants and
+restore before declaring any storage integration production-ready. Obtain the
+operator's approval of the concrete total before booking or changing paid plans.
