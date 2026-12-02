@@ -5,6 +5,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { getPayload } from 'payload';
 import { checkContent } from './content.integration.ts';
 import { checkMediaHTTP } from './media-http.integration.ts';
+import { checkBootstrap } from './bootstrap.integration.ts';
 
 // Explicit isolated database only. Never run this against a customer database.
 const raw = process.env.TEST_DATABASE_URL;
@@ -27,6 +28,7 @@ const verify = (condition: unknown) => { assert.ok(condition); assertions++; };
 const denied = async (fn: () => Promise<unknown>) => { await assert.rejects(fn); assertions++; };
 try {
   await payload.db.migrate();
+  await checkBootstrap(payload);
   await denied(() => payload.create({ collection: 'admins', data: { email, password }, overrideAccess: false, user: null }));
   // This is the path used by first-register, which bypasses normal create access.
   await denied(() => payload.create({ collection: 'admins', data: { email, password }, overrideAccess: true }));
