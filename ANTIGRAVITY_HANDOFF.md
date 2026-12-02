@@ -69,6 +69,21 @@ same. Free dashboard graphs may be unavailable; this does not justify an upgrade
 - Blueprint: `exs-dc7dic97lnhs73balt2g`, file `render.test.yaml`.
 - Approved sync: `exe-dc7did17lnhs73balulg`.
 - Dashboard: https://dashboard.render.com/blueprint/exs-dc7dic97lnhs73balt2g/sync/exe-dc7did17lnhs73balulg
+## Verified Render rollout — 2 December 2026
+
+This checkpoint supersedes the older deployment/bootstrap status below.
+
+- Deployed application: `4bd93b4ba76b180dcdbb03066326b80aead6d06f` on `review/quality-gate`.
+- GitHub Quality run `46939640996`, job `143670406404`: SUCCESS. Typecheck, lint, build, 11 unit tests and 115 integration checks (16 bootstrap + 99 existing) passed. Browser suites were intentionally skipped.
+- Render deploy `dep-dc899859fdbs73b24log`: LIVE at 22:01:30 UTC (23:01:30 CET).
+- Runtime at 22:01:20 UTC: `Administrator created. Bootstrap authentication verified.` Next.js started afterwards and was ready at 22:01:22 UTC.
+- HTTP probes at 22:02:08–22:02:13 UTC: `/api/health` returned 200 with `{"status":"ok"}`; `/admin` and `/` returned 401 with the Basic challenge when unauthenticated.
+- No `server_failed` event was reported during this rollout. This does not verify memory headroom during image processing.
+- Bootstrap/server gate: PASS, 9/10. Real PostgreSQL/CLI tests also verified repeated and concurrent starts without changing existing credentials. A restart of this Render instance and browser login remain separate acceptance checks.
+- ADMIN-LOGIN browser retest and IMG-1: NOT RUN by Codex. Antigravity can now retest the regular login at https://rf-sauerland-form-test-cjwe.onrender.com/admin and, if successful, continue the single-image procedure below.
+- Use the existing private Render `STAGING_ACCESS_*` and `BOOTSTRAP_ADMIN_*` credentials. No password was read, published or reset. Do not create an account through the first-account screen.
+- Resource plans remain free in Frankfurt. No production deployment, paid upgrade, booking, payment or guest email was performed.
+
 - Region: Frankfurt. Requested plans: free Node web service (512 MB) and free
   PostgreSQL 17. Auto-sync and auto-deploy are disabled.
 - The operator authorized applying this exact free test plan on 1 December.
