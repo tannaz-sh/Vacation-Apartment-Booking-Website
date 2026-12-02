@@ -2,6 +2,36 @@
 
 Updated: 1 December 2026. Owner: Amir. Client brand: RF Sauerland Immobilien.
 
+## Bootstrap correction — 2 December 2026
+
+Antigravity reported the first-account screen after successful Basic Auth on
+1 December at 23:32 CET. This confirms ADMIN-LOGIN failed (4/10); IMG-1 and later
+checks were not run. No account was created via that screen and no credentials
+were reset. Render returned no initial-hook events or bootstrap output. Its
+Blueprint reference documents the hook generally, but available evidence does
+not establish why Render omitted it or prove a Free-specific cause.
+
+The fix moves initialization into `start:host` for `STAGING_MODE=true`, after
+migrations and before Next.js. The existing private `BOOTSTRAP_ADMIN_*` values
+are used only if the admin table is empty. A PostgreSQL advisory lock serializes
+concurrent starts. Existing accounts/passwords are never updated or replaced;
+removing bootstrap variables after initialization remains supported. A failed
+bootstrap stops startup. Do not use the first-account UI or reset passwords.
+
+Local verification: 16 new real PostgreSQL/CLI checks passed, including missing
+and weak credentials, failure propagation, concurrent creation, repeat starts,
+unchanged credentials, and actual password authentication. The previous 99
+backend checks also passed; typecheck, lint and build passed. Local fix: 9/10.
+Render rollout and normal browser login must be verified separately.
+
+After the corrected deploy, look for `Administrator created. Bootstrap
+authentication verified.` **before** Next.js starts. Subsequent starts log
+`Administrator already initialized. Existing accounts unchanged.` Log in with
+the existing Render-generated bootstrap credentials, then continue IMG-1.
+This procedure supersedes the initial-hook instructions below; older deployment
+IDs and measurements are historical. The test URL and secret locations stay the
+same. Free dashboard graphs may be unavailable; this does not justify an upgrade.
+
 ## Shared working agreement
 
 - Antigravity performs browser and acceptance tests; Codex handles deployment,
@@ -93,7 +123,7 @@ entry; do not ask a language model to read Render secret values.
 
 Before testing, verify the migration finished, `/api/health` is HTTP 200 with
 `{"status":"ok"}`, unauthenticated site/admin access is HTTP 401, and the initial
-bootstrap hook completed with `Administrator created` (no password output).
+startup bootstrap completed with `Administrator created` (no password output).
 The first three checks have passed; bootstrap/login remains open as noted above.
 Once bootstrap and login are confirmed, the operator saves the admin credentials privately and removes both
 `BOOTSTRAP_ADMIN_*` environment variables. Removing them does not delete the

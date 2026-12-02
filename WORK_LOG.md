@@ -261,3 +261,23 @@ No automatic quota-reset continuation is scheduled; do not promise one.
   durable S3 storage, managed DB with daily backups and no trial expiry, tested
   capacity and an itemized quote before any paid resource or release approval.
   Documentation validation only; unchanged application suites were not rerun.
+
+## 2 December 2026 — deterministic staging admin initialization
+
+- Antigravity observed the first-account screen after Basic Auth and no hook
+  events/output. ADMIN-LOGIN is 4/10 failed, separate from blocked image tests.
+  Render's current Blueprint reference describes initialDeployHook, but neither
+  events nor logs explain the omission; no unsupported Free-only diagnosis.
+- Replaced the optional-hook dependency with guarded application startup:
+  migrate, initialize/verify admin under a PostgreSQL advisory lock, then start
+  Next.js. Existing accounts are skipped without changing email/password or
+  metadata. Empty CMS with missing/weak credentials stops instead of opening
+  HTTP. No credentials were retrieved, reset or added to Git.
+- Added 16 real PostgreSQL/CLI checks to the existing isolated CI suite. A first
+  negative test caught that setting process.exitCode alone returned zero through
+  the CLI; propagating a sanitized exception now reliably blocks startup.
+  Concurrent creation, repeated starts, removed/changed environment credentials,
+  unchanged stored hashes/metadata and normal password auth all pass. All 99
+  existing backend checks pass. Build, typecheck, lint and whitespace pass.
+- Local bootstrap correction: 9/10. Publishing and actual Render rollout follow;
+  browser ADMIN-LOGIN/IMG-1 remain Antigravity's next acceptance steps.

@@ -20,11 +20,18 @@ This temporary configuration has the following boundaries:
   login remains required separately. Test username: `review`; test admin email:
   `review@example.test`. Retrieve their generated passwords only through the
   operator's secure Render configuration; do not copy them to Git, chat or logs.
-- Build runs without a database connection. Startup migrates the empty test DB
-  before listening. `initialDeployHook` runs the existing protected bootstrap
-  once after the first successful deploy. Verify its completion separately from
-  the health endpoint, then remove both bootstrap variables from the service.
-  Do not reset an existing admin or rerun bootstrap as a login workaround.
+- Build runs without a database connection. Startup migrates the test DB, then
+  `start:host` runs the guarded bootstrap whenever `STAGING_MODE=true`, before
+  starting Next.js. The first Render deployment did not execute/log the optional
+  initial hook; do not rely on it or create the first account through the UI.
+  Bootstrap serializes competing starts with a database advisory lock. An empty
+  CMS requires the existing private bootstrap variables; it creates exactly one
+  admin and verifies that password through Payload authentication. If any admin
+  already exists, all accounts and passwords are left unchanged, including when
+  the bootstrap variables have been removed or changed. Failure prevents startup.
+  Verify the `Administrator created. Bootstrap authentication verified.` log,
+  then test normal admin login. Save credentials privately before removing both
+  bootstrap variables; restart then logs `Existing accounts unchanged.`
 - `/tmp/rf-sauerland-test-media` is deliberately ephemeral. Perform the one-image
   select/preview/save/reopen check in the same running instance. Upload survival
   after a restart is NOT covered; free Postgres expires 30 days after creation.
