@@ -12,7 +12,7 @@ services:
     autoDeployTrigger: 'off'
     buildCommand: corepack pnpm install --frozen-lockfile && env -u DATABASE_URL corepack pnpm build
     startCommand: corepack pnpm cms:migrate && corepack pnpm start:host
-    initialDeployHook: corepack pnpm cms:bootstrap
+        # start:host initializes an empty staging CMS before opening its HTTP port.
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
