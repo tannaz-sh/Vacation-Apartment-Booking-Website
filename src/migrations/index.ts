@@ -2,6 +2,7 @@ import * as migration_20261122_230318 from './20261122_230318';
 import * as migration_20261130_012920_content_and_mail from './20261130_012920_content_and_mail';
 
 import * as mailQuota from './20261130_020000_mail_quota';
+import * as migration_20261203_170057_private_media_storage from './20261203_170057_private_media_storage';
 
 export const migrations = [
   {
@@ -15,4 +16,9 @@ export const migrations = [
     name: '20261130_012920_content_and_mail'
   },
   { up: mailQuota.up, down: mailQuota.down, name: '20261130_020000_mail_quota' },
+  {
+    up: migration_20261203_170057_private_media_storage.up,
+    down: migration_20261203_170057_private_media_storage.down,
+    name: '20261203_170057_private_media_storage'
+  },
 ];
