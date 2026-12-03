@@ -17,6 +17,18 @@ Use temporary test records. Do not make real bookings, payments or guest message
 | Cleanup | Delete test records; remove image references before deleting the image. | Test content disappears; deleting an image still in use is blocked. |
 
 Report each row as `OK` or `Error + action + observed result`.
+
+## Smoobu booking prerequisites and NAV-1 booking retest
+
+Preconditions: use a network that can reach `*.onrender.com`. The operator's university WLAN blocks the Render edge (TCP 443 times out); a timeout there is not a service failure. The operator signs into Smoobu personally; never record credentials.
+
+| Check | Action | Expected result |
+| --- | --- | --- |
+| SMOOBU-ACCOUNT | Log into Smoobu and open the dashboard. | No redirect to `/billing/new-plans`; no "Testphase ist vorbei" banner; menu items not labelled "Nur für Professional-Konten". |
+| SMOOBU-CONFIG | Read-only: Core functions > Booking system and Integrate into website. | Booking system enabled; preview renders a form; intended units selected with prices; "Ergebnisse in einem neuen Browser-Tab öffnen" disabled; public embed URL equals `https://login.smoobu.com/de/booking-tool/iframe/1947006`, otherwise send the new snippet to Codex. |
+| SMOOBU-PROBE | `GET https://login.smoobu.com/de/booking-tool/iframe/1947006` | HTTP 200 with non-empty `html`. `{"html":"","success":true}` means the provider serves no form; stop and do not run website retests. |
+| HEALTH | `GET /api/health` before and after the retest. | 200 `{"status":"ok"}`; no restart/OOM in Render events. |
+| NAV-1 booking | Open `/buchen` on desktop and at 375px; click to load; choose dates/guests; search. | Exactly one usable iframe; results stay embedded on the website; no horizontal overflow; no relevant console/network errors. Never submit a booking or payment. |
 Mark checks passed only with user-reported results or actual observed evidence.
 The supplied image passed 22 additional multipart HTTP/media/rendering checks in
 an isolated database; the corresponding admin file-chooser flow still needs a

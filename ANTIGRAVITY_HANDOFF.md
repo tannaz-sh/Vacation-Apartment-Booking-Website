@@ -234,3 +234,9 @@ avoid double payment; do not downgrade it automatically. R2 is not yet configure
 or part of this test deployment. Test asset access control, image variants and
 restore before declaring any storage integration production-ready. Obtain the
 operator's approval of the concrete total before booking or changing paid plans.
+
+Verified account facts for cost planning (read-only checks by Antigravity):
+
+- Render, 1 December 2026: workspace `tea-dc29knd6e07s73b6g760` was on the **Hobby** plan ($0/month), with no card on file, no pending charges and a $0.00 November invoice. No paid Render workspace subscription existed at that time, so no double payment needs to be avoided.
+- Smoobu, 3 December 2026: account 1947006 has **no subscription**. The trial has expired and all features, including the Booking system, are locked. The plan prices shown for 2 units are in [QA_STATUS.md](QA_STATUS.md). The client must budget a Smoobu plan in addition to hosting.
+- Network note: the operator's university WLAN cannot reach `*.onrender.com` (TCP 443 timeout). Test Render from another network.
