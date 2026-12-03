@@ -1,9 +1,8 @@
 # Manual acceptance — content and support revision
 
-The user initially performed these browser checks and confirmed save/publish.
-On 30 November the user authorized the agent to continue testing directly.
-Automatic browser suites remain available through deliberate CI workflow dispatch;
-they are not run on every push.
+> **Ownership & current status (updated 3 December 2026):** Reusable test steps and expected outcomes live below. Live test status, scores, and blockers are tracked in [QA_STATUS.md](QA_STATUS.md); the permanent task split and access rules are in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md). **Antigravity** executes all frontend, backend, integration, and acceptance checks and maintains GitHub QA documentation; **Codex** handles code fixes, deployments, and targeted test assignments.
+
+Historical note: The user initially performed browser checks and confirmed save/publish; on 30 November the user authorized direct agent testing before formalizing Antigravity QA ownership. Automatic browser suites remain available through deliberate CI workflow dispatch; they are not run on every push.
 Use temporary test records. Do not make real bookings, payments or guest messages.
 
 | Check | Action | Expected result |

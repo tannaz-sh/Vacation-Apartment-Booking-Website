@@ -1,8 +1,22 @@
 # Antigravity QA handoff
 
-Updated: 1 December 2026. Owner: Amir. Client brand: RF Sauerland Immobilien.
+Updated: 3 December 2026. Owner: Amir (`pashmak2233`). Client brand: RF Sauerland Immobilien.
 
-## Bootstrap correction — 2 December 2026
+> **Current source of truth:** See [QA_STATUS.md](QA_STATUS.md) for the live test status, verified deployment (`4bd93b4ba76b180dcdbb03066326b80aead6d06f` / `dep-dc899859fdbs73b24log`), open blockers, and next targeted checks. Historical checkpoints below are preserved as evidence and superseded where newer entries exist.
+
+## Shared working agreement (updated 3 December 2026)
+
+This section supersedes all older statements in this repository that assigned tests or GitHub QA documentation to Codex:
+
+- **Antigravity** performs all frontend, backend, integration, and acceptance tests; reproduces defects with reproducible evidence; maintains all project documentation on GitHub; and commits and pushes documentation changes directly. Antigravity does **not** modify application code or deployment configuration independently.
+- **Codex** performs development, code fixes, and necessary deployments; explains changes; prepares targeted test assignments; and relies on Antigravity's results and GitHub documentation when continuing work.
+- No direct connection exists between Antigravity and Codex; the operator forwards prompts and sanitized handoffs between them.
+- Only use `tannaz-sh/Vacation-Apartment-Booking-Website`, review branch `review/quality-gate` (GitHub operator `pashmak2233`). Never write to Thirtyfold, push to the default branch, deploy production, or purchase/upgrade paid services.
+- Complete one item, retain evidence, fix and retest failures, then move on. Score observed checks from 1 to 10 (only after actually executed checks). A score below 8 stays open. Do not assign a score to `BLOCKED` or unexecuted work, and never hide a defect behind an average.
+- Use synthetic records and one owned test image. Do not create real bookings, charges, guest messages, real guest accounts, or unapproved customer content.
+- Smoobu remains the source of booking, availability, pricing, payments, and confirmations. Do not add a competing checkout or independent guest database.
+
+## Bootstrap correction — 2 December 2026 (historical checkpoint; verified resolved on 3 December)
 
 Antigravity reported the first-account screen after successful Basic Auth on
 1 December at 23:32 CET. This confirms ADMIN-LOGIN failed (4/10); IMG-1 and later
@@ -32,21 +46,9 @@ This procedure supersedes the initial-hook instructions below; older deployment
 IDs and measurements are historical. The test URL and secret locations stay the
 same. Free dashboard graphs may be unavailable; this does not justify an upgrade.
 
-## Shared working agreement
+## Historical working agreement (superseded on 3 December 2026 — see top of file)
 
-- Antigravity performs browser and acceptance tests; Codex handles deployment,
-  code fixes and the relevant regression checks. Exchange a sanitized report
-  through the operator or this repository; no direct agent connection exists.
-- Only use `tannaz-sh/Vacation-Apartment-Booking-Website`, review branch
-  `review/quality-gate`. GitHub operator: `pashmak2233`. Never write to Thirtyfold,
-  merge the default branch, deploy production or purchase/upgrade services.
-- Complete one item, retain evidence, fix and retest failures, then move on.
-  Score observed checks from 1 to 10. A score below 8 stays open. Do not assign a
-  passing score to blocked/unexecuted work or hide a defect behind an average.
-- Use synthetic records and one owned test image. Do not create real bookings,
-  charges, guest messages, real guest accounts or unapproved customer content.
-- Smoobu remains the source of booking, availability, pricing, payments and
-  confirmations. Do not add a competing checkout or independent guest database.
+- Previously, Codex handled regression checks and GitHub documentation; under the updated agreement above, Antigravity owns all testing and GitHub documentation while Codex owns development, fixes, deployments, and test assignments.
 
 ## Verified baseline and open work
 

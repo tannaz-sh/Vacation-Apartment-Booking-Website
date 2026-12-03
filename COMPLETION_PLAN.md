@@ -1,6 +1,8 @@
 # Completion plan — 30 November 2026
 
-## Current handoff — 1 December 2026
+> **Superseded notice (3 December 2026):** Live QA status, blockers, and the current task split are tracked in [QA_STATUS.md](QA_STATUS.md) and [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md). Under the updated division of responsibilities, **Antigravity** owns all frontend, backend, integration, and acceptance testing plus GitHub documentation (`review/quality-gate`), while **Codex** owns development, fixes, deployments, change explanations, and targeted test assignments. The sections below are preserved as historical planning context.
+
+## Historical handoff — 1 December 2026 (superseded)
 
 The operator authorized the exact free Frankfurt test Blueprint and assigned
 browser/acceptance tests to external Antigravity. Follow `ANTIGRAVITY_HANDOFF.md`

@@ -1,12 +1,13 @@
 # QA status — 3 December 2026
 
-This checkpoint supersedes older pending acceptance statuses and the test-ownership paragraph in ANTIGRAVITY_HANDOFF.md. Historical evidence remains in that file.
+This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md).
 
 ## Ownership and scope
 
-- Codex implements changes, investigates defects, and prepares review deployments.
-- Antigravity performs all frontend, backend, regression and acceptance tests. Codex does not repeat those tests. The operator forwards prompts and sanitized results between agents.
-- Only tannaz-sh/Vacation-Apartment-Booking-Website, branch review/quality-gate. No Thirtyfold, default-branch merge, production deployment or paid upgrade.
+- **Antigravity** owns all frontend, backend, integration, and acceptance tests, reproduces defects with reproducible evidence, maintains all project documentation on GitHub, and commits/pushes documentation updates to `review/quality-gate` without modifying application code or deployment configuration.
+- **Codex** owns development, code fixes, and necessary deployments, explains changes, prepares targeted test assignments, and uses Antigravity's results and GitHub documentation when continuing work. Codex does not perform QA testing or maintain GitHub QA documentation.
+- The operator forwards prompts and sanitized results between Antigravity and Codex; no direct agent-to-agent connection exists.
+- Only `tannaz-sh/Vacation-Apartment-Booking-Website`, branch `review/quality-gate` (GitHub operator `pashmak2233`). No Thirtyfold, default-branch merge, production deployment, or paid upgrade.
 - Failed checks below 8/10 remain open until corrected and retested. Blocked/unexecuted checks have no score. Scores apply to the observed scope, not complete release readiness.
 
 ## Supplied QA evidence
