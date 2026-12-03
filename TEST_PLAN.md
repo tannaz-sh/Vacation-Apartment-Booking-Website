@@ -65,3 +65,58 @@ Device projects emulate Chromium viewports/input. Physical devices and Safari,
 customer-approved visual/content acceptance, live contact delivery, recovery mail,
 backups/restore, full apartment/media CMS and provider transaction acceptance
 remain open. No production-readiness claim follows from these passing tests.
+
+## Local S3 media & Smoobu QA procedure (3 December 2026)
+
+See [QA_STATUS.md](QA_STATUS.md) for current scores and open items across the two
+separate baselines (`4bd93b4ba76b180dcdbb03066326b80aead6d06f` on Render staging
+and `03452125e19488fc39bf8647b668faa77bd0efb5` locally).
+
+### 1. Local baseline (`MEDIA_STORAGE=local`)
+
+With Node `>=24.22.3 <25`, `pnpm@11.25.0`, and an isolated local PostgreSQL 17
+instance hosting `support_review_test` (with all `S3_*` variables unset):
+
+```sh
+corepack pnpm install --frozen-lockfile
+corepack pnpm typecheck
+corepack pnpm lint
+corepack pnpm test
+MEDIA_STORAGE=local corepack pnpm build
+MEDIA_STORAGE=local TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5433/support_review_test corepack pnpm test:cms
+```
+
+Verified on `03452125e19488fc39bf8647b668faa77bd0efb5`: `11` unit tests and `115`
+backend assertions (`16` bootstrap, `37` content/mail, `25` multipart media HTTP,
+`37` CMS/auth) passed without S3 credentials.
+
+### 2. Local private S3 verification (`MEDIA_STORAGE=s3`)
+
+Run S3 tests strictly against an isolated local PostgreSQL database and a local
+loopback HTTP S3-compatible server (`http://127.0.0.1:<port>`, SigV4-authenticated,
+path-style bucket):
+
+- **Configuration (`S3-CONFIG`):** Verify unset `MEDIA_STORAGE` defaults to `local`,
+  invalid modes/missing S3 settings fail closed (`HTTP 503` on `/api/health`,
+  non-zero CLI exit) without exposing secret values, `http://` endpoints are
+  permitted only for loopback (`127.0.0.1`, `localhost`, `[::1]`), and S3 errors
+  never fall back to `MEDIA_DIR`.
+- **Schema migration (`S3-MIGRATION`):** Verify `20261203_170057_private_media_storage`
+  on both an empty database and a pre-S3 database seeded with published apartments,
+  gallery captions, pages, and local media. Note: existing local files in
+  `MEDIA_DIR` are **not** automatically copied to S3 when switching `MEDIA_STORAGE=s3`.
+- **Single-image lifecycle (`S3-UPLOAD`, `S3-ACCESS`, `S3-RESTART`, `S3-CLEANUP`):**
+  Upload one owned test image (`>= 1200x900`), verify private S3 object creation
+  (main + `card` derivative) with `0` files in `MEDIA_DIR`, guest `403` before
+  approval and immediately after revocation on known `/api/cms/media/file/...`
+  URLs, `200` direct Payload response (`Cache-Control: private, no-store`, no
+  public bucket URL or `302` presigned redirect) when approved, matching SHA-256
+  checksums of downloaded files across an application restart with an empty
+  `MEDIA_DIR`, `400` block while referenced, and S3 object deletion after
+  detaching references.
+- **Fault injection (`S3-FAILURE`):** Verify unreachable loopback S3 ports and
+  invalid synthetic S3 credentials fail (`HTTP 500`) with `0` persisted DB rows,
+  `0` local fallback files, and `0` leaked secret values in responses or logs.
+- **External R2 gate (`R2-LIVE`):** Local loopback S3 verification does **not**
+  verify real Cloudflare R2 credentials, bucket policies, backups, or Render
+  durability; keep `R2-LIVE` blocked until an approved private bucket exists.

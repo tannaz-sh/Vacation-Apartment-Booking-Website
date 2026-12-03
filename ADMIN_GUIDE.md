@@ -37,10 +37,23 @@ account has been created. Do not send credentials in chat or commit them.
    `BOOTSTRAP_ADMIN_PASSWORD` (at least 14 characters), then run
    `pnpm cms:bootstrap`. This refuses to run when any administrator exists.
    Remove these two bootstrap variables afterwards.
-4. Sign in at `/admin`. Public registration is disabled. Further administrators
+4. Configure durable image storage before uploading production media:
+   - `MEDIA_STORAGE=local` (default when unset) stores files in `MEDIA_DIR` and
+     requires a mounted persistent volume outside `public/`.
+   - `MEDIA_STORAGE=s3` stores original WebP conversions and generated `card`
+     thumbnails under the `media/` prefix in a **private** S3-compatible bucket
+     (`S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`,
+     `S3_SECRET_ACCESS_KEY`; `http://` endpoints are accepted only on loopback
+     for isolated local testing). Never expose the bucket publicly; Payload enforces
+     approval checks and `Cache-Control: private, no-store` on `/api/cms/media/file/...`.
+   - **Important migration requirement:** Existing local images in `MEDIA_DIR` are
+     **not** automatically transferred when changing `MEDIA_STORAGE` from `local`
+     to `s3`. Perform a verified transfer (including generated derivatives under
+     `media/` and checksum verification) before switching storage backends.
+5. Sign in at `/admin`. Public registration is disabled. Further administrators
    can only be created by an authenticated administrator. All administrators have
    equal content/account permissions; no editor role is implemented.
-5. Configure and verify email transport and recovery before production handover.
+6. Configure and verify email transport and recovery before production handover.
    Password-reset delivery is deliberately unavailable until then; it must not
    log reset secrets or pretend to send mail. Agree a secure recovery procedure.
 

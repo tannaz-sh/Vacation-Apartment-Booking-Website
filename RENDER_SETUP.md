@@ -62,9 +62,28 @@ Runtime: Node 24.22.3; package manager: pnpm 11.25.0.
 - Set `SITE_URL` to the exact HTTPS staging origin without a trailing slash.
 - Set `DEVELOPMENT_FIXTURES=false`, `SITE_INDEXABLE=false`, `STAGING_MODE=true`; use staging access
   credentials to keep unfinished content private.
-- Store uploads in a mounted persistent directory and set `MEDIA_DIR` to it.
-  Never point it into `public/`. An ephemeral Render filesystem is unsuitable for
-  images that must survive deployments. No paid disk is provisioned by this code.
+- Store uploads in a mounted persistent directory and set `MEDIA_DIR` to it, or
+  configure opt-in private S3/R2 object storage (`MEDIA_STORAGE=s3`; see below).
+  Never point `MEDIA_DIR` into `public/`. An ephemeral Render filesystem is unsuitable for
+  images that must survive deployments. No paid disk or paid bucket is provisioned by this code.
+- **Opt-in private S3 / Cloudflare R2 media storage (`03452125`, not yet deployed on Render):**
+  - Default mode when `MEDIA_STORAGE` is omitted or set to `local` keeps filesystem
+    storage in `MEDIA_DIR` without requiring S3 credentials.
+  - Setting `MEDIA_STORAGE=s3` requires `S3_BUCKET`, `S3_REGION` (`auto` for R2
+    with `S3_ENDPOINT`), `S3_ENDPOINT` (`https://<account-id>.r2.cloudflarestorage.com`
+    for R2; plain `http://` is restricted to loopback addresses for isolated local
+    tests only), `S3_ACCESS_KEY_ID`, and `S3_SECRET_ACCESS_KEY` via the host's
+    secret store. Incomplete or invalid S3 settings fail closed (`503` on `/api/health`)
+    without falling back to local disk.
+  - Keep the S3/R2 bucket strictly private (no public domain, public ACL, or public
+    bucket policy). Payload serves approved files through `/api/cms/media/file/...`
+    with `Cache-Control: private, no-store` (`signedDownloads: false`, `clientUploads: false`)
+    so revoking image approval takes effect immediately.
+  - **No automatic migration of existing local files:** Enabling `MEDIA_STORAGE=s3`
+    does **not** copy existing files from `MEDIA_DIR` into S3/R2. Before switching an
+    environment with existing local media to `s3`, copy all media files and generated
+    derivatives under the `media/` object prefix into the private bucket and verify
+    checksums and `/api/cms/media/file/...` delivery first.
 - Set a verified mail sender and either SMTP or Resend settings. Render Free
   blocks SMTP ports 25/465/587; use a supported HTTPS email provider or an existing
   suitable paid service. Do not upgrade automatically.
