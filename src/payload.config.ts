@@ -8,6 +8,7 @@ import { Admins, SupportTopics } from './cms/collections.ts';
 import { Apartments, Media, Pages } from './cms/content-collections.ts';
 import sharp from 'sharp';
 import { emailAdapter } from './cms/email.ts';
+import { mediaStorage } from './cms/media-storage.ts';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 export default buildConfig({
@@ -21,6 +22,7 @@ export default buildConfig({
   i18n: { supportedLanguages: { de }, fallbackLanguage: 'de' },
   cors: [], csrf: process.env.SITE_URL ? [process.env.SITE_URL] : [],
   collections: [Admins, SupportTopics, Media, Apartments, Pages],
+  plugins: [mediaStorage()],
   sharp,
   upload: { limits: { fileSize: 10 * 1024 * 1024 }, abortOnLimit: true },
   db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 5000 },
