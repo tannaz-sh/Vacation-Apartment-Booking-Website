@@ -26,3 +26,10 @@ Real CI exposed and verified fixes for German 404 routing and CMS browser-test
 failure propagation. Keep failed-run history and inspect actual logs, not just
 the job badge. The generated Payload import map is explicitly configured so the
 support dashboard cards are present and tested through their normal entry link.
+
+2026-12-04: Production hosting and durable media decision
+- **Selected hosting topology:** Website (Next.js / Payload CMS), managed PostgreSQL, and durable image storage will all remain on **Render**.
+- **Durable media storage:** Images will use a **Render Persistent Disk** (`MEDIA_STORAGE=local` with `MEDIA_DIR` mounted outside `public/`). External Cloudflare R2 / S3 object storage (`R2-LIVE`) is **superseded / not selected** (not `PASS`).
+- **Optional S3 code preparation:** Existing opt-in `MEDIA_STORAGE=s3` code (`03452125e19488fc39bf8647b668faa77bd0efb5`) remains unchanged in the repository, disabled by default.
+- **Budget and purchasing gate:** Later production target budget on Render is approximately **50–60 EUR/month**. Currently the project remains strictly on the free Render tier; any paid provisioning requires an itemized cost breakdown and explicit operator approval beforehand.
+- **Required future verification:** Instead of `R2-LIVE`, later pre-production QA must verify **Render Persistent Disk persistence** across restarts/redeploys (and account for Render's single-instance Persistent Disk attachment constraint) plus **Render PostgreSQL and disk backup/restore** procedures.

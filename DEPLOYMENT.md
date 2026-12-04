@@ -16,7 +16,11 @@ The current preview has no persistent customer database/admin; reset email is di
 Install locked dependencies, configure environment outside Git, run typecheck/lint/unit/build/E2E. Use a private staging hostname with authentication and noindex. Set DEVELOPMENT_FIXTURES=false. Keep robots disallow until launch acceptance; SITE_INDEXABLE alone does not remove the deliberate robots block. Do not expose unfinished legal/contact pages as a live service.
 
 ## Planned production topology
-Node-compatible Next.js host + Payload + PostgreSQL + durable media. Host/vendor and pricing pending. Confirm supported Node/Next/Payload matrix, HTTPS, trusted proxy/origin behavior, secret management, media limits, database connectivity and operator-owned account recovery before deployment.
+Node-compatible Next.js host + Payload + PostgreSQL + durable media on **Render** (4 December 2026 decision in `DECISIONS.md`):
+- Website runtime, managed PostgreSQL, and durable image storage remain on Render; images use a **Render Persistent Disk** (`MEDIA_STORAGE=local`, `MEDIA_DIR` mounted outside `public/`).
+- Later target production budget: approximately **50–60 EUR/month** on Render. Stay on the free tier for now; any paid provisioning requires an itemized cost breakdown and explicit operator approval beforehand.
+- `R2-LIVE` is **superseded / not selected** (not `PASS`); the optional `MEDIA_STORAGE=s3` code remains unchanged in the repository, disabled by default.
+- Confirm supported Node/Next/Payload matrix, HTTPS, trusted proxy/origin behavior, secret management, Persistent Disk size/single-instance attachment limits, database connectivity, and operator-owned account recovery before deployment.
 
 ## Backup procedure to implement/rehearse
 Local recovery rehearsal passed on 30 November: 15 assertions verified restored
@@ -50,6 +54,7 @@ Provider-specific work still required:
 2. Before migrations, take a timestamped database dump, media snapshot, deployed commit ID and configuration inventory (without secret values in logs).
 3. Restore to an isolated database/media location; apply matching application revision; verify login, published/draft separation, gallery assets, Smoobu mapping and content counts.
 4. Record restore time, validation results and recovery objectives agreed with operator. No provider backup/restore capability is claimed until tested there.
+5. Verify **Render Persistent Disk persistence** (`RENDER-DISK-PERSISTENCE`) across restarts/redeployments and rehearse Render PostgreSQL + Persistent Disk backup/restore (`RENDER-BACKUP-RESTORE`) prior to production release.
 
 ## Rollback procedure
 Retain prior built release and environment configuration. If a release fails, disable traffic/new writes, assess migration compatibility, switch to prior compatible release and run smoke checks. For incompatible migrations restore the matching pre-migration database and media snapshot, explicitly accounting for intervening content writes. Never roll back Smoobu reservation records from this website. Restore traffic only after operator verification. Document incident and follow-up.

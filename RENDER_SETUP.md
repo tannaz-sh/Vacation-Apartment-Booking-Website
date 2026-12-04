@@ -49,6 +49,12 @@ resources; diagnose an actual failure before proposing any paid alternative.
 Use the existing operator-owned Render account. This document does not create,
 upgrade or deploy any service. Inspect existing services and costs first.
 
+**Hosting & durable media decision (4 December 2026, `DECISIONS.md`):**
+- Website runtime, managed PostgreSQL, and durable image storage will remain on **Render**.
+- Durable image storage will use a **Render Persistent Disk** (`MEDIA_STORAGE=local` with `MEDIA_DIR` mounted outside `public/`).
+- Later target budget: approximately **50–60 EUR/month** on Render. Stay strictly on the free tier for now; any paid booking requires an itemized cost breakdown and explicit operator approval first.
+- `R2-LIVE` is **superseded / not selected** (not `PASS`). The optional `MEDIA_STORAGE=s3` code remains unchanged in the repository, disabled by default. Later pre-production QA must verify Render Persistent Disk persistence (`RENDER-DISK-PERSISTENCE`) and PostgreSQL + disk backup/restore (`RENDER-BACKUP-RESTORE`). Note that attaching a Render Persistent Disk restricts the web service to a single instance.
+
 Repository: `https://github.com/tannaz-sh/Vacation-Apartment-Booking-Website`
 Branch: `review/quality-gate` (never another owner's repository).
 Runtime: Node 24.22.3; package manager: pnpm 11.25.0.

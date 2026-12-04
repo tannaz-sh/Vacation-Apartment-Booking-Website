@@ -117,9 +117,12 @@ path-style bucket):
 - **Fault injection (`S3-FAILURE`):** Verify unreachable loopback S3 ports and
   invalid synthetic S3 credentials fail (`HTTP 500`) with `0` persisted DB rows,
   `0` local fallback files, and `0` leaked secret values in responses or logs.
-- **External R2 gate (`R2-LIVE`):** Local loopback S3 verification does **not**
-  verify real Cloudflare R2 credentials, bucket policies, backups, or Render
-  durability; keep `R2-LIVE` blocked until an approved private bucket exists.
+- **External R2 gate (`R2-LIVE` — superseded / not selected on 4 December 2026):**
+  Local loopback S3 verification does **not** verify real Cloudflare R2 credentials,
+  bucket policies, backups, or Render durability. Per the 4 December 2026 hosting
+  decision (`DECISIONS.md`), external R2/S3 is **not selected** (`R2-LIVE` marked
+  `superseded / not selected`, never `PASS`); the optional S3 code remains unchanged
+  in the repository while Render Persistent Disk is selected instead.
 
 ### 3. Smoobu embedded booking & mobile calendar verification (4 December 2026)
 
@@ -139,3 +142,39 @@ Verified against Render deployment `dep-dc899859fdbs73b24log` (commit
   retaining cached desktop resize offsets. Verify both arrival-triggered auto-open
   and direct clicks on `Abreise`, full date readability (`10.02.27` / `14.02.27`),
   result cards, and inline guest-form expansion without submitting a reservation.
+
+### 4. Selected Render Persistent Disk topology & Contact/Recovery QA plan (4 December 2026)
+
+- **Hosting & durable storage topology (`DECISIONS.md`):** Website runtime,
+  managed PostgreSQL, and durable image storage remain on **Render** using a
+  **Render Persistent Disk** (`MEDIA_STORAGE=local`, `MEDIA_DIR` mounted outside
+  `public/`). Planned production target budget: ~50–60 EUR/month on Render. Stay on
+  free staging now; any paid provisioning requires an itemized quote and explicit
+  operator approval first.
+- **Render durability gates (replacing `R2-LIVE`):**
+  - `RENDER-DISK-PERSISTENCE`: Verify uploads in `MEDIA_DIR` on the Render Persistent
+    Disk survive service restarts and redeployments with intact checksums, approval
+    access controls, and single-instance scaling boundaries.
+  - `RENDER-BACKUP-RESTORE`: Rehearse managed Render PostgreSQL backup/restore and
+    Persistent Disk snapshot recovery before production handover.
+- **Contact & Admin Recovery isolated local QA (`756bb44f4a985a97103813fc716fb2642b0c286a`):**
+  Requires Node `>=24.22.3 <25`, `pnpm@11.25.0`, an isolated local PostgreSQL 17
+  database (`MEDIA_STORAGE=local`), Playwright Chromium, synthetic content, and a
+  strictly local test mailbox (no external emails to Finn or real recipients, no
+  resets of real admin accounts):
+  - `CONTACT-BASELINE`: `pnpm install --frozen-lockfile`, `typecheck`, `lint`, `build`,
+    and existing contact/mail unit & CMS checks.
+  - `CONTACT-VALIDATION`: `/` and `/kontakt` at Desktop and `375px` (invalid fields
+    and missing privacy consent blocked; API validation, honeypot, and `Origin` checks).
+  - `CONTACT-PENDING`: Delayed server response (`aria-busy="true"`, disabled inputs and
+    submit button, single `POST` per form on rapid clicks, no auto-retry or input loss).
+  - `CONTACT-RESULTS`: Only `status=accepted` confirms and resets form; `400`, `429`,
+    `503`, network drop, and invalid JSON keep inputs, re-enable controls, clear stale
+    status on next submit, and state unconfirmed delivery when a response is lost.
+  - `CONTACT-LOCAL-MAIL`: Browser → local API → mail adapter → local test mailbox
+    (or local TLS/AUTH SMTP test server with trusted test cert without weakening SMTP
+    security) verifying recipient, sender, `Reply-To`, body, and error handling; mocks
+    marked explicitly as non-proof of SMTP transport. `MAIL-LIVE` stays separately `BLOCKED`.
+  - `RECOVERY-LOCAL`: Disposable local test admin password-reset flow (captured local
+    reset link, valid reset switches password and invalidates old password, rejects
+    invalid/expired/reused tokens, min password length, throttling, no user enumeration).

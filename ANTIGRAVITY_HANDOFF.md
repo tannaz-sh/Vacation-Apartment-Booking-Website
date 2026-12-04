@@ -221,9 +221,17 @@ allow growth without overprovisioning. Stack: TypeScript, Next.js 16, React 19,
 Payload CMS, PostgreSQL 16+, own HTML/CSS and embedded Smoobu booking engine.
 
 Compare Hobby workspace plus the smallest **measured stable** paid web instance,
-managed PostgreSQL with daily backups and no 30-day expiry, and durable S3 image
-storage (e.g. Cloudflare R2 via `@payloadcms/storage-s3`). No sleeping production
-service; TLS, private environment secrets and migrations must be supported.
+managed PostgreSQL with daily backups and no 30-day expiry, and durable image
+storage. **4 December 2026 update (`DECISIONS.md`):** Website, PostgreSQL, and
+durable image storage are planned to remain on **Render** using a **Render
+Persistent Disk** (`MEDIA_STORAGE=local`, `MEDIA_DIR` mounted outside `public/`)
+within a later target budget of approximately **50–60 EUR/month**. External
+Cloudflare R2 (`R2-LIVE`) is **superseded / not selected** (not `PASS`), while
+the optional `MEDIA_STORAGE=s3` code stays unchanged in the repository. Stay on
+the free Render tier now; any paid provisioning requires a concrete itemized
+cost breakdown and explicit operator approval first, followed by
+`RENDER-DISK-PERSISTENCE` and `RENDER-BACKUP-RESTORE` verification. No sleeping
+production service; TLS, private environment secrets and migrations must be supported.
 Verify actual webhook requirements rather than assuming an iframe provides them.
 
 Break out workspace, compute, DB compute/storage, backup retention/restore,

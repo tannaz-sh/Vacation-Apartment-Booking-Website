@@ -10,7 +10,50 @@ This checkpoint tracks the current QA status, scores, blockers, and next steps; 
 - Only `tannaz-sh/Vacation-Apartment-Booking-Website`, branch `review/quality-gate` (GitHub operator `pashmak2233`). No Thirtyfold, default-branch merge, production deployment, or paid upgrade.
 - Failed checks below 8/10 remain open until corrected and retested. Blocked/unexecuted checks have no score. Scores apply to the observed scope, not complete release readiness.
 
-## Checkpoint — 4 December 2026 (08:11–08:28 CET): Smoobu retest with temporary QA rates & mobile calendar verification
+## Checkpoint — 4 December 2026 (16:58–17:02 CET): Contact & Recovery QA (Blocked Locally) and Hosting Decision
+
+- **Target application revision (undeployed on Render):** `756bb44f4a985a97103813fc716fb2642b0c286a` (`fix: preserve contact form state during uncertain delivery [skip ci]`), on `review/quality-gate` only.
+- **Latest confirmed deployed Render revision:** `4bd93b4ba76b180dcdbb03066326b80aead6d06f` (`dep-dc899859fdbs73b24log`), unchanged; no Render changes, paid services, or deployments were performed.
+- **Intended isolated local environment:** Separate local PostgreSQL test database, `MEDIA_STORAGE=local`, synthetic content, and a strictly local test mailbox (`http://127.0.0.1:3000` intended; server not started).
+- **Local prerequisite check outcome (4 December 2026, ~16:58–17:01 CET, Windows host):**
+  - Repository cloned/fast-forwarded cleanly to `756bb44f4a985a97103813fc716fb2642b0c286a`.
+  - Required local runtime and database tools are **not installed** on this machine:
+    - `cmd /c "node -v"` → exit code `1` (`node` not found)
+    - `cmd /c "corepack pnpm --version"` → exit code `1` (`corepack` not found)
+    - `cmd /c "psql --version"` → exit code `1` (`psql` not found)
+    - `where.exe node corepack pnpm psql pg_ctl` → exit code `1` (none found)
+    - `Test-Path .local` → `False`; `node_modules` absent; no Node.js, PostgreSQL, Docker, or WSL installations present in `Program Files`, user directories, or Windows Uninstall Registry.
+  - Because `Node.js 24`, `pnpm`, `PostgreSQL`, and `Playwright` browsers are unavailable on this host, **all requested local contact and recovery checks are `BLOCKED` (no scores assigned)**. No source-inspection results are claimed as test passes.
+- **Note on prior Smoobu / S3 checks:** Not re-run per scope boundary.
+
+### Contact & Recovery QA table — 4 December 2026 (`756bb44f4a985a97103813fc716fb2642b0c286a`, local isolated scope)
+
+| ID | Status | Score /10 | Expected | Observed | Evidence | Next action |
+| --- | --- | --- | --- | --- | --- | --- |
+| CONTACT-BASELINE | BLOCKED | — | Frozen install (`pnpm install --frozen-lockfile`), `typecheck`, `lint`, `build`, and existing contact/mail tests pass with exit code `0`. | Could not run: `node`, `corepack`/`pnpm`, and `psql` are absent on this host (`node -v`, `corepack pnpm --version`, `psql --version` all exited `1`). | Prerequisite probes (`17:00 CET`, exit `1`) | Run on a host with Node `>=24.22.3 <25`, `pnpm@11.25.0`, and isolated local PostgreSQL 17. |
+| CONTACT-VALIDATION | BLOCKED | — | `/` and `/kontakt` forms (Desktop & `375px`) block invalid input and missing privacy consent; API enforces validation, honeypot, and `Origin`. | Not executed (`CONTACT-BASELINE` blocked; no Node/Playwright/PostgreSQL runtime). | Prerequisite probes (exit `1`) | Execute once local Node/PostgreSQL/Playwright prerequisites are present. |
+| CONTACT-PENDING | BLOCKED | — | Delayed server response locks inputs/submit (`aria-busy="true"`); rapid repeated clicks trigger only one `POST` per form; no auto-retry or input loss. | Not executed (`CONTACT-BASELINE` blocked). | Prerequisite probes (exit `1`) | Execute once local runtime is available. |
+| CONTACT-RESULTS | BLOCKED | — | Only `status=accepted` confirms acceptance and resets form; `400`/`429`/`503`/network drop/invalid JSON preserve inputs, re-enable controls, clear stale status on next attempt, and report dropped responses as unconfirmed. | Not executed (`CONTACT-BASELINE` blocked). | Prerequisite probes (exit `1`) | Execute once local runtime is available. |
+| CONTACT-LOCAL-MAIL | BLOCKED | — | Browser → local API → mail adapter → local test sink verifies recipient, sender, `Reply-To`, and body; provider failures never report false acceptance; TLS/AUTH security preserved (mocks marked separately). | Not executed (`CONTACT-BASELINE` blocked; no local Node/PostgreSQL/local TLS-AUTH test mail server). | Prerequisite probes (exit `1`) | Execute against local test mailbox / TLS-AUTH SMTP sink once prerequisites exist; keep external delivery separately `BLOCKED`. |
+| RECOVERY-LOCAL | BLOCKED | — | Disposable local test admin password-reset flow: captured reset mail & local link, valid reset switches password and rejects old password, rejects invalid/expired/reused tokens, enforces min length and rate limits, unknown email reveals no account existence. | Not executed (`CONTACT-BASELINE` blocked; no local PostgreSQL/Node runtime). | Prerequisite probes (exit `1`) | Execute with disposable local test admin once local runtime is available. |
+| MAIL-LIVE | BLOCKED | — | Verified external delivery to Finn's production inbox with approved sender/domain. | Not executed (intentionally out of local scope; local tests never prove external inbox delivery). | Scope boundary (`4 December 2026`) | Remains separately `BLOCKED` until approved sender/domain and operator-authorized live delivery test. |
+
+### Hosting & durable storage decision — 4 December 2026
+
+- **Decision:** Website (Next.js / Payload CMS), managed PostgreSQL, and durable image storage will all remain on **Render**; images will use a **Render Persistent Disk** (`MEDIA_STORAGE=local` with `MEDIA_DIR` mounted outside `public/`).
+- **Target production budget:** Approximately **50–60 EUR/month** for Render. Currently the project stays strictly on the **free tier**; any paid purchase or upgrade requires a concrete itemized cost breakdown and explicit operator approval first.
+- **Optional S3 code (`03452125`):** Remains unchanged in the repository as an optional setting, not selected for Render production.
+- **Updated durability & backup gates:**
+
+| ID | Status | Score /10 | Expected | Observed | Evidence | Next action |
+| --- | --- | --- | --- | --- | --- | --- |
+| R2-LIVE | SUPERSEDED / NOT SELECTED | — | External Cloudflare R2 / S3 bucket and live R2 durability verification. | **Superseded / not selected** (never `PASS`) per 4 December 2026 hosting decision to keep durable media on Render Persistent Disk. Optional S3 code remains unchanged in git. | Hosting decision (`4 December 2026`, `DECISIONS.md`) | Do not provision R2; replaced by `RENDER-DISK-PERSISTENCE` and `RENDER-BACKUP-RESTORE`. |
+| RENDER-DISK-PERSISTENCE | BLOCKED | — | Uploaded media on Render Persistent Disk (`MEDIA_DIR`) survives service restarts and redeployments; access controls and single-instance disk constraints verified. | Not yet provisioned or tested; staging currently runs on free ephemeral disk. | Scope boundary (`4 December 2026`) | Verify after itemized Render quote and operator approval for persistent staging/production. |
+| RENDER-BACKUP-RESTORE | BLOCKED | — | Managed Render PostgreSQL backups and Render Persistent Disk snapshot/restore rehearsed end-to-end without data or media loss. | Not yet provisioned or tested; free Render DB expires 31 December 2026 without production backup/restore coverage. | Scope boundary (`4 December 2026`) | Verify before production launch once paid Render DB + Persistent Disk are approved. |
+
+---
+
+## Historical checkpoint — 4 December 2026 (08:11–08:28 CET): Smoobu retest with temporary QA rates & mobile calendar verification
 
 - **Tested environment:** Render Staging (`https://rf-sauerland-form-test-cjwe.onrender.com/buchen`)
 - **Verified deployed Render revision:** Deployment `dep-dc899859fdbs73b24log`, application commit `4bd93b4ba76b180dcdbb03066326b80aead6d06f` (`fix: complete tested staging bootstrap rollout`), confirmed in Render Dashboard (`srv-dc7k2cp7lnhs73c0o7ng`) on `2026-12-04 08:14 CET`. (Local S3 commit `03452125e19488fc39bf8647b668faa77bd0efb5` was not re-run per scope and remains undeployed on Render; `R2-LIVE` stays `BLOCKED`.)
@@ -30,7 +73,7 @@ This checkpoint tracks the current QA status, scores, blockers, and next steps; 
 | NAV-1 | PASS | 9/10 | On `/buchen` (Desktop & `375px` mobile): form and result cards usable; search and apartment selection stay embedded without full-site redirect; dates readable; no clipping or horizontal overflow. | Confirmed on live Render `/buchen` in Firefox (`Desktop` + `375px` mobile) and pixel-measured in Edge (`1280x900` & `375x812`): clicking `"Buchungsformular laden"` renders the widget inline; searching `10.02.27–14.02.27` (`2` guests) shows both `Neuastenberg` and `Silbach` (`400.00 €`) cards; clicking `"Jetzt buchen!"` opens the contact/summary step inline inside `/buchen` (`iFrameResize` grows iframe height from `600px` → `718px` on results → `1126px` Desktop / `1950px` Mobile on checkout) with `hostUrl` remaining `/buchen` and `hostScrollWidth` equal to viewport (`1280px` / `375px`, zero horizontal overflow). | Operator Firefox session on Render (`08:27 CET`) + Playwright/Edge measurements & screenshots (`08:18–08:21 CET`) | Supersedes the 3 December `7/10` result. *(Minor non-blocking UI note: fixed floating `Hilfe` button sits at bottom-right while scrolling; scrolling slightly further clears all iframe controls).* |
 | NAV-1-MOBILE-CALENDAR | PASS | 8/10 | Separate evaluation of the prior `375px` mobile date-input truncation and `Abreise` calendar overflow (both auto-open after `Anreise` selection and direct click on `Abreise`). | **On `/buchen` at `375px` (`frameInnerWidth: 335px` inside host `20px` side padding):** Smoobu stacks inputs in a single column (`boxWidth: 232px`, inner text width `206px` vs `64.2px` text width for `10.02.27` / `14.02.27` → `clipped: false`, dates completely readable). **Both** `Abreise` calendar paths — auto-opening right after picking `10.02.27` **and** clicking `#dpDeparture` directly — position identically at `left: 38.4px`, `right: 319.0px` (`width: 280.6px`, `height: 305px`) inside `335px` (`frameScrollWidth: 335px`, all February days `1–28` visible, zero clipping/overflow). A responsive sweep across `[360, 375, 390, 412, 430, 768, 820, 1024, 1280]px` on `/buchen` confirmed `dateClipped: false` and `autoDepOverflowRight: false` at every width. **Why 3 Dec differed:** the 3 Dec check resized an already-open `1280px` standalone `booking.smoobu.com` tab down to `375px` without reload, leaving Bootstrap Datepicker anchored to cached desktop `x: 355px` coordinates and `375px` unpadded 2-column inputs. *(Scored `8/10` noting that dynamically shrinking a desktop browser window mid-interaction without reopening/reloading is a minor Smoobu widget quirk, while real mobile loads pass cleanly).* | Scrolled `375px` screenshots + 9-width DOM/canvas geometry sweep (`08:18–08:21 CET`, exit `0`) | Closed (`>= 8/10`); no host CSS or code change needed. |
 | HEALTH-POST | PASS | 9/10 | `/api/health` returns `HTTP 200 {"status":"ok"}` after testing. | `HTTP 200 {"status":"ok"}` in `167 ms` at `2026-12-04T08:27:45+01:00`. | PowerShell HTTP probe (exit `0`) | None. |
-| R2-LIVE | BLOCKED | — | External Cloudflare R2 / S3 bucket, production backups, and Render durable deployment. | Intentionally not re-run; no external S3/R2 account provisioned yet. | Scope boundary (`4 December 2026`) | Remains `BLOCKED` until approved private R2 bucket is created. |
+| R2-LIVE | BLOCKED *(superseded / not selected on 4 Dec 2026)* | — | External Cloudflare R2 / S3 bucket, production backups, and Render durable deployment. | Intentionally not re-run; no external S3/R2 account provisioned. Superseded on 4 December 2026 by Render Persistent Disk decision (see top checkpoint). | Scope boundary (`4 December 2026`) | Replaced by `RENDER-DISK-PERSISTENCE` and `RENDER-BACKUP-RESTORE`. |
 
 ---
 

@@ -38,14 +38,20 @@ account has been created. Do not send credentials in chat or commit them.
    `pnpm cms:bootstrap`. This refuses to run when any administrator exists.
    Remove these two bootstrap variables afterwards.
 4. Configure durable image storage before uploading production media:
-   - `MEDIA_STORAGE=local` (default when unset) stores files in `MEDIA_DIR` and
-     requires a mounted persistent volume outside `public/`.
-   - `MEDIA_STORAGE=s3` stores original WebP conversions and generated `card`
-     thumbnails under the `media/` prefix in a **private** S3-compatible bucket
-     (`S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`,
-     `S3_SECRET_ACCESS_KEY`; `http://` endpoints are accepted only on loopback
-     for isolated local testing). Never expose the bucket publicly; Payload enforces
-     approval checks and `Cache-Control: private, no-store` on `/api/cms/media/file/...`.
+   - **Selected production strategy (4 December 2026):** Keep `MEDIA_STORAGE=local`
+     (default when unset) and mount a **Render Persistent Disk** at `MEDIA_DIR`
+     outside `public/`. Later pre-production QA must verify Render Persistent Disk
+     persistence (`RENDER-DISK-PERSISTENCE`) and backup/restore
+     (`RENDER-BACKUP-RESTORE`).
+   - **Optional S3 / R2 capability (not selected for Render production):**
+     `MEDIA_STORAGE=s3` remains available unchanged in code (`0345212`), storing
+     original WebP conversions and generated `card` thumbnails under the `media/`
+     prefix in a **private** S3-compatible bucket (`S3_BUCKET`, `S3_REGION`,
+     `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`; `http://`
+     endpoints are accepted only on loopback for isolated local testing). Never
+     expose a bucket publicly; Payload enforces approval checks and
+     `Cache-Control: private, no-store` on `/api/cms/media/file/...`. External R2
+     (`R2-LIVE`) is marked `superseded / not selected`.
    - **Important migration requirement:** Existing local images in `MEDIA_DIR` are
      **not** automatically transferred when changing `MEDIA_STORAGE` from `local`
      to `s3`. Perform a verified transfer (including generated derivatives under
