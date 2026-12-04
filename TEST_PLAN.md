@@ -120,3 +120,22 @@ path-style bucket):
 - **External R2 gate (`R2-LIVE`):** Local loopback S3 verification does **not**
   verify real Cloudflare R2 credentials, bucket policies, backups, or Render
   durability; keep `R2-LIVE` blocked until an approved private bucket exists.
+
+### 3. Smoobu embedded booking & mobile calendar verification (4 December 2026)
+
+Verified against Render deployment `dep-dc899859fdbs73b24log` (commit
+`4bd93b4ba76b180dcdbb03066326b80aead6d06f`):
+
+- **Temporary QA test parameters (must be replaced before go-live):** No external
+  booking portals are connected; `Neuastenberg` (`3587886`) and `Silbach`
+  (`3587887`) carry temporary test rates of `100 €` per night for `10.–13.02.2027`
+  inclusive (`400.00 €` for `10.–14.02.2027`), minimum stay `2` nights, maximum
+  `2` guests, and `0 €` fees. Replace all temporary Smoobu values with approved
+  production rates, capacities, fees, and payment settings prior to launch.
+- **Responsive testing note:** Reload `/buchen` after switching browser DevTools
+  to `375px` mobile emulation so the embedded Smoobu Bootstrap Datepicker
+  computes mobile stacked field widths (`232px` inside the `335px` padded iframe)
+  and mobile popover coordinates (`left: 38.4px`, `right: 319.0px`) rather than
+  retaining cached desktop resize offsets. Verify both arrival-triggered auto-open
+  and direct clicks on `Abreise`, full date readability (`10.02.27` / `14.02.27`),
+  result cards, and inline guest-form expansion without submitting a reservation.
