@@ -262,3 +262,12 @@ elevation, system-wide installers, or modifying repository lockfiles:
      rejected `13`-character attempt, rejection of reused/invalid/expired tokens (`403`),
      unknown-email non-enumeration, `429` request throttling, and `Admins` `create`/`PATCH`/UI
      name-only updates without altering existing password hashes.
+5. **Live local TLS 1.3 SMTP & Render post-rollout smoke verification (`5–6 December 2026`):**
+   - `CONTACT-LOCAL-SMTP-TLS` passed (`31/31` contact checks + `21/21` recovery checks,
+     `TLS_AES_256_GCM_SHA384` + `SMTP AUTH PLAIN` on `127.0.0.1:465` via `NODE_EXTRA_CA_CERTS`
+     with `requireTLS: true` and `rejectUnauthorized: true` untouched) against `fe40e84`.
+   - On Render deployment `dep-dc9n4huk1f9s73ff39b0` (`589c5fa` / `fe40e84`), operator
+     Firefox verification completed `ADMIN-SMOKE`, `CONTACT-STAGING` (Desktop + `375px`,
+     `CONTACT_ENABLED=false`), and `MEDIA-LOCAL-SMOKE` (`1600x1200` synthetic PNG,
+     `403` before approval and after revocation, visible when approved, cleaned up),
+     with `HEALTH-PRE` and `HEALTH-POST` returning `HTTP 200 {"status":"ok"}`.

@@ -1,17 +1,40 @@
-# QA status — 5 December 2026
+# QA status — 6 December 2026
 
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
 
 ## Ownership and scope
 
-- **Temporary operator-approved exception (5 December 2026):** Codex takes over QA execution and GitHub QA documentation while Antigravity's weekly allowance is exhausted. Restore the normal split below when Antigravity is available again. This exception does not authorize paid resources, production release, weakened authentication, or real guest transactions.
-- **Antigravity** owns all frontend, backend, integration, and acceptance tests, reproduces defects with reproducible evidence, maintains all project documentation on GitHub, and commits/pushes documentation updates to `review/quality-gate` without modifying application code or deployment configuration.
+- **Antigravity** owns all frontend, backend, integration, and acceptance tests, reproduces defects with reproducible evidence, maintains all project documentation on GitHub, and commits/pushes documentation updates to `review/quality-gate` without modifying application code or deployment configuration. *(Normal split restored on 5–6 December 2026; the temporary 5 December exception below is historical).*
 - **Codex** owns development, code fixes, and necessary deployments, explains changes, prepares targeted test assignments, and uses Antigravity's results and GitHub documentation when continuing work. Codex does not perform QA testing or maintain GitHub QA documentation.
 - The operator forwards prompts and sanitized results between Antigravity and Codex; no direct agent-to-agent connection exists.
 - Only `tannaz-sh/Vacation-Apartment-Booking-Website`, branch `review/quality-gate` (GitHub operator `pashmak2233`). No Thirtyfold, default-branch merge, production deployment, or paid upgrade.
 - Failed checks below 8/10 remain open until corrected and retested. Blocked/unexecuted checks have no score. Scores apply to the observed scope, not complete release readiness.
 
-## Current checkpoint — 5 December 2026 (16:21–16:25 CET): Render rollout verification and browser-access blocker
+## Current checkpoint — 5–6 December 2026 (23:35–00:06 CET): Render post-rollout smoke checks & live local TLS 1.3 SMTP verification
+
+Two strictly separated environments were verified without modifying application code, Render settings, or paid resources:
+
+1. **Render Staging (`https://rf-sauerland-form-test-cjwe.onrender.com`):**
+   - Live deployment: `dep-dc9n4huk1f9s73ff39b0` (deployed revision `589c5fa3b3acffe10a93d80080c22e9159468ac7`, application baseline `fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e`).
+   - Browser: Operator Mozilla Firefox session (authenticated `/admin` context + private guest context, Desktop & `375px` responsive viewport) plus PowerShell HTTP probes (`HEALTH-PRE` at `23:35:52 CET` and `HEALTH-POST` at `00:05:52 CET`).
+2. **Isolated Local TLS 1.3 + AUTH SMTP Verification (`fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e` / `7a5f867`):**
+   - Windows x64 host without antivirus loopback TLS interception (`Node v24.22.3`, `pnpm 11.25.0`, isolated `PostgreSQL 17.4` on `127.0.0.1:5433`, headless Microsoft Edge via Playwright, local Next.js server at `http://127.0.0.1:3250`, and a local Implicit-TLS `127.0.0.1:465` + `SMTP AUTH PLAIN` server verified against an ephemeral RSA-2048 X.509v3 Root CA via `NODE_EXTRA_CA_CERTS` with `requireTLS: true` and `rejectUnauthorized: true` untouched).
+
+| ID | Status | Score /10 | Expected | Observed | Evidence | Next action |
+| --- | --- | --- | --- | --- | --- | --- |
+| DEPLOY-HEALTH-AUTH | PASS | 9/10 | `/api/health` returns `200 {"status":"ok"}` before and after smoke checks; unauthenticated `/admin` and `/kontakt` return `401`. | `HEALTH-PRE` (`23:35:52 CET`): `HTTP 200 {"status":"ok"}` (`148 ms`), unauthenticated `/admin` & `/kontakt` returned `401`. `HEALTH-POST` (`00:05:52 CET`): `HTTP 200 {"status":"ok"}` (`129 ms`). | PowerShell HTTP probes (exit `0`) | None for free staging smoke scope (does not establish sustained paid memory headroom). |
+| ADMIN-SMOKE | PASS | 9/10 | Existing admin can log in and open dashboard, apartments, and media; no first-account screen or failed fetch. | Existing admin (`review@example.test`) signed into `/admin` in Firefox cleanly; Dashboard, `Ferienwohnungen`, and `Bilder` loaded without errors or first-account prompt. | Operator Firefox session on Render (`00:00 CET`) | Supersedes the 5 December Cloud-Browser tooling block. |
+| CONTACT-STAGING | PASS | 9/10 | On `/` and `/kontakt`, Desktop and `375px`: validation and pending state work; disabled delivery (`CONTACT_ENABLED=false`) produces no false success and preserves inputs. | Verified in private Firefox guest context on `/` and `/kontakt` (Desktop & `375px` mobile): submitting without privacy consent was blocked; submitting valid synthetic fields with `CONTACT_ENABLED=false` displayed `"Der Nachrichtenversand ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut."` (no false success) while preserving all entered values; `375px` layout had no horizontal overflow. | Operator Firefox guest session on Render (`00:00 CET`) | Supersedes the 5 December Cloud-Browser block. Keep `CONTACT_ENABLED=false` until approved privacy notice & live sender are ready. |
+| MEDIA-LOCAL-SMOKE | PASS | 9/10 | One owned synthetic image uploaded, previewed, saved, reopened, and associated with a draft apartment; approval/revocation enforced; synthetic records cleaned up. | Uploaded 1 synthetic `1600x1200` PNG (`qa-synthetic-1600x1200.png`), verified preview, draft apartment association & reload persistence, and draft apartment isolation (`Seite nicht gefunden`). Direct guest file URL (`/api/cms/media/file/...`) returned `403` JSON (`"Du hast keine Berechtigung, diese Aktion auszuführen."`) while unapproved, rendered the dark-green image immediately after approval, returned `403` immediately after revoking approval, and synthetic records were deleted. *(Note: verifies ephemeral `/tmp` media workflow within one running instance, not restart persistence).* | Operator Firefox admin + guest session on Render (`00:00–00:05 CET`) | Supersedes the 5 December Cloud-Browser block. |
+| CONTACT-LOCAL-SMTP-TLS | PASS | 9/10 | End-to-end Browser → local API → `nodemailerAdapter` → local TLS + AUTH SMTP socket delivery with a trusted local test certificate (`requireTLS: true`, `rejectUnauthorized: true`). | Built `fe40e84` (`exit 0`) and executed full suite (`exit 0`): `TLS_AES_256_GCM_SHA384` handshake + `SMTP AUTH PLAIN` verified on `127.0.0.1:465` via `NODE_EXTRA_CA_CERTS`. All `31/31` contact mail checks (`/` & `/kontakt` browser submissions, `To`, `From`, `Reply-To`, subject, body, unpublished `datenschutz` `503` block, `535`/`550`/`554` SMTP error handling with preserved inputs & zero secret/PII log leaks, `429` quota) plus `21/21` `RECOVERY-LOCAL` checks over real TLS SMTP (`shortPasswordResetStatus = 400`) passed. | Isolated local TLS 1.3 SMTP + Playwright/Edge run (`23:36–23:39 CET`, exit `0`) | Supersedes the host-specific Avast TLS block from the earlier host. |
+| MAIL-LIVE | BLOCKED | — | Verified external email delivery to Finn's production inbox. | Not executed; requires approved production sender/domain and operator authorization. | Scope boundary (`6 December 2026`) | Remains `BLOCKED` until live mail setup & authorization. |
+| RENDER-DISK-PERSISTENCE | BLOCKED | — | Durable image persistence on Render Persistent Disk (`MEDIA_DIR`) across restarts/redeploys. | Not yet provisioned; staging remains on free tier. | Scope boundary (`6 December 2026`) | Verify after itemized Render quote and operator approval. |
+| RENDER-BACKUP-RESTORE | BLOCKED | — | Managed Render PostgreSQL backup/restore and Persistent Disk snapshot recovery rehearsal. | Not yet provisioned; free Render DB expires `31 December 2026`. | Scope boundary (`6 December 2026`) | Rehearse before production launch after paid Render resources are approved. |
+| R2-LIVE | SUPERSEDED / NOT SELECTED | — | External Cloudflare R2 / S3 bucket. | Remains **superseded / not selected** per Render Persistent Disk decision (`DECISIONS.md`). | `DECISIONS.md` (`4 December 2026`) | Replaced by `RENDER-DISK-PERSISTENCE` and `RENDER-BACKUP-RESTORE`. |
+
+---
+
+## Historical checkpoint — 5 December 2026 (16:21–16:25 CET): Render rollout verification and browser-access blocker
 
 - **Executor:** Codex, under the temporary QA exception above.
 - **Target:** `https://rf-sauerland-form-test-cjwe.onrender.com`.
