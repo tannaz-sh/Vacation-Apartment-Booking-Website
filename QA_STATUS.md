@@ -4,13 +4,38 @@ This checkpoint tracks the current QA status, scores, blockers, and next steps; 
 
 ## Ownership and scope
 
+- **Temporary operator-approved exception (5 December 2026):** Codex takes over QA execution and GitHub QA documentation while Antigravity's weekly allowance is exhausted. Restore the normal split below when Antigravity is available again. This exception does not authorize paid resources, production release, weakened authentication, or real guest transactions.
 - **Antigravity** owns all frontend, backend, integration, and acceptance tests, reproduces defects with reproducible evidence, maintains all project documentation on GitHub, and commits/pushes documentation updates to `review/quality-gate` without modifying application code or deployment configuration.
 - **Codex** owns development, code fixes, and necessary deployments, explains changes, prepares targeted test assignments, and uses Antigravity's results and GitHub documentation when continuing work. Codex does not perform QA testing or maintain GitHub QA documentation.
 - The operator forwards prompts and sanitized results between Antigravity and Codex; no direct agent-to-agent connection exists.
 - Only `tannaz-sh/Vacation-Apartment-Booking-Website`, branch `review/quality-gate` (GitHub operator `pashmak2233`). No Thirtyfold, default-branch merge, production deployment, or paid upgrade.
 - Failed checks below 8/10 remain open until corrected and retested. Blocked/unexecuted checks have no score. Scores apply to the observed scope, not complete release readiness.
 
-## Checkpoint — 5 December 2026 (02:57–03:03 CET): Codex Reset-Password Fix & Targeted `RECOVERY-LOCAL` Retest
+## Current checkpoint — 5 December 2026 (16:21–16:25 CET): Render rollout verification and browser-access blocker
+
+- **Executor:** Codex, under the temporary QA exception above.
+- **Target:** `https://rf-sauerland-form-test-cjwe.onrender.com`.
+- **Verified live deployment:** `dep-dc9n4huk1f9s73ff39b0`, full deployed revision `589c5fa3b3acffe10a93d80080c22e9159468ac7`, live since `2026-12-05T02:12:16Z` (03:12:16 CET). Read again through Render's deployment API during this session. The statements below that `fe40e84` is not deployed describe the earlier historical checkpoints only.
+- **Application baseline:** `fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e`. `git diff fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e 589c5fa3b3acffe10a93d80080c22e9159468ac7 --stat` confirms that the later revision changes only `QA_STATUS.md` and `TEST_PLAN.md`.
+- **Environment:** existing Render Free staging service in Frankfurt; local ephemeral media, contact delivery disabled. This session changed no application code, credentials, Render configuration, deployment, plan, or customer data. No email, reservation or charge was submitted.
+- **Clients:** unauthenticated Python standard-library HTTPS probes from the Codex executor; Cloud Browser Chrome for the attempted admin navigation. No mobile viewport test was executed.
+
+| ID | Status | Score /10 | Expected | Observed | Evidence | Next action |
+| --- | --- | --- | --- | --- | --- | --- |
+| DEPLOY-HEALTH-AUTH | PASS (limited infrastructure scope) | 8/10 | Intended revision live; health 200; protected routes 401 without credentials; no observed startup failure. | Render reports the expected live revision. After a cold start, `/api/health` returned `200 {"status":"ok"}` at 16:24:09 CET and again at 16:25:09 CET. Unauthenticated `/admin` and `/kontakt` returned 401 with `WWW-Authenticate: Basic realm="Website-Vorschau", charset="UTF-8"`. Startup migrated successfully and preserved existing admins. No `server_failed` event was returned for the inspected interval. | HTTPS probes, Render deployment API, application logs and events; sanitized evidence below. | Infrastructure check complete. This score does not establish authenticated UI behavior or RAM headroom. |
+| ADMIN-SMOKE | BLOCKED | — | Existing admin can log in and open dashboard, apartments and media; no first-account screen or failed fetch. | The browser initially showed Render's cold-start interstitial. A subsequent browser operation was refused by the browser's URL security policy before the admin login could be inspected. This is a tooling blocker, not evidence that the application login failed. No credentials were read or reset. | Cloud Browser policy refusal: "The requested URL protocol is not allowed. Allowed protocols: http:, https:." The requested application URL was HTTPS; the internal blocked location is unknown. | Operator inspects the preserved cloud-browser page. Resume only through supported browser access; do not bypass the policy or disable staging authentication. |
+| CONTACT-STAGING | BLOCKED | — | On `/` and `/kontakt`, desktop and 375px: validation and pending state work; disabled delivery produces no false success and preserves inputs. | No authenticated page or form interaction took place. The anonymous `/kontakt` 401 proves only the outer access guard. | Same browser-access blocker. | Resume after supported browser access is restored. Keep `CONTACT_ENABLED=false` and use synthetic data only. |
+| MEDIA-LOCAL-SMOKE | BLOCKED | — | One owned synthetic image can be uploaded, previewed, saved, reopened and associated with a draft apartment; approval/revocation enforced; own records cleaned up. | No upload or synthetic record was created. No post-rollout CMS/media behavior is claimed. | Same browser-access blocker. | Resume with exactly one owned test image after admin access is available. Do not equate an ephemeral-storage upload with restart persistence. |
+
+### Sanitized execution evidence
+
+- `git fetch origin review/quality-gate` and the baseline `git diff --stat` exited `0`.
+- Initial HTTPS probes with a 45-second per-request timeout timed out during the cold start at `15:22:14Z` and `15:23:04Z`; these attempts are **not** counted as successful checks. The probe script caught exceptions and exited `0`, so that exit code alone is not a pass criterion.
+- Subsequent Python `urllib.request.urlopen(..., timeout=30)` probes (exit `0`) returned: health `200` in 5.57s (`15:24:09Z`); admin `401` in 5.01s (`15:24:14Z`); contact `401` in 5.29s (`15:24:19Z`). Final health `200` in 3.72s (`15:25:09Z`, exit `0`). Durations include the executor's network path and are not browser performance measurements.
+- Instance `xjwkk` logs: start command at `15:22:08Z`; migration `Done.` at `15:22:52Z`; `Administrator already initialized. Existing accounts unchanged.` at `15:23:26Z`; Next.js ready on `0.0.0.0:10000` at `15:23:29Z`. No OOM/crash message was observed in the returned startup logs. Error-level logs for `15:23:30Z–15:25:06Z` were empty; the `server_failed` event query from `15:20:00Z` returned none. This is bounded evidence, not proof of sustained memory capacity.
+- Already-passing local contact/reset, S3 and Smoobu suites were not repeated. Prior scores remain unchanged. `MAIL-LIVE`, `RENDER-DISK-PERSISTENCE` and `RENDER-BACKUP-RESTORE` remain blocked; `R2-LIVE` remains superseded/not selected. No TLS or antivirus protections were weakened.
+
+## Historical checkpoint — 5 December 2026 (02:57–03:03 CET): Codex Reset-Password Fix & Targeted `RECOVERY-LOCAL` Retest
 
 - **Patch base revision:** `90d0bb222a342a153d846755778686d0049b2932`
 - **Tested application & regression-test commit (unmodified Codex patch):** `fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e` (`fix: enforce 14-character admin password minimum during password reset`, modifying strictly `src/cms/collections.ts` and `tests/content.integration.ts`).

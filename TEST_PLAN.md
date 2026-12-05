@@ -1,5 +1,22 @@
 # Test plan and evidence
 
+## Active targeted follow-up — 5 December 2026 Render rollout
+
+Codex temporarily performs QA and maintains its documentation while Antigravity's weekly allowance is exhausted, as explicitly requested by the operator. Restore the normal division when Antigravity returns.
+
+Current staging target: `https://rf-sauerland-form-test-cjwe.onrender.com`; deployment `dep-dc9n4huk1f9s73ff39b0`; deployed revision `589c5fa3b3acffe10a93d80080c22e9159468ac7` (application code equivalent to `fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e`). Earlier deployment references below are historical.
+
+`DEPLOY-HEALTH-AUTH` passed its limited infrastructure scope (8/10) on 5 December, 16:24–16:25 CET. Browser tests below remain unexecuted because Cloud Browser refused a navigation/observation operation under its URL security policy. Do not treat this as an application defect or bypass the browser policy/staging authentication. See `QA_STATUS.md` for exact evidence.
+
+After supported browser access is restored:
+
+1. **ADMIN-SMOKE:** use the existing staging and Payload admin credentials through a secure supported login flow, without recording secrets or resetting accounts. Verify the regular login, dashboard, apartment/media lists and absence of failed fetches.
+2. **CONTACT-STAGING:** on `/` and `/kontakt`, desktop and 375px, check required-field validation, synthetic valid input, pending controls and the disabled-delivery response. Expect no successful submission and preserved inputs. Keep contact delivery disabled; send no external email.
+3. **MEDIA-LOCAL-SMOKE:** create one uniquely named disposable draft apartment and upload exactly one owned synthetic image; verify preview, alt text, rights note, save/reopen and assignment. Verify guest denial before approval, access after approval and denial after revocation. Remove only this run's test data, removing references before deleting the image. No multi-image or restart-persistence claim follows.
+4. **HEALTH-POST:** health probe and bounded log/event inspection after the actual browser workload. Record timestamps, exact revision, viewport, request outcomes and any OOM/crash. No unexecuted check receives a score.
+
+Do not repeat unrelated passing local suites. Live mail, paid Render disk persistence and backup/restore remain separately blocked pending their prerequisites and approval; R2 remains not selected.
+
 Review date: 2026-11-29. See QUALITY_REVIEW.md for scores and release boundaries.
 
 ## Verified remote execution
