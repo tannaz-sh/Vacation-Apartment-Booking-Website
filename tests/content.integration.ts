@@ -88,7 +88,33 @@ export async function checkContent(payload: Payload, user: Admin & { collection:
     const token = await payload.forgotPassword({ collection: 'admins', data: { email: recoveryEmail } });
     verify(Boolean(token));
     verify(captured.at(-1)?.to === recoveryEmail && String(captured.at(-1)?.html).includes(`/admin/reset/${token}`));
-    const newPassword = randomBytes(24).toString('hex');
+    // Reset must enforce the same policy as admin create/update, even with overrideAccess.
+    // Keep comparisons boolean so failures cannot print passwords, hashes, salts or reset tokens.
+    const recoveryState = async () => (await payload.db.pool.query(
+      'SELECT hash, salt, reset_password_token, reset_password_expiration FROM admins WHERE id = $1', [admin.id],
+    )).rows[0];
+    const beforeReset = JSON.stringify(await recoveryState());
+    const shortPassword = randomBytes(7).toString('hex').slice(0, 13);
+    const passwordError = 'Das Passwort muss mindestens 14 Zeichen lang sein.';
+    await assert.rejects(() => payload.resetPassword({ collection: 'admins', data: { token: token!, password: shortPassword }, overrideAccess: true }),
+      { status: 400, message: passwordError });
+    checks++;
+    verify(JSON.stringify(await recoveryState()) === beforeReset);
+    // Exercise the real HTTP entry point too, without replacing the still-valid token.
+    for (const invalidPassword of [shortPassword, '']) {
+      const rejectedReset = await fetch(`${origin}/api/cms/admins/reset-password`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin },
+        body: JSON.stringify({ token, password: invalidPassword }),
+      });
+      verify(rejectedReset.status === 400);
+      const failure = await rejectedReset.json();
+      verify(failure.errors?.some((error: { message?: string }) => error.message === passwordError));
+      verify(JSON.stringify(await recoveryState()) === beforeReset);
+    }
+    verify((await payload.login({ collection: 'admins', data: { email: recoveryEmail, password } })).user?.id === admin.id);
+    await denied(() => payload.login({ collection: 'admins', data: { email: recoveryEmail, password: shortPassword } }));
+    // Exactly 14 characters must succeed using the SAME token after the rejected attempts.
+    const newPassword = randomBytes(7).toString('hex');
     const reset = await payload.resetPassword({ collection: 'admins', data: { token: token!, password: newPassword }, overrideAccess: true });
     verify(reset.user?.id === admin.id);
     await denied(() => payload.login({ collection: 'admins', data: { email: recoveryEmail, password } }));
