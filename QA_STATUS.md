@@ -10,7 +10,38 @@ This checkpoint tracks the current QA status, scores, blockers, and next steps; 
 - Only `tannaz-sh/Vacation-Apartment-Booking-Website`, branch `review/quality-gate` (GitHub operator `pashmak2233`). No Thirtyfold, default-branch merge, production deployment, or paid upgrade.
 - Failed checks below 8/10 remain open until corrected and retested. Blocked/unexecuted checks have no score. Scores apply to the observed scope, not complete release readiness.
 
-## Checkpoint — 4–5 December 2026 (17:26–02:45 CET): User-Local Windows Setup & Contact / Admin Recovery QA
+## Checkpoint — 5 December 2026 (02:57–03:03 CET): Codex Reset-Password Fix & Targeted `RECOVERY-LOCAL` Retest
+
+- **Patch base revision:** `90d0bb222a342a153d846755778686d0049b2932`
+- **Tested application & regression-test commit (unmodified Codex patch):** `fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e` (`fix: enforce 14-character admin password minimum during password reset`, modifying strictly `src/cms/collections.ts` and `tests/content.integration.ts`).
+- **Confirmed deployed Render revision (unchanged):** `4bd93b4ba76b180dcdbb03066326b80aead6d06f` (`dep-dc899859fdbs73b24log`). `fe40e84` is **not** deployed on Render; no Render settings, deployments, or paid services were touched.
+- **Isolated local environment:** Windows x64 user-local toolchain (`Node v24.22.3`, `pnpm 11.25.0`, `PostgreSQL 17.7` on `127.0.0.1:5433` with isolated `support_review_test` and `contact_recovery_qa_test`, `Playwright Chromium 159.0.8154.6`, local HTTP-adapter sink on `127.0.0.1:19026`, local Next.js server at `http://127.0.0.1:3105`). Zero external emails, zero real accounts, zero changes to Avast or the Windows certificate store. Passing Contact UI, Smoobu, and local S3 suites were not repeated per scope.
+
+### Commands and exit codes (5 December 2026, 02:57–03:03 CET)
+
+- `git apply --check --stat --summary admin-reset-fix.patch` → exit code `0` (`src/cms/collections.ts` and `tests/content.integration.ts` only)
+- `pnpm.cmd typecheck` → exit code `0`
+- `pnpm.cmd lint` → exit code `0`
+- `pnpm.cmd test` → exit code `0` (`11/11` unit tests passed)
+- `MEDIA_STORAGE=local pnpm.cmd build` → exit code `0` (`13/13` routes built)
+- `MEDIA_STORAGE=local TEST_DATABASE_URL=postgresql://postgres:<redacted>@127.0.0.1:5433/support_review_test pnpm.cmd test:cms` → exit code `0` (`125/125` assertions passed: `16` bootstrap, `47` content/mail including `10` new reset-password policy assertions, `25` media HTTP, `37` CMS/auth)
+- Targeted `RECOVERY-LOCAL` verification suite (`node.exe .local/run-recovery-retest.mjs` against `http://127.0.0.1:3105` & `contact_recovery_qa_test`) → exit code `0` (`15/15` checks passed; schema dropped and local PostgreSQL stopped cleanly afterwards)
+
+### Retest results — `fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e` (local isolated environment)
+
+| ID | Status | Score /10 | Expected | Observed | Evidence | Next action |
+| --- | --- | --- | --- | --- | --- | --- |
+| CONTACT-BASELINE | PASS | 9/10 | `typecheck`, `lint`, `test`, `build`, and `test:cms` (including the new reset-password regression checks) exit `0`. | All commands exited `0`: `typecheck` (`0`), `lint` (`0`), `11/11` unit tests (`0`), `build` (`0`), and `test:cms` (`125/125` checks passed, including `47` content/mail assertions). | CLI & `test:cms` run (`02:58–03:00 CET`, exit `0`) | None. |
+| RECOVERY-LOCAL | PASS | 9/10 | `13`-char, empty, and non-string passwords rejected on reset (`HTTP 400`, clear German min-length error) leaving `hash`, `salt`, `reset_password_token`, and `reset_password_expiration` unchanged and old password working; same token then succeeds with exact `14` chars; new password works, old fails, reuse/invalid/expired tokens rejected; unknown email and rate limits verified; admin `create`/`update` password rule & pure `name`-only updates work. | **All `15/15` targeted checks passed:** (1) `POST /api/cms/admins/reset-password` rejected `13`-char string, `""`, `number`, `Array(20)`, `{length:20}`, `boolean`, and `null` with `HTTP 400` and `"Das Passwort muss mindestens 14 Zeichen lang sein."`. (2) Boolean DB state comparison confirmed `hash`, `salt`, `reset_password_token`, and `reset_password_expiration` remained 100% unchanged after every rejected attempt, and old password still logged in (`200`). (3) Submitting the **exact same token** with an **exact `14`-character** password succeeded (`HTTP 200`) on both API and `/admin/reset/<token>` Chromium UI (after a rejected `13`-char UI attempt). (4) New `14`-char password logged in (`200`), old password failed (`401`), and token reuse returned `HTTP 403`. (5) Invalid (`403`) and expired (`403`) tokens rejected; unknown email returned identical `HTTP 200` & `{ message }` JSON initially and within `60s` `minRequestInterval` (`0` mails); `4th` request in `15m` throttled (`429`). (6) Admin `POST` create and `PATCH` update rejected `13`-char/empty/non-string passwords (`400`), accepted `14+` chars, and pure `name`-only updates succeeded (`200`) on both `PATCH` API and `/admin/collections/admins/<id>` Chromium UI without altering `hash`/`salt`. (7) `0` passwords, tokens, salts, or hashes appeared in server logs. | `test:cms` + isolated `15/15` Chromium/API/DB retest (`03:01–03:02 CET`, exit `0`) | Supersedes and closes the prior `6/10` defect. Ready for future staging rollout when operator authorizes a Render deploy. |
+| CONTACT-LOCAL-SMTP-TLS | BLOCKED | — | Live end-to-end TLS/STARTTLS + AUTH SMTP socket delivery with a trusted local test certificate. | Separate host boundary unchanged (Avast Web/Mail Shield local TLS re-signing without interactive Windows `Cert:\CurrentUser\Root` import); not required for this retest. | Scope boundary (`5 December 2026`) | Optional separate check when interactive cert confirmation or non-Avast host is used. |
+| MAIL-LIVE | BLOCKED | — | Verified external email delivery to Finn's production inbox. | Out of scope for local QA. | Scope boundary (`5 December 2026`) | Remains `BLOCKED` until approved sender/domain and authorized live test. |
+| R2-LIVE | SUPERSEDED / NOT SELECTED | — | External Cloudflare R2 / S3 bucket. | Remains **superseded / not selected** per Render Persistent Disk decision (`DECISIONS.md`). | `DECISIONS.md` (`4 December 2026`) | Replaced by `RENDER-DISK-PERSISTENCE` and `RENDER-BACKUP-RESTORE` (`BLOCKED`). |
+| RENDER-DISK-PERSISTENCE | BLOCKED | — | Durable image persistence on Render Persistent Disk (`MEDIA_DIR`) across restarts/redeploys. | Not yet provisioned; staging remains on free tier. | Scope boundary (`5 December 2026`) | Verify after itemized Render quote and operator approval. |
+| RENDER-BACKUP-RESTORE | BLOCKED | — | Managed Render PostgreSQL backup/restore and Persistent Disk snapshot recovery rehearsal. | Not yet provisioned; free Render DB expires `31 December 2026`. | Scope boundary (`5 December 2026`) | Rehearse before production launch after paid Render resources are approved. |
+
+---
+
+## Historical checkpoint — 4–5 December 2026 (17:26–02:45 CET, `RECOVERY-LOCAL` defect resolved above): User-Local Windows Setup & Contact / Admin Recovery QA
 
 - **Target & actually tested application revision:** `756bb44f4a985a97103813fc716fb2642b0c286a` (`fix: preserve contact form state during uncertain delivery [skip ci]`), tested locally in isolation (`http://127.0.0.1:3000` and `http://127.0.0.1:3100`).
 - **Preceding documentation revision:** `544fc917e8e33dd2f4c2487544fef8d67f97b57a`.
@@ -51,7 +82,7 @@ This checkpoint tracks the current QA status, scores, blockers, and next steps; 
 | RENDER-DISK-PERSISTENCE | BLOCKED | — | Durable image persistence on Render Persistent Disk (`MEDIA_DIR`) across restarts/redeploys. | Not yet provisioned; staging remains on free tier. | Scope boundary (`5 December 2026`) | Verify after itemized Render quote and operator approval. |
 | RENDER-BACKUP-RESTORE | BLOCKED | — | Managed Render PostgreSQL backup/restore and Persistent Disk snapshot recovery rehearsal. | Not yet provisioned; free Render DB expires `31 December 2026`. | Scope boundary (`5 December 2026`) | Rehearse before production launch after paid Render resources are approved. |
 
-### Open defect for Codex — `RECOVERY-LOCAL`: Minimum password length (`>= 14` chars) bypassed during password reset
+### Historical defect (resolved in `fe40e84`, verified `9/10` above) — `RECOVERY-LOCAL`: Minimum password length (`>= 14` chars) bypassed during password reset
 
 - **Tested commit:** `756bb44f4a985a97103813fc716fb2642b0c286a` (local isolated environment, `http://127.0.0.1:3100`).
 - **Reproduction:**

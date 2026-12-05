@@ -232,3 +232,16 @@ elevation, system-wide installers, or modifying repository lockfiles:
      immediately afterwards, or run `CONTACT-LOCAL-SMTP-TLS` on a host without
      antivirus TLS re-signing where `NODE_EXTRA_CA_CERTS` suffices directly. Never
      weaken `requireTLS` or `rejectUnauthorized` in application code.
+4. **Reset-password minimum-length regression (`fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e`):**
+   - `pnpm.cmd test:cms` now executes `125` backend assertions (`47` in
+     `tests/content.integration.ts`), verifying that `resetPassword` rejects `< 14`-character
+     and empty passwords (`HTTP 400`, `"Das Passwort muss mindestens 14 Zeichen lang sein."`)
+     without altering `hash`, `salt`, `reset_password_token`, or
+     `reset_password_expiration`, and then accepts an exact `14`-character password
+     on the same unused token.
+   - Targeted `RECOVERY-LOCAL` verification (`5 December 2026`) additionally confirmed
+     rejection of non-string password payloads (`number`, `Array`, `object`, `boolean`,
+     `null`), Browser UI `/admin/reset/<token>` retry with `14` characters after a
+     rejected `13`-character attempt, rejection of reused/invalid/expired tokens (`403`),
+     unknown-email non-enumeration, `429` request throttling, and `Admins` `create`/`PATCH`/UI
+     name-only updates without altering existing password hashes.
