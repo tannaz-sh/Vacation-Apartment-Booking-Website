@@ -178,3 +178,57 @@ Verified against Render deployment `dep-dc899859fdbs73b24log` (commit
   - `RECOVERY-LOCAL`: Disposable local test admin password-reset flow (captured local
     reset link, valid reset switches password and invalidates old password, rejects
     invalid/expired/reused tokens, min password length, throttling, no user enumeration).
+
+### 5. Reproducible user-local Windows QA setup & Contact/Recovery verification (5 December 2026)
+
+To run the full local QA suite on a clean Windows host without Administrator/UAC
+elevation, system-wide installers, or modifying repository lockfiles:
+
+1. **Provision isolated user-local binaries outside the repository** (e.g., under
+   `%LOCALAPPDATA%\rf-qa-tools`, never inside the Git working tree):
+   - **Node.js `v24.22.3` (`>=24.22.3 <25`):** Download `node-v24.22.3-win-x64.zip`
+     and `SHASUMS256.txt` from `https://nodejs.org/dist/v24.22.3/`, verify the exact
+     SHA-256 checksum (`e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f`),
+     and extract to `%LOCALAPPDATA%\rf-qa-tools\node-v24.22.3-win-x64`.
+   - **`pnpm@11.25.0`:** Install via bundled `npm.cmd` into a user-local prefix
+     (`npm.cmd install --global --prefix "%LOCALAPPDATA%\rf-qa-tools\pnpm-global" pnpm@11.25.0`).
+     On Windows hosts where local antivirus/TLS inspection injects a system root CA
+     into the Windows store, pass `NODE_OPTIONS=--use-system-ca` during package
+     downloads rather than disabling TLS verification. Invoke `pnpm.cmd` in
+     PowerShell so default Windows `ExecutionPolicy` does not need to be relaxed.
+   - **PostgreSQL `17.x` (`17.7` verified):** Extract the official Windows x64
+     binary archive (`postgresql-17.7-1-windows-x64-binaries.zip`) to
+     `%LOCALAPPDATA%\rf-qa-tools\pg17`, initialize a local data cluster with
+     `initdb.exe -U postgres -A scram-sha-256 --pwfile=<untracked-local-secret> -E UTF8 --locale=C`,
+     start `postgres.exe -D <data-dir> -h 127.0.0.1 -p 5433`, and create isolated
+     databases (`support_review_test` and `contact_recovery_qa_test`). Never commit
+     credentials or connect local tests to Render.
+   - **Playwright Chromium:** Run `pnpm.cmd install --frozen-lockfile` followed by
+     `pnpm.cmd exec playwright install chromium` (installs into `%LOCALAPPDATA%\ms-playwright`).
+2. **Run contact & baseline suites:**
+   ```powershell
+   pnpm.cmd install --frozen-lockfile
+   pnpm.cmd typecheck
+   pnpm.cmd lint
+   pnpm.cmd test
+   $env:MEDIA_STORAGE = 'local'; pnpm.cmd build
+   $env:TEST_DATABASE_URL = 'postgresql://postgres:<LOCAL_PW>@127.0.0.1:5433/support_review_test'; pnpm.cmd test:cms
+   pnpm.cmd exec playwright test tests/e2e/contact-boundary.spec.ts tests/e2e/contact-ux.spec.ts tests/e2e/public.spec.ts --workers=2
+   ```
+   *(Note: if local Windows antivirus scans newly installed browser binaries on cold
+   launch, use `--workers=1` or `--workers=2` to avoid initial `page.goto` timeouts).*
+3. **Local mail & TLS-SMTP notes on Windows:**
+   - Process-local HTTP-adapter capture (`MAIL_PROVIDER=resend` redirected via Node
+     `--import` preload to a loopback HTTP sink) verifies Browser → `/api/kontakt` /
+     `/api/cms/admins/forgot-password` → `emailAdapter()` formatting, `Reply-To`,
+     provider error handling (`503`), and DB rate limits (`429`), but must always be
+     labeled as a transport mock (not proof of SMTP socket delivery).
+   - For live local TLS/STARTTLS SMTP verification (`MAIL_PROVIDER=smtp` on ports
+     `465`/`587` with `requireTLS: true`), hosts running Avast Web/Mail Shield
+     intercept loopback TLS and replace CAs absent from `Cert:\CurrentUser\Root`
+     with `CN=Avast Web/Mail Shield Untrusted Root`. Either confirm a short-lived,
+     `nameConstraints`-restricted (`DNS:localhost, IP:127.0.0.1`) CA in
+     `Cert:\CurrentUser\Root` interactively during the test and remove it
+     immediately afterwards, or run `CONTACT-LOCAL-SMTP-TLS` on a host without
+     antivirus TLS re-signing where `NODE_EXTRA_CA_CERTS` suffices directly. Never
+     weaken `requireTLS` or `rejectUnauthorized` in application code.
