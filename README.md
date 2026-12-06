@@ -32,28 +32,39 @@ against the built application. It requires the exact isolated database name
 
 ## Implemented in the current review
 
-- Account-provided Smoobu Booking Engine embedded on `/buchen`, loaded on guest
-  request with honest loading/failure states. No independent checkout or pricing.
-- Floating support panel: page-specific topics, section labels, expandable Q&As,
-  keyboard close/focus return and link to contact.
-- Payload + PostgreSQL admin for support topics with draft/publish/version control,
-  server-side authorization and protected first-admin bootstrap. Public visitors
-  cannot register administrators, write content or read drafts.
-- Contact input validation and parser regression fixes; sending remains disabled.
+- Account-provided Smoobu Booking Engine (`1947006`) embedded inline on `/buchen`,
+  loaded on guest request with honest loading/failure states and verified with
+  temporary QA test rates (`Neuastenberg` & `Silbach`). No independent local
+  checkout or price calculation exists.
+- Payload `3.94.1` + PostgreSQL `17` CMS across all five collections (`admins`,
+  `support-topics`, `media`, `apartments`, `pages`) with draft/publish isolation,
+  version history, SEO metadata, approval-gated private media streaming, protected
+  advisory-locked first-admin bootstrap, and `>= 14`-character admin password
+  enforcement across create, update, and password reset.
+- Floating contextual support panel (`support-topics`) and `/faq` with expandable
+  Q&As, keyboard close/focus return, and contact link.
+- Hardened contact endpoint (`POST /api/kontakt`), concurrent-submit protection &
+  unconfirmed-delivery handling (`ContactForm`), PostgreSQL HMAC rate limiting
+  (`mail_rate_limits`), and configurable TLS SMTP / Resend mail adapter (verified
+  locally over TLS 1.3 SMTP; kept disabled on staging via `CONTACT_ENABLED=false`
+  until live sender and privacy notice are approved).
+- Private HTTP Basic Auth-protected Render Free staging (`rf-sauerland-form-test-cjwe`,
+  Frankfurt, `$0/month` `Hobby` workspace).
 
-See ADMIN_GUIDE.md for setup and scope, QUALITY_REVIEW.md for scores and current
-verification, and DEPLOYMENT.md for release gates. Full apartment/media/page CMS,
-customer content/legal text, contact transport and booking/payment acceptance are
-unfinished. No real reservation or charge was initiated.
+See [ADMIN_GUIDE.md](ADMIN_GUIDE.md) for CMS operations, [QA_STATUS.md](QA_STATUS.md)
+and [TEST_PLAN.md](TEST_PLAN.md) for current verification (`b1b5ddd`), and
+[DEPLOYMENT.md](DEPLOYMENT.md) / [TASKS.md](TASKS.md) for all remaining open
+release prerequisites (paid Render Persistent Disk & backup/restore, live external
+email `MAIL-LIVE`, approved customer copy/photos/`MULTI-IMG` & German legal texts,
+production Smoobu rates/transactions/confirmation/QR `SMOOBU-TX-CONFIRM`, and
+final client acceptance). No real reservation, live email to real recipients, or
+paid Render upgrade has been executed.
 
 ## Verification and delivery
 
 The authorized `review/quality-gate` branch is published exclusively to
 `tannaz-sh/Vacation-Apartment-Booking-Website` as `pashmak2233`.
-GitHub CI executes real PostgreSQL and Chromium checks. See TEST_PLAN.md for
-verified commit/run links and exact results, and QUALITY_REVIEW.md for scores.
-An explicit negative probe prevents browser failures being reported as success.
-
-The Cloud Browser separately verified the initial real Smoobu form/search.
-Automated widget harnesses do not validate provider checkout or payments.
-No default-branch merge or production deployment is authorized or performed.
+See [QA_STATUS.md](QA_STATUS.md) and [TEST_PLAN.md](TEST_PLAN.md) for verified
+staging, Smoobu, local TLS SMTP, and CI results, and [QUALITY_REVIEW.md](QUALITY_REVIEW.md)
+for preserved historical milestones. No default-branch merge or production
+deployment is authorized or performed.

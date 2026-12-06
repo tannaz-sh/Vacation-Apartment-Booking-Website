@@ -10,6 +10,14 @@ This checkpoint tracks the current QA status, scores, blockers, and next steps; 
 - Only `tannaz-sh/Vacation-Apartment-Booking-Website`, branch `review/quality-gate` (GitHub operator `pashmak2233`). No Thirtyfold, default-branch merge, production deployment, or paid upgrade.
 - Failed checks below 8/10 remain open until corrected and retested. Blocked/unexecuted checks have no score. Scores apply to the observed scope, not complete release readiness.
 
+## Documentation reconciliation & read-only Render workspace check — 6 December 2026
+
+- **Baseline reconciled:** Confirmed QA baseline `b1b5ddda5c2562023fd9e3066e53c12402159095` (application baseline `fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e`; Render live deployment `dep-dc9n4huk1f9s73ff39b0` / `589c5fa3b3acffe10a93d80080c22e9159468ac7`). No already-passing suites were repeated and no application code, deployment configuration, or service settings were changed.
+- **Read-only Render workspace & base-fee baseline (`tea-dc29knd6e07s73b6g760`, `My Workspace`):**
+  - **Workspace plan:** **`Hobby` (`$0/month` workspace base fee)**, single workspace member, `Starter` build pipeline (`500` included build minutes/month), **`$0` monthly spend limit** configured in Workspace Settings.
+  - **Existing recurring service fees (`$0/month` total):** Web Service `rf-sauerland-form-test-cjwe` (`srv-dc7k2cp7lnhs73c0o7ng`, `Free`, Frankfurt, no persistent disk) and PostgreSQL 17 `rf-sauerland-form-test-db-cjwe` (`dpg-dc7k1np7lnhs73c0m46g-a`, `Free`, Frankfurt, `1 GB` storage, **expires 31 December 2026**). `0` environment groups, `0` paid services/disks, `1` Blueprint (`RF Sauerland Formularprüfung`, `Sync paused`). Payment methods, billing PII, invoices, and secret values were deliberately not opened or recorded.
+- **Canonical open release prerequisites:** Reconciled across [DEPLOYMENT.md](DEPLOYMENT.md), [TASKS.md](TASKS.md), [TEST_PLAN.md](TEST_PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md), [RENDER_SETUP.md](RENDER_SETUP.md), [QUALITY_REVIEW.md](QUALITY_REVIEW.md), and [README.md](README.md). Every unverified release gate (`RENDER-DISK-PERSISTENCE`, `RENDER-BACKUP-RESTORE`, `MAIL-LIVE`, approved customer copy/photos/`MULTI-IMG`, approved German legal texts, `SMOOBU-TX-CONFIRM` production pricing/checkout/payment/confirmation/QR, cross-device/Safari QA, domain/TLS cutover, and final client acceptance) remains explicitly open.
+
 ## Current checkpoint — 5–6 December 2026 (23:35–00:06 CET): Render post-rollout smoke checks & live local TLS 1.3 SMTP verification
 
 Two strictly separated environments were verified without modifying application code, Render settings, or paid resources:

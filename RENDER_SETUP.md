@@ -1,6 +1,11 @@
 # Render staging setup
 
-## Temporary form acceptance blueprint
+## Current workspace & staging status (6 December 2026)
+
+- **Active private staging:** Blueprint `RF Sauerland Formularprüfung` (`Sync paused`) is deployed on `rf-sauerland-form-test-cjwe` (`srv-dc7k2cp7lnhs73c0o7ng`, Free, Frankfurt, live revision `589c5fa` / app code `fe40e84`) and `rf-sauerland-form-test-db-cjwe` (`dpg-dc7k1np7lnhs73c0m46g-a`, Free PostgreSQL 17, Frankfurt, **expires 31 December 2026**). Post-rollout checks (`DEPLOY-HEALTH-AUTH`, `ADMIN-SMOKE`, `CONTACT-STAGING`, `MEDIA-LOCAL-SMOKE`) passed `9/10` (`QA_STATUS.md`).
+- **Read-only workspace & base-fee baseline (`tea-dc29knd6e07s73b6g760`, `My Workspace`):** Verified on 6 December 2026 on the **`Hobby` plan (`$0/month` workspace base fee)**, `Starter` build pipeline (`500` free build minutes/month), **`$0` monthly spend limit**, and **`$0/month` current recurring fees** (`0` paid disks/services). See [DEPLOYMENT.md](DEPLOYMENT.md) for all remaining open production release prerequisites.
+
+## Temporary form acceptance blueprint (historical 1 December 2026 preparation)
 
 `render.test.yaml` proposes a separate free Node web service and free PostgreSQL
 17 database in Frankfurt, using only `review/quality-gate` in the tannaz-sh repo.

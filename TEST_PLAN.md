@@ -1,23 +1,26 @@
 # Test plan and evidence
 
-## Active targeted follow-up — 5 December 2026 Render rollout
+## Current QA ownership & verified Render baseline — 6 December 2026
 
-Codex temporarily performs QA and maintains its documentation while Antigravity's weekly allowance is exhausted, as explicitly requested by the operator. Restore the normal division when Antigravity returns.
+**QA ownership:** **Antigravity** owns all frontend, backend, integration, and acceptance testing plus GitHub QA documentation on `review/quality-gate`; **Codex** owns application development, fixes, and deployments. *(The temporary 5 December afternoon exception during Antigravity quota exhaustion ended on 5–6 December 2026; see [QA_STATUS.md](QA_STATUS.md) `b1b5ddda5c2562023fd9e3066e53c12402159095`).*
 
-Current staging target: `https://rf-sauerland-form-test-cjwe.onrender.com`; deployment `dep-dc9n4huk1f9s73ff39b0`; deployed revision `589c5fa3b3acffe10a93d80080c22e9159468ac7` (application code equivalent to `fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e`). Earlier deployment references below are historical.
+**Current verified Render staging deployment:** `https://rf-sauerland-form-test-cjwe.onrender.com`, deployment `dep-dc9n4huk1f9s73ff39b0`, deployed revision `589c5fa3b3acffe10a93d80080c22e9159468ac7` (application code equivalent to `fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e`). Earlier deployment references in historical sections below are preserved for audit traceability.
 
-`DEPLOY-HEALTH-AUTH` passed its limited infrastructure scope (8/10) on 5 December, 16:24–16:25 CET. Browser tests below remain unexecuted because Cloud Browser refused a navigation/observation operation under its URL security policy. Do not treat this as an application defect or bypass the browser policy/staging authentication. See `QA_STATUS.md` for exact evidence.
+All targeted post-rollout checks for `dep-dc9n4huk1f9s73ff39b0` **passed** (`9/10` each) on 5–6 December 2026 (`b1b5ddd`), superseding the earlier 5 December Cloud-Browser URL-policy block:
 
-After supported browser access is restored:
+1. **DEPLOY-HEALTH-AUTH (`PASS`, `9/10`):** `/api/health` returned `HTTP 200 {"status":"ok"}` before (`HEALTH-PRE`) and after (`HEALTH-POST`) browser smoke testing; unauthenticated `/admin` and `/kontakt` returned `HTTP 401` Basic Auth challenges.
+2. **ADMIN-SMOKE (`PASS`, `9/10`):** Existing administrator signed into `/admin` in Mozilla Firefox without secrets recorded or accounts reset; dashboard, `Ferienwohnungen`, and `Bilder` loaded cleanly without a first-account screen or failed fetches.
+3. **CONTACT-STAGING (`PASS`, `9/10`):** On `/` and `/kontakt` (Desktop and `375px` mobile), required-field/consent validation blocked invalid submits, and synthetic submits with `CONTACT_ENABLED=false` returned the honest unavailable notice while preserving all inputs (`0` external emails sent).
+4. **MEDIA-LOCAL-SMOKE (`PASS`, `9/10`):** Uploaded one synthetic `1600x1200` PNG, verified preview, draft apartment association/reopen, draft isolation, guest `403` denial before approval, public visibility upon approval, immediate `403` denial upon revocation, and full test-record cleanup (ephemeral `/tmp` scope only, not restart persistence).
+5. **CONTACT-LOCAL-SMTP-TLS (`PASS`, `9/10`):** Verified locally on `fe40e84` over a real Implicit-TLS `1.3` (`TLS_AES_256_GCM_SHA384` + `SMTP AUTH PLAIN`) loopback socket on `127.0.0.1:465` via `NODE_EXTRA_CA_CERTS` (`31/31` contact checks + `21/21` recovery checks including `HTTP 400` rejection of `< 14`-character reset passwords).
 
-1. **ADMIN-SMOKE:** use the existing staging and Payload admin credentials through a secure supported login flow, without recording secrets or resetting accounts. Verify the regular login, dashboard, apartment/media lists and absence of failed fetches.
-2. **CONTACT-STAGING:** on `/` and `/kontakt`, desktop and 375px, check required-field validation, synthetic valid input, pending controls and the disabled-delivery response. Expect no successful submission and preserved inputs. Keep contact delivery disabled; send no external email.
-3. **MEDIA-LOCAL-SMOKE:** create one uniquely named disposable draft apartment and upload exactly one owned synthetic image; verify preview, alt text, rights note, save/reopen and assignment. Verify guest denial before approval, access after approval and denial after revocation. Remove only this run's test data, removing references before deleting the image. No multi-image or restart-persistence claim follows.
-4. **HEALTH-POST:** health probe and bounded log/event inspection after the actual browser workload. Record timestamps, exact revision, viewport, request outcomes and any OOM/crash. No unexecuted check receives a score.
+Do not repeat already passing suites without a relevant code or configuration change. Live external mail (`MAIL-LIVE`), paid Render Persistent Disk durability (`RENDER-DISK-PERSISTENCE`), Render backup/restore (`RENDER-BACKUP-RESTORE`), real Smoobu production pricing/transactions/confirmations/QR, customer content/legal copy, and final client acceptance remain open release prerequisites (see [DEPLOYMENT.md](DEPLOYMENT.md) and [TASKS.md](TASKS.md)); `R2-LIVE` remains **superseded / not selected**.
 
-Do not repeat unrelated passing local suites. Live mail, paid Render disk persistence and backup/restore remain separately blocked pending their prerequisites and approval; R2 remains not selected.
+---
 
-Review date: 2026-11-29. See QUALITY_REVIEW.md for scores and release boundaries.
+## Historical remote CI baseline (29 November 2026)
+
+Review date: 2026-11-29. See QUALITY_REVIEW.md for historical foundation/support-CMS scores.
 
 ## Verified remote execution
 
@@ -71,17 +74,14 @@ with a deliberately nonexistent Playwright project and asserts its diagnostic.
 - 46306534838: complete suite passes with actual dashboard entry and no missing
   import-map component warning. This is the accepted current result.
 
-## Provider and release limits
+## Historical provider note (29 November 2026) & current release boundaries
 
-Cloud Browser previously loaded the real Smoobu form and searched 23–24 November
-2026 for one guest inside /buchen. No availability, redirect, booking or charge
-occurred; the provider displayed English. Deterministic widget harness tests do
-not establish provider checkout/payment/confirmation behavior.
+*Historical 29 November observation (superseded on 3–4 December 2026 below):* Cloud Browser initially loaded the Smoobu form and searched 23–24 November 2026 for one guest inside `/buchen` in English with no available units. On 3–4 December 2026, following activation of Smoobu `Professional Pre-paid` on account `1947006`, German widget rendering, 1–2 guest selection, temporary test-rate searches (`400.00 EUR` for `10.–14.02.2027`), inline unit selection, and `375px` mobile calendar geometry passed (`9/10` / `8/10`).
 
-Device projects emulate Chromium viewports/input. Physical devices and Safari,
-customer-approved visual/content acceptance, live contact delivery, recovery mail,
-backups/restore, full apartment/media CMS and provider transaction acceptance
-remain open. No production-readiness claim follows from these passing tests.
+**Current unverified release boundaries (remain open):**
+- Temporary Smoobu test values (`100 EUR`/night, max `2` guests, `0 EUR` fees, no connected external portals) do **not** verify final production rates, seasonal rules, cleaning/mandatory fees, or OTA synchronization.
+- Widget search/selection checks do **not** establish real booking submission, payment-provider handoff/failure recovery, booking confirmation emails, or guest confirmation/QR behavior (`SMOOBU-TX-CONFIRM`).
+- Multi-image simultaneous upload and gallery multi-image sorting in `/admin` (`MULTI-IMG`), physical mobile/Safari device checks, customer-approved photography/copy/legal notices, live external mail (`MAIL-LIVE`), paid Render Persistent Disk durability (`RENDER-DISK-PERSISTENCE`), Render backup/restore (`RENDER-BACKUP-RESTORE`), and final client acceptance remain open. No production-readiness claim follows from passing staging/local tests.
 
 ## Local S3 media & Smoobu QA procedure (3 December 2026)
 

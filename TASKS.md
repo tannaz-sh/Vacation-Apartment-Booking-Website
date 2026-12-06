@@ -1,6 +1,32 @@
 # Actionable backlog
 
-## Update — 30 November 2026
+## Current status & remaining release prerequisites — 6 December 2026
+
+Authoritative QA evidence and scores: [QA_STATUS.md](QA_STATUS.md) (`b1b5ddda5c2562023fd9e3066e53c12402159095`), [TEST_PLAN.md](TEST_PLAN.md), [DEPLOYMENT.md](DEPLOYMENT.md), and [DECISIONS.md](DECISIONS.md). All sections dated 19–30 November 2026 below are preserved strictly as **historical implementation milestones**.
+
+### Completed & verified in staging / isolated local QA (not production sign-off)
+
+- [x] Payload `3.94.1` + PostgreSQL `17` collections (`admins`, `support-topics`, `media`, `apartments`, `pages`), draft/publish isolation, version history, SEO fields, approval-gated media streaming (`Cache-Control: private, no-store`), and reference-deletion protection.
+- [x] Advisory-locked staging admin bootstrap in `start:host` (`4bd93b4`) and `>= 14`-character admin password minimum across `create`, `update`, and `resetPassword` (`fe40e84`).
+- [x] Contact form concurrent-submit lock, input preservation on error, and honest unconfirmed-delivery messaging on dropped responses (`756bb44`), plus configurable SMTP (`465`/`587`, `requireTLS: true`) / Resend adapter and PostgreSQL HMAC rate limiting (`mail_rate_limits`), verified end-to-end locally over real TLS `1.3` SMTP (`CONTACT-LOCAL-SMTP-TLS`, `RECOVERY-LOCAL` `9/10`).
+- [x] Hosting architecture decision (`DECISIONS.md`, 4 Dec): keep web runtime, managed PostgreSQL, and durable media on **Render** using a **Render Persistent Disk** (`MEDIA_STORAGE=local`; `R2-LIVE` superseded/not selected; optional `MEDIA_STORAGE=s3` code retained disabled). Read-only Render workspace check (6 Dec) confirmed `Hobby` tier (`$0/month` base fee, `$0` spend limit) with only Free staging web + Free Postgres (expires `31 December 2026`).
+- [x] Smoobu account `1947006` `Professional Pre-paid` subscription active; embedded `/buchen` search, 1–2 guest selection, inline checkout-form expansion, and `375px` mobile calendar layout verified (`9/10` / `8/10`) using **temporary QA test rates** (`100 EUR`/night `10.–13.02.2027`).
+- [x] Post-rollout Render staging smoke checks on `dep-dc9n4huk1f9s73ff39b0` (`589c5fa` / `fe40e84`): `DEPLOY-HEALTH-AUTH`, `ADMIN-SMOKE`, `CONTACT-STAGING`, and `MEDIA-LOCAL-SMOKE` all passed (`9/10`).
+
+### Remaining release prerequisites (all open)
+
+- [ ] **Render production quote & approval:** prepare itemized Render cost breakdown (~50–60 EUR/month target: Hobby `$0` workspace + always-on paid Web Service + non-expiring Managed PostgreSQL + Persistent Disk + bandwidth/build allowances, currency/VAT) and obtain explicit operator approval before booking paid plans.
+- [ ] **Render Persistent Disk durability (`RENDER-DISK-PERSISTENCE`):** provision paid Render Web Service + Persistent Disk (`MEDIA_DIR` outside `public/`) + Managed PostgreSQL; verify media and thumbnail checksum survival across restarts/redeploys and export any needed Free-DB test evidence before `31 December 2026`.
+- [ ] **Render backups & restore rehearsal (`RENDER-BACKUP-RESTORE`):** enable automated Render PostgreSQL backups and Persistent Disk snapshots, document retention/owners, and rehearse isolated restore end-to-end.
+- [ ] **Live email & admin handover (`MAIL-LIVE`):** configure verified production sender (`SPF`/`DKIM`/`DMARC`) + SMTP/Resend credentials + private `CONTACT_TO`, publish approved `datenschutz`, verify real delivery to Finn's inbox and live admin password recovery, create customer admin account, remove `BOOTSTRAP_ADMIN_*`, and retire temporary review credentials.
+- [ ] **Approved customer content, photography & `MULTI-IMG`:** replace all development/placeholder copy with approved German rental texts (`home`, `ueber-uns`, `kontakt`, `support-topics`/`/faq`, SEO metadata), upload 7–10 licensed landscape photos per apartment (`Neuastenberg`, `Silbach`) with alt/rights/approval, and verify multi-image upload and gallery sorting (`MULTI-IMG`).
+- [ ] **Approved legal notices:** publish operator-supplied `Impressum` (§ 5 DDG), `Datenschutzerklärung` (GDPR + Smoobu AVV), and `Buchungsbedingungen`/AGB (§ 312g Abs. 2 Nr. 9 BGB no-withdrawal notice, PAngV total-price compliance).
+- [ ] **Smoobu production setup & transaction/QR verification (`SMOOBU-TX-CONFIRM`):** replace temporary `100 EUR` QA rates/capacities with approved production rates, seasonal rules, mandatory fees/cleaning/taxes, cancellation policies, and OTA connections; link `smoobuApartmentId` (`3587886`, `3587887`) in CMS; execute authorized test procedure for booking checkout, payment-provider handoff/failure states, genuine confirmation delivery, and QR/guest-confirmation capability verification.
+- [ ] **Cross-device audit, domain cutover & final acceptance:** complete physical mobile/Safari/tablet visual & accessibility audit, disable staging Basic Auth (`STAGING_MODE=false`), bind production domain + HTTPS, enable indexing (`SITE_INDEXABLE=true` + `robots.ts`) only upon launch sign-off, obtain formal client acceptance, and start 30-calendar-day post-launch support.
+
+---
+
+## Historical snapshot — 30 November 2026 (preserved history)
 
 - [x] Apartment, image and page collections with protected editing and draft isolation.
 - [x] Published listings/details/galleries and approved page/legal content rendering.
@@ -15,7 +41,7 @@
 Older implementation entries below are superseded where applicable. Hosting,
 customer assets and external acceptance are not completed by isolated tests.
 
-## Current quality gate (2026-11-29)
+## Historical quality gate snapshot (2026-11-29)
 
 Latest source of truth: [QUALITY_REVIEW.md](QUALITY_REVIEW.md),
 [TEST_PLAN.md](TEST_PLAN.md) and [WORK_LOG.md](WORK_LOG.md). Older milestones below
@@ -83,7 +109,7 @@ are historical; do not read them as current acceptance or a new delivery promise
 
 Target is 30 working days, dependent on access, content and approvals. No schedule completion claims.
 
-Final current-slice checks: lint, TypeScript, production build, 4 domain tests and 24 browser tests passed. Local production preview: http://127.0.0.1:3000. Historical result only: current support CMS and initial Smoobu verification are documented above. Actual mail delivery remains unimplemented.
+Final current-slice checks (historical foundation snapshot, 19–29 November 2026): lint, TypeScript, production build, 4 domain tests and 24 browser tests passed. Local production preview: http://127.0.0.1:3000. Historical result only: subsequent apartment/media/page CMS, configurable SMTP/Resend transport, local TLS 1.3 mail/recovery verification, and Render staging checks are documented in the 6 December 2026 section above and in [QA_STATUS.md](QA_STATUS.md) (`MAIL-LIVE` external inbox delivery remains an open release prerequisite).
 
 - [x] Local commits saved on feat/rental-foundation; working tree verified clean before delivery notes.
 - [x] Historical push blocker resolved through authorized GitHub browser access; remote CI executed.

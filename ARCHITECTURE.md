@@ -1,64 +1,46 @@
 # Architecture
 
-## Website and support CMS
+*Updated: 6 December 2026 (reconciled with verified QA baseline `b1b5ddda5c2562023fd9e3066e53c12402159095` / application code `fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e`).*
 
-Next.js App Router + TypeScript. Public routes are in the `(website)` route group;
-Payload routes are in `(payload)` with a separate root layout so CMS styles do not
-alter public pages. URL paths are unchanged. Payload 3.94.1 is integrated with
-Next 16.4.6 and PostgreSQL. Node 24.22.3 is the supported project runtime.
+## Website and Payload CMS
 
-Only `admins` and `support-topics` are implemented. Marketing apartment content
-still uses the existing adapter; media/apartment/page/SEO CMS collections remain
-planned. No custom guest database or reservation administration is introduced.
+Next.js `16.4.6` App Router + React `19.3.1` + TypeScript `5.9` on Node `24.22.3` (`>=24.22.3 <25`, `pnpm@11.25.0`). Public German rental pages live in the `(website)` route group; Payload `3.94.1` lives in `(payload)` (`/admin` and `/api/cms`) with an isolated root layout so CMS styles do not affect public pages.
 
-All writes and version-history reads require an authenticated Payload admin.
-Anonymous reads are restricted to published documents; frontend additionally
-projects validated public fields. Drafts and internal metadata are not sent to
-visitors. First-register is blocked in both the HTTP boundary and a create hook;
-the first admin is created by the environment-driven bootstrap script.
+### Implemented CMS collections (`src/cms/`)
 
-Public support content is fetched per request with `connection()` and React's
-request cache. No persistent content cache is used. An already-open page needs a
-refresh to see edits. Client navigation resets the panel and filters topics for
-the current pathname. Global FAQs include all published questions. No generated
-answers, raw HTML rendering or section-based scroll tracking is implemented.
+All five planned editorial and administrative collections are implemented and verified (superseding the earlier foundation snapshot where only `admins` and `support-topics` existed):
 
-PostgreSQL schema auto-push is disabled. Committed migrations create auth,
-support topic/question and version tables. No live database was provisioned.
-CMS routes fail closed unless a database and persistent secret are configured.
-Email is explicitly disabled until a real transport is configured; no reset
-credentials are printed by a development email adapter.
+1. **`admins` (`Administratoren`):** Authenticated CMS operators (`tokenExpiration: 7200`, account lockout after 5 failed attempts, 30-minute single-use password-reset tokens with 60s `minRequestInterval`). Public first-register is blocked in both access control and hooks; initial provisioning runs exclusively via guarded CLI/startup bootstrap (`scripts/bootstrap-admin.ts` / `scripts/start-host.mjs` serialized with a PostgreSQL advisory lock). Minimum password length (`>= 14` characters) is enforced across `create`, `update`, and `resetPassword` (`fe40e84`).
+2. **`support-topics` (`Support-Themen`):** Draft/publish/versioned Q&A topics scoped to `all`, specific routes, or `/ferienwohnungen/*`, powering both the contextual floating help widget and `/faq`.
+3. **`media` (`Bilder`):** Upload collection (`10 MiB` limit, WebP conversion up to `2400px` wide plus `800x600` `card` derivative via `sharp`). Requires `alt` text, internal admin-only `rightsNote`, and explicit `approved` checkbox. Unapproved files are blocked (`403`) from anonymous access; approved files stream through Payload (`/api/cms/media/file/...`) with `Cache-Control: private, no-store` so revoking approval takes effect immediately. Deleting media still referenced by any apartment or page is blocked (`400`).
+4. **`apartments` (`Ferienwohnungen`):** Draft/publish/versioned rental listings with `slug` (serving dynamic `/ferienwohnungen/[slug]` routes without rebuilds), `description`, integer `capacity` & `bedrooms`, `amenities`, ordered `gallery` (`media` + caption), `arrival`, `houseRules`, optional `smoobuApartmentId`, `featured`, `order`, and `seo` metadata. Development fixtures are gated behind `DEVELOPMENT_FIXTURES=true` and excluded in staging/production.
+5. **`pages` (`Seitentexte`):** Draft/publish/versioned singleton-by-slug editorial and legal pages (`home`, `ueber-uns`, `kontakt`, `impressum`, `datenschutz`, `buchungsbedingungen`) with plain-text sections (no raw HTML/script execution) and `seo` fields.
 
-## Booking
+No custom guest accounts, duplicated guest database, or local reservation administration exist.
 
-The exact non-secret account-provided endpoint is
-`https://login.smoobu.com/de/booking-tool/iframe/1947006`. Optional
-`SMOOBU_EMBED_URL` overrides must match the official HTTPS origin and embed path;
-credentials, arbitrary hosts, queries and fragments are rejected.
+### Database and media storage
 
-The official `BookingToolIframe.js` initializes the form after the guest clicks
-its load button. It obtains widget data and inserts Smoobu's actual booking
-iframe. The JSON-returning initialization endpoint is not an iframe document.
-No navigation to Smoobu is added by our page. Payment-provider redirects and
-later provider-controlled steps require separate acceptance testing.
+PostgreSQL schema auto-push is disabled (`push: false`). Four committed migrations under `src/migrations/` manage auth/support tables, content/version tables, `mail_rate_limits`, and private media storage metadata (`prefix`, `_objectkey`). CMS routes and `/api/health` fail closed (`503`) unless `DATABASE_URL`, a `>= 32`-character `PAYLOAD_SECRET`, and required migrations are present.
 
-Smoobu owns inventory, availability, rates, fees, booking, payment and confirmation.
-No local rates, confirmation synthesis, API secret or custom checkout exists.
-Per-apartment mapping and actual checkout/confirmation verification remain open.
+Media storage (`src/cms/media-storage.ts`, `src/lib/media-storage-settings.ts`) defaults to **`MEDIA_STORAGE=local`** (`MEDIA_DIR` outside `public/`), which is the selected production topology using a **Render Persistent Disk** (`DECISIONS.md`). An opt-in private S3 adapter (`MEDIA_STORAGE=s3` via `@payloadcms/storage-s3`, `signedDownloads: false`, `clientUploads: false`) remains available in the codebase, disabled by default; existing local files are never auto-copied if switching backends.
 
-## Contact and operations
+## Booking (Smoobu)
 
-Bounded request body, exact same-origin check, Zod validation, strict JSON media
-type and UTF-8 parsing, and honeypot exist. Delivery fails closed. Add durable
-abuse control, approved SMTP/inbox, retention and verified delivery before enabling.
-`SITE_URL` is explicit; public origin is not inferred from forwarded headers.
+Smoobu is the sole source of truth for inventory availability, nightly/seasonal pricing, minimum stays, fees, guest checkout, payments, and confirmations. No local price calculation, card collection, or synthetic booking confirmation exists.
 
-Hosting must support Node and PostgreSQL. Provider, costs, durable media, backups,
-recovery and production approval are still pending. See DEPLOYMENT.md. Current
-apartment slugs remain build-enumerated until their CMS feature is implemented.
+- Configured public embed endpoint: `https://login.smoobu.com/de/booking-tool/iframe/1947006` (optional `SMOOBU_EMBED_URL` validated strictly against `https://login.smoobu.com/<lang>/booking-tool/iframe/<id>`).
+- `BookingEmbed` (`src/components/booking-embed.tsx`) loads Smoobu's official `BookingToolIframe.js` only after guest interaction on `/buchen`, mounts the `#booking-tool-iFrame-allApartments` iframe inline with `iframeResizer`, and displays an honest non-booking fallback if the provider does not load within 20s.
+- Smoobu account `1947006` holds an active `Professional Pre-paid` subscription (2 units: `Neuastenberg` `3587886` and `Silbach` `3587887`), verified with temporary QA test rates on 4 December 2026. Final production pricing/fees, CMS `smoobuApartmentId` mapping, authorized end-to-end checkout/payment handoffs, and confirmation/QR flows remain open release prerequisites.
 
-## References checked during implementation
+## Contact, mail transport, and staging operations
+
+- **Contact endpoint (`POST /api/kontakt`):** Enforces exact `SITE_URL` `Origin` (`403`), strict `application/json` media type (`415`), streamed `24 KB` body cap (`413`), fatal UTF-8 decoding & Zod schema + honeypot validation (`400`), published `datenschutz` page check (`503`), and PostgreSQL-backed HMAC rate limiting (`mail_rate_limits`: 3 per 15 min per hashed sender, 100/h global for contact, 30/h global for recovery → `429` with `Retry-After: 900`).
+- **Frontend `ContactForm` (`756bb44`):** Prevents concurrent submissions via synchronous ref lock + `disabled`/`aria-busy="true"` state, resets only on `HTTP 200` `{ "status": "accepted" }`, preserves inputs on errors, and reports dropped connections/unparseable responses as unconfirmed delivery rather than claiming nothing was sent.
+- **Email adapter (`src/cms/email.ts`):** Disabled fail-closed until `MAIL_FROM_ADDRESS` and either `MAIL_PROVIDER=smtp` (ports `465`/`587`, `requireTLS: true`, authenticated) or `MAIL_PROVIDER=resend` (`RESEND_API_KEY`) are configured; sanitizes provider errors so recipient addresses and credentials never leak to logs. Verified end-to-end locally over TLS 1.3 SMTP (`b1b5ddd`); live external delivery (`MAIL-LIVE`) remains disabled (`CONTACT_ENABLED=false`) pending approved sender/inbox/privacy copy.
+- **Staging & production hosting (`src/proxy.ts`, `RENDER_SETUP.md`, `DEPLOYMENT.md`):** Private Render Free staging (`rf-sauerland-form-test-cjwe`, Frankfurt, HTTP Basic Auth gate + `noindex, nofollow`) runs in a verified `$0/month` Render `Hobby` workspace. Planned production stays on Render (~50–60 EUR/month target budget: paid Web Service + Managed PostgreSQL + Persistent Disk), pending itemized quote and operator approval.
+
+## References
 
 - https://payloadcms.com/docs/getting-started/installation
 - https://support.smoobu.com/hc/de/articles/360010836700-Wie-baue-ich-das-Buchungssystem-in-meine-Webseite-ein
-- Installed Next.js documentation for route groups, dynamic rendering, scripts and routes.
+- Installed Next.js 16 documentation (`node_modules/next/dist/docs/`).

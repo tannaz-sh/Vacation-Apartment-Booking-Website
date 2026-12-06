@@ -1,6 +1,8 @@
 # Quality review and release plan
 
-## Update — 1 December 2026: reproducible media regression checks
+> **Current status pointer (6 December 2026):** For the authoritative current QA baseline (`b1b5ddda5c2562023fd9e3066e53c12402159095`), post-rollout Render staging smoke checks (`DEPLOY-HEALTH-AUTH`, `ADMIN-SMOKE`, `CONTACT-STAGING`, `MEDIA-LOCAL-SMOKE` all `9/10`), Smoobu temporary-rate verification (`4bd93b4`), and local TLS 1.3 SMTP contact/recovery checks (`fe40e84`, `9/10`), see [QA_STATUS.md](QA_STATUS.md) and [TEST_PLAN.md](TEST_PLAN.md). For the complete list of open release prerequisites (`RENDER-DISK-PERSISTENCE`, `RENDER-BACKUP-RESTORE`, `MAIL-LIVE`, customer copy/photos/`MULTI-IMG`, legal notices, `SMOOBU-TX-CONFIRM`, and final acceptance), see [DEPLOYMENT.md](DEPLOYMENT.md) and [TASKS.md](TASKS.md). All sections below are preserved as **historical checkpoints** (19 November – 1 December 2026).
+
+## Historical checkpoint — 1 December 2026: reproducible media regression checks
 
 The accumulated work was published as `2c72ee52b4740daa45337db4b5e202fad0dcd9d3`
 on `review/quality-gate`. Its complete remote tree matched the locally tested

@@ -1,60 +1,62 @@
-# Deployment and recovery
+# Deployment, recovery, and release prerequisites
 
-30 November update: apartment/media/page CMS and configurable contact/recovery
-transport are implemented and backend-tested. Agent-led testing is now authorized.
-RENDER_SETUP.md describes the prepared runtime and private staging.
-No Render service has been accessed/deployed in this session; permanent storage,
-mail sender and domain setup remain open. A separate temporary local preview has
-an isolated database/admin. Older operational requirements remain release gates.
+*Updated: 6 December 2026 (aligned with verified QA baseline `b1b5ddda5c2562023fd9e3066e53c12402159095`).*
 
-Production is blocked until approved content/legal text, actual design, CMS/auth testing, mail/spam protection, verified Smoobu configuration, host/cost approval and client acceptance. Nothing has been deployed.
+## Current deployment status (6 December 2026)
 
-Support CMS migration/bootstrap and environment instructions are in ADMIN_GUIDE.md.
-The current preview has no persistent customer database/admin; reset email is disabled.
+- **Private Render Free staging is deployed for QA only:**
+  - Service: `rf-sauerland-form-test-cjwe` (`srv-dc7k2cp7lnhs73c0o7ng`, Frankfurt, `https://rf-sauerland-form-test-cjwe.onrender.com`), live deployment `dep-dc9n4huk1f9s73ff39b0` (`589c5fa` / application code `fe40e84`).
+  - Database: `rf-sauerland-form-test-db-cjwe` (`dpg-dc7k1np7lnhs73c0m46g-a`, Free PostgreSQL 17, Frankfurt, private network only, **expires 31 December 2026** unless upgraded).
+  - Protection & limits: gated behind HTTP Basic Auth (`STAGING_MODE=true`), `SITE_INDEXABLE=false`, `DEVELOPMENT_FIXTURES=false`, `CONTACT_ENABLED=false`, ephemeral `/tmp/rf-sauerland-test-media` uploads (lost on spin-down/redeploy), Free 512 MB / 0.15 CPU (sleeps after inactivity).
+- **Read-only Render workspace & billing baseline (verified 6 December 2026):**
+  - Workspace `My Workspace` (`tea-dc29knd6e07s73b6g760`) is on the **`Hobby` tier (`$0/month` workspace base fee)** with `Starter` build pipeline (`500` free build minutes/month) and a **`$0` monthly spend limit** configured.
+  - Only the two Free staging resources above exist (`$0/month` current recurring compute/DB/disk fees; `0` paid disks or environment groups).
+- **No production deployment, custom domain cutover, live email transport, or paid resource has been provisioned.**
 
-## Local/staging
-Install locked dependencies, configure environment outside Git, run typecheck/lint/unit/build/E2E. Use a private staging hostname with authentication and noindex. Set DEVELOPMENT_FIXTURES=false. Keep robots disallow until launch acceptance; SITE_INDEXABLE alone does not remove the deliberate robots block. Do not expose unfinished legal/contact pages as a live service.
+*(Historical 30 November 2026 note preserved for audit context: prior to the 1 December Render Blueprint approval, apartment/media/page CMS and configurable mail/recovery transport had been verified only in isolated local environments with no Render deployment).*
 
-## Planned production topology
-Node-compatible Next.js host + Payload + PostgreSQL + durable media on **Render** (4 December 2026 decision in `DECISIONS.md`):
-- Website runtime, managed PostgreSQL, and durable image storage remain on Render; images use a **Render Persistent Disk** (`MEDIA_STORAGE=local`, `MEDIA_DIR` mounted outside `public/`).
-- Later target production budget: approximately **50–60 EUR/month** on Render. Stay on the free tier for now; any paid provisioning requires an itemized cost breakdown and explicit operator approval beforehand.
-- `R2-LIVE` is **superseded / not selected** (not `PASS`); the optional `MEDIA_STORAGE=s3` code remains unchanged in the repository, disabled by default.
-- Confirm supported Node/Next/Payload matrix, HTTPS, trusted proxy/origin behavior, secret management, Persistent Disk size/single-instance attachment limits, database connectivity, and operator-owned account recovery before deployment.
+## Planned production topology (4 December 2026 decision)
 
-## Backup procedure to implement/rehearse
-Local recovery rehearsal passed on 30 November: 15 assertions verified restored
-admin authentication, published/private FAQ separation, page content, gallery
-relationships, versions, stored Smoobu ID, exact image checksums, health, HTTP
-image delivery and rendered detail content. A deliberately omitted image made
-verification fail correctly. This uses synthetic data only. It does not configure
-or certify production backups.
+Node-compatible Next.js `16.4.6` + Payload `3.94.1` + Managed PostgreSQL + durable media on **Render** (`DECISIONS.md`):
+- Website runtime (always-on paid Web Service, no sleep mode), managed PostgreSQL (with automated backups and no 30-day expiry), and durable image storage remain on Render; images use a **Render Persistent Disk** (`MEDIA_STORAGE=local`, `MEDIA_DIR` mounted outside `public/`).
+- Target production budget frame: approximately **50–60 EUR/month** on Render (separate from the client's Smoobu `Professional Pre-paid` subscription and domain/email provider fees). Keep all Render resources on the Free tier until an itemized quote is approved by the operator.
+- `R2-LIVE` is **superseded / not selected** (never marked `PASS`); the optional `MEDIA_STORAGE=s3` code (`03452125`) remains unchanged in the repository, disabled by default. Note that local files in `MEDIA_DIR` are never auto-transferred if switching storage backends.
+- Account for Render's Persistent Disk single-instance attachment constraint (zero-downtime multi-instance horizontal scaling is not used while a single Persistent Disk backs `MEDIA_DIR`).
 
-The local test stops every writer and PostgreSQL before copying the entire
-cluster and matching media, then starts a separate restored copy with the same
-PostgreSQL version. Original data paths are unavailable during verification.
-See [PostgreSQL's file-system backup requirements](https://www.postgresql.org/docs/17/backup-file.html).
-Do not apply this filesystem procedure to a managed Render database; select and
-test that provider's supported backup/export process separately.
+## Remaining release prerequisites (all open — none marked passed)
 
-Reproduce locally with the already installed isolated Postgres test dependency:
+Production launch remains blocked until **every** item below is completed and verified with real evidence:
 
-```sh
-RECOVERY_POSTGRES_MODULE=.local/postgres-tools/node_modules/embedded-postgres/dist/index.js pnpm test:recovery
-```
+1. **Hosting, Persistent Disk & Backup/Restore (`RENDER-DISK-PERSISTENCE`, `RENDER-BACKUP-RESTORE`):**
+   - Prepare an itemized Render production cost quote (Hobby `$0` workspace + measured stable paid Web Service + Managed PostgreSQL tier + Persistent Disk GB + bandwidth/build limits, currency/VAT) and obtain explicit operator purchase approval before changing plans.
+   - Provision paid non-expiring Render PostgreSQL and mounted Render Persistent Disk (`MEDIA_DIR` outside `public/`), migrate schema cleanly, and export/retire any needed staging evidence before Free DB expiry (`31 December 2026`).
+   - Execute `RENDER-DISK-PERSISTENCE`: verify single and multiple high-resolution uploads, generated `card` thumbnails, approval/revocation access control, and SHA-256 checksum survival across Render service restarts and redeployments.
+   - Execute `RENDER-BACKUP-RESTORE`: configure encrypted Render PostgreSQL backups and Persistent Disk snapshots, document retention/owners outside Git, and rehearse restoration to an isolated target verifying admin login, draft/published separation, gallery files, and Smoobu IDs.
+2. **Live Email Delivery & Operator Admin Handover (`MAIL-LIVE`):**
+   - Configure an operator-approved email domain/sender (`SPF`/`DKIM`/`DMARC`) and production transport (`RESEND_API_KEY` or paid-tier TLS `SMTP_*`; note Render Free blocks outbound SMTP ports `25`/`465`/`587`) plus private `CONTACT_TO` recipient in Render secrets.
+   - Execute `MAIL-LIVE` only after approved privacy notice (`datenschutz`) is published: verify real contact-form delivery to Finn's inbox (`Reply-To`, formatting, rate-limit behavior) and real administrator password-recovery email delivery.
+   - Provision the operator/client's real production administrator account, remove `BOOTSTRAP_ADMIN_*` variables afterwards, and remove temporary QA/review staging accounts before public launch.
+3. **Customer Content, Photography, Multi-Image Galleries & Legal Texts (`MULTI-IMG`, Content Gate):**
+   - Obtain and enter final operator-approved rental copy across all pages (`home`, `ueber-uns`, `kontakt`, curated `support-topics`/`/faq`), verified free of any property-sales wording and placeholder notices.
+   - Obtain and publish operator-approved German legal texts: `Impressum` (§ 5 DDG), `Datenschutzerklärung` (GDPR, covering Render, Smoobu GmbH AVV, mail provider), and `Buchungsbedingungen` / AGB (including § 312g Abs. 2 Nr. 9 BGB no-withdrawal notice and PAngV total-price compliance).
+   - Upload licensed/owned landscape photography (`3:2` / `4:3`, ideally `2400x1600` sRGB JPEG `< 10 MiB`) for both apartments (`Neuastenberg` and `Silbach`, 7–10 images each) with German alt texts, rights documentation, and explicit publication approval; execute `MULTI-IMG` (multi-image gallery upload, ordering, and featured cover image).
+   - Configure approved per-route SEO titles/descriptions and verify `sitemap.xml` exposes only published records.
+4. **Smoobu Production Configuration, Transactions & Confirmation/QR (`SMOOBU-TX-CONFIRM`):**
+   - Replace all temporary QA test values in Smoobu account `1947006` (`100 EUR`/night `10.–13.02.2027`, max `2` guests, `0 EUR` fees) with final operator-approved nightly/seasonal prices, actual guest capacities, minimum stays, mandatory cleaning/tax settings, cancellation terms, and external portal (OTA) calendar connections if applicable.
+   - Map `smoobuApartmentId` (`3587886`, `3587887`) on published CMS apartment records and verify unit correspondence.
+   - Under an explicitly agreed operator test procedure (never unauthorized live bookings/charges), execute `SMOOBU-TX-CONFIRM`: verify real or sandbox end-to-end booking submission, configured payment-provider handoff (e.g. Stripe/PayPal/invoice) and failed-payment/outage handling, genuine Smoobu booking confirmation delivery, and guest confirmation/QR behavior (or document exact provider capability boundaries if Smoobu's standard confirmation omits QR codes).
+5. **Cross-Device QA, Domain/TLS Cutover & Final Client Acceptance:**
+   - Perform final visual, responsive, and accessibility audit against customer design expectations across desktop, tablet, and physical mobile devices (including iOS Safari and Android Chrome).
+   - Remove staging Basic Auth (`STAGING_MODE=false`), connect custom production domain + verified HTTPS/TLS, set exact production `SITE_URL`, enable `SITE_INDEXABLE=true` and update `robots.ts` indexing rules only upon final launch approval, verify monitoring/health alerts, complete formal client sign-off, and start the agreed 30-calendar-day post-launch support window.
 
-The dependency is a test-environment prerequisite, not a production dependency.
-The test creates a fresh `support_recovery_test` database and private directories
-under `.local/recovery-*`; it never connects to `DATABASE_URL` from the operator.
-Synthetic snapshots remain in those disposable directories for diagnosis.
+## Local/staging operational baseline
 
-Provider-specific work still required:
+Install locked dependencies (`pnpm install --frozen-lockfile`), configure secrets exclusively outside Git, and run `typecheck`, `lint`, `test`, `build`, `test:cms`, and Playwright suites. Keep `DEVELOPMENT_FIXTURES=false` on all shared environments and keep `robots` disallow active until launch acceptance.
 
-1. Schedule encrypted PostgreSQL backups and media snapshots; record retention, location, owner and restore credentials outside this repository.
-2. Before migrations, take a timestamped database dump, media snapshot, deployed commit ID and configuration inventory (without secret values in logs).
-3. Restore to an isolated database/media location; apply matching application revision; verify login, published/draft separation, gallery assets, Smoobu mapping and content counts.
-4. Record restore time, validation results and recovery objectives agreed with operator. No provider backup/restore capability is claimed until tested there.
-5. Verify **Render Persistent Disk persistence** (`RENDER-DISK-PERSISTENCE`) across restarts/redeployments and rehearse Render PostgreSQL + Persistent Disk backup/restore (`RENDER-BACKUP-RESTORE`) prior to production release.
+## Local backup rehearsal reference (historical 30 November 2026)
+
+Local filesystem recovery rehearsal passed 15 synthetic assertions on 30 November 2026 (`RECOVERY_POSTGRES_MODULE=.local/postgres-tools/node_modules/embedded-postgres/dist/index.js pnpm test:recovery` against disposable `.local/recovery-*` directories and `support_recovery_test`). Do **not** apply raw PostgreSQL filesystem copying to a managed Render database; see [PostgreSQL's file-system backup requirements](https://www.postgresql.org/docs/17/backup-file.html) and execute `RENDER-BACKUP-RESTORE` using Render's supported PostgreSQL backup/export and Persistent Disk snapshot mechanisms.
 
 ## Rollback procedure
-Retain prior built release and environment configuration. If a release fails, disable traffic/new writes, assess migration compatibility, switch to prior compatible release and run smoke checks. For incompatible migrations restore the matching pre-migration database and media snapshot, explicitly accounting for intervening content writes. Never roll back Smoobu reservation records from this website. Restore traffic only after operator verification. Document incident and follow-up.
+
+Retain prior built release and environment configuration. If a release fails, disable traffic/new writes, assess migration compatibility, switch to the prior compatible release, and run `/api/health` and smoke checks. For incompatible migrations, restore the matching pre-migration database dump and Persistent Disk media snapshot while accounting for intervening content writes. Never roll back Smoobu reservation records from this website. Restore public traffic only after operator verification.
