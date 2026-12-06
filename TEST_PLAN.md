@@ -13,6 +13,7 @@ All targeted post-rollout checks for `dep-dc9n4huk1f9s73ff39b0` **passed** (`9/1
 3. **CONTACT-STAGING (`PASS`, `9/10`):** On `/` and `/kontakt` (Desktop and `375px` mobile), required-field/consent validation blocked invalid submits, and synthetic submits with `CONTACT_ENABLED=false` returned the honest unavailable notice while preserving all inputs (`0` external emails sent).
 4. **MEDIA-LOCAL-SMOKE (`PASS`, `9/10`):** Uploaded one synthetic `1600x1200` PNG, verified preview, draft apartment association/reopen, draft isolation, guest `403` denial before approval, public visibility upon approval, immediate `403` denial upon revocation, and full test-record cleanup (ephemeral `/tmp` scope only, not restart persistence).
 5. **CONTACT-LOCAL-SMTP-TLS (`PASS`, `9/10`):** Verified locally on `fe40e84` over a real Implicit-TLS `1.3` (`TLS_AES_256_GCM_SHA384` + `SMTP AUTH PLAIN`) loopback socket on `127.0.0.1:465` via `NODE_EXTRA_CA_CERTS` (`31/31` contact checks + `21/21` recovery checks including `HTTP 400` rejection of `< 14`-character reset passwords).
+6. **MULTI-IMG (`PASS`, `9/10` across `MULTI-IMG-UPLOAD`, `MULTI-IMG-GALLERY`, `MULTI-IMG-ORDER`, `MULTI-IMG-APPROVAL`, `MULTI-IMG-CLEANUP`):** Verified on Render staging (`dep-dc9n4huk1f9s73ff39b0` / `589c5fa` / `fe40e84`, `6 December 2026, 12:03–12:35 CET`): single-picker 3-file upload (`A`, `B`, `C`) via `Mehrere Dateien hochladen` on `/admin/collections/media` with per-file `alt` and `rightsNote`, draft gallery persistence & guest isolation, published `C–A–B` and `B–C–A` gallery ordering & cover-image updates with bound captions/`alt` texts, immediate fallback to `C–A` (cover `C`) and `403` denial on `B`'s file URL upon revoking `B`'s approval, clean synthetic deletion, and `HEALTH-PRE`/`HEALTH-POST` `200` with `0` OOM/crash/error events (ephemeral `/tmp` scope only; does not establish restart persistence).
 
 Do not repeat already passing suites without a relevant code or configuration change. Live external mail (`MAIL-LIVE`), paid Render Persistent Disk durability (`RENDER-DISK-PERSISTENCE`), Render backup/restore (`RENDER-BACKUP-RESTORE`), real Smoobu production pricing/transactions/confirmations/QR, customer content/legal copy, and final client acceptance remain open release prerequisites (see [DEPLOYMENT.md](DEPLOYMENT.md) and [TASKS.md](TASKS.md)); `R2-LIVE` remains **superseded / not selected**.
 
@@ -81,7 +82,7 @@ with a deliberately nonexistent Playwright project and asserts its diagnostic.
 **Current unverified release boundaries (remain open):**
 - Temporary Smoobu test values (`100 EUR`/night, max `2` guests, `0 EUR` fees, no connected external portals) do **not** verify final production rates, seasonal rules, cleaning/mandatory fees, or OTA synchronization.
 - Widget search/selection checks do **not** establish real booking submission, payment-provider handoff/failure recovery, booking confirmation emails, or guest confirmation/QR behavior (`SMOOBU-TX-CONFIRM`).
-- Multi-image simultaneous upload and gallery multi-image sorting in `/admin` (`MULTI-IMG`), physical mobile/Safari device checks, customer-approved photography/copy/legal notices, live external mail (`MAIL-LIVE`), paid Render Persistent Disk durability (`RENDER-DISK-PERSISTENCE`), Render backup/restore (`RENDER-BACKUP-RESTORE`), and final client acceptance remain open. No production-readiness claim follows from passing staging/local tests.
+- Physical mobile/Safari device checks, customer-approved licensed photography (7–10 landscape images per unit) and copy/legal notices, live external mail (`MAIL-LIVE`), paid Render Persistent Disk durability across restarts (`RENDER-DISK-PERSISTENCE`), Render backup/restore (`RENDER-BACKUP-RESTORE`), and final client acceptance remain open. No production-readiness claim follows from passing staging/local tests.
 
 ## Local S3 media & Smoobu QA procedure (3 December 2026)
 
@@ -271,3 +272,17 @@ elevation, system-wide installers, or modifying repository lockfiles:
      `CONTACT_ENABLED=false`), and `MEDIA-LOCAL-SMOKE` (`1600x1200` synthetic PNG,
      `403` before approval and after revocation, visible when approved, cleaned up),
      with `HEALTH-PRE` and `HEALTH-POST` returning `HTTP 200 {"status":"ok"}`.
+6. **Multi-image bulk upload, gallery ordering & approval revocation (`MULTI-IMG`, `6 December 2026`):**
+   - Verified on Render deployment `dep-dc9n4huk1f9s73ff39b0` (`589c5fa` / `fe40e84`) using
+     three owned synthetic `900x675` PNGs (`A`, `B`, `C`) and disposable apartment
+     `qa-multi-test-20261206`.
+   - **UI entry-point note:** Opening `/admin/collections/media/create` (via Dashboard `+`
+     or `Neu erstellen`) opens Payload's single-document upload view (1 file per picker);
+     multi-file selection in a single file chooser dialog is provided by the
+     `Mehrere Dateien hochladen` pill button on `/admin/collections/media`.
+   - Verified draft gallery persistence & guest isolation, `C–A–B` and `B–C–A` published
+     gallery/cover ordering with preserved per-image captions & `alt` texts, immediate
+     `C–A` fallback + `403` direct-URL denial upon revoking `B`'s approval, clean
+     deletion (apartment first, then media), and `HEALTH-PRE`/`HEALTH-POST` `200` with
+     `0` `server_failed`/OOM/error events in Render Logs & Events. Does not verify
+     persistence across server restarts (`RENDER-DISK-PERSISTENCE` remains open).
