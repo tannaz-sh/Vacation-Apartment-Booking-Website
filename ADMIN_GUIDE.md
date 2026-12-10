@@ -89,21 +89,49 @@ No answers have been approved yet. Empty and unavailable states link to the
 contact page. Contact delivery itself still needs an approved inbox and transport.
 This is a curated FAQ helper, not generative AI and not a live chat inbox.
 
-## Smoobu
+## Smoobu and per-apartment booking mapping
 
-The provided Booking Engine snippet for account `1947006` is integrated using
-Smoobu's official initializer. The guest explicitly loads the third-party form;
-normal form display stays within `/buchen`. The `/de/booking-tool/iframe/...`
-endpoint returns widget data and must not be used directly as an iframe source.
+The provided Booking Engine endpoint for account `1947006`
+(`https://login.smoobu.com/de/booking-tool/iframe/1947006`) is integrated using
+Smoobu's official `BookingToolIframe.js` initializer. No Smoobu network request
+occurs until the guest clicks **Buchungsformular laden**; normal form display and
+unit selection remain embedded within `/buchen`. The `/de/booking-tool/iframe/...`
+endpoint returns widget initialization data and must not be used directly as a
+raw iframe `src`.
 
-Configure apartment inventory, language, currency, dates, rates, minimum stays,
-fees, cancellations, payment methods and confirmation messages inside Smoobu.
-Disable Smoobu's option to open results in a new tab if applicable. In the observed
-preview the real form loaded in English. A search for 23–24 November 2026 and
-one guest returned no available accommodation without leaving the website.
-No booking or payment was submitted.
-Verify later booking steps and payment-provider handoffs under an agreed test
-procedure; initial embedded rendering does not prove the entire checkout flow.
+### Linking CMS apartments to Smoobu (`Smoobu-Unterkunftsnummer`)
+
+Each published apartment detail page (`/ferienwohnungen/<slug>`) links its
+**Verfügbarkeit prüfen** button to `/buchen?unterkunft=<slug>`:
+
+1. **Mapped apartment (`Smoobu-Unterkunftsnummer` set):** In `/admin` under
+   **Ferienwohnungen**, enter the property's numeric Smoobu unit ID in
+   **Smoobu-Unterkunftsnummer** (`smoobuApartmentId` — positive digits only, up to
+   20 digits, e.g. `3587886` for `Neuastenberg` or `3587887` for `Silbach`; invalid
+   formats such as `0`, leading zeros, negative numbers, or URLs/query strings are
+   rejected). On `/buchen?unterkunft=<slug>`, the page displays the apartment's
+   heading, offers an **Alle Unterkünfte durchsuchen** link back to general
+   `/buchen`, and scopes Smoobu's widget exclusively to that unit via the official
+   `apartmentGroups[]=<smoobuApartmentId>` filter. Visitor-supplied query parameters
+   (`apartmentId`, `apartmentGroups[]`, `redirect`, `url`) are never forwarded.
+2. **Published apartment without `Smoobu-Unterkunftsnummer`:** If a published
+   apartment leaves **Smoobu-Unterkunftsnummer** empty (or if the booking embed URL
+   configuration is invalid), `/buchen?unterkunft=<slug>` deliberately does **not**
+   fall back silently to all accommodations. Instead, it displays **Online-Buchung
+   derzeit nicht verfügbar** (confirming no reservation was made) together with
+   working links to **Alle Unterkünfte durchsuchen** (`/buchen`) and **Zum Kontakt**
+   (`/kontakt`). Populate and verify **Smoobu-Unterkunftsnummer** before publishing
+   any production listing intended for online booking.
+3. **Unpublished, unknown, or fixture slugs:** Draft apartments, unknown slugs,
+   empty or repeated `unterkunft` query parameters, and development fixtures return
+   `404` (**Seite nicht gefunden**) without exposing unpublished content or
+   initializing the booking widget.
+
+Configure apartment inventory, language, currency, dates, production rates,
+minimum stays, mandatory fees, cancellations, payment methods and confirmation
+messages directly inside Smoobu (replacing any temporary QA test rates prior to
+launch). Verify end-to-end checkout, payment-provider handoffs, and genuine
+booking confirmations under an agreed operator test procedure before go-live.
 
 ## Still planned
 

@@ -1,8 +1,10 @@
 # Test plan and evidence
 
-## Current QA ownership & verified Render baseline — 6 December 2026
+## Current QA ownership, local patch & verified Render baseline — 10 December 2026
 
-**QA ownership:** **Antigravity** owns all frontend, backend, integration, and acceptance testing plus GitHub QA documentation on `review/quality-gate`; **Codex** owns application development, fixes, and deployments. *(The temporary 5 December afternoon exception during Antigravity quota exhaustion ended on 5–6 December 2026; see [QA_STATUS.md](QA_STATUS.md) `b1b5ddda5c2562023fd9e3066e53c12402159095`).*
+**QA ownership:** **Antigravity** owns all frontend, backend, integration, and acceptance testing plus GitHub QA documentation on `review/quality-gate`; **Codex** owns application development, fixes, and deployments. *(The temporary 5 December afternoon exception during Antigravity quota exhaustion ended on 5–6 December 2026; see [QA_STATUS.md](QA_STATUS.md)).*
+
+**Latest verified local application commit on `review/quality-gate` (not yet deployed on Render):** `95840c04d50a383bf7335c819c7fd6cf7476c963` (`fix: preserve apartment selection in embedded booking`, promoted unchanged from Codex patch `88ea0adde979bb879f7c98f0ba18dd9702507368` / SHA-256 `c80474efe34dd6551fe94e363683689c5809dc2946de84d57721ef3c794e3a81`).
 
 **Current verified Render staging deployment:** `https://rf-sauerland-form-test-cjwe.onrender.com`, deployment `dep-dc9n4huk1f9s73ff39b0`, deployed revision `589c5fa3b3acffe10a93d80080c22e9159468ac7` (application code equivalent to `fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e`). Earlier deployment references in historical sections below are preserved for audit traceability.
 
@@ -14,6 +16,8 @@ All targeted post-rollout checks for `dep-dc9n4huk1f9s73ff39b0` **passed** (`9/1
 4. **MEDIA-LOCAL-SMOKE (`PASS`, `9/10`):** Uploaded one synthetic `1600x1200` PNG, verified preview, draft apartment association/reopen, draft isolation, guest `403` denial before approval, public visibility upon approval, immediate `403` denial upon revocation, and full test-record cleanup (ephemeral `/tmp` scope only, not restart persistence).
 5. **CONTACT-LOCAL-SMTP-TLS (`PASS`, `9/10`):** Verified locally on `fe40e84` over a real Implicit-TLS `1.3` (`TLS_AES_256_GCM_SHA384` + `SMTP AUTH PLAIN`) loopback socket on `127.0.0.1:465` via `NODE_EXTRA_CA_CERTS` (`31/31` contact checks + `21/21` recovery checks including `HTTP 400` rejection of `< 14`-character reset passwords).
 6. **MULTI-IMG (`PASS`, `9/10` across `MULTI-IMG-UPLOAD`, `MULTI-IMG-GALLERY`, `MULTI-IMG-ORDER`, `MULTI-IMG-APPROVAL`, `MULTI-IMG-CLEANUP`):** Verified on Render staging (`dep-dc9n4huk1f9s73ff39b0` / `589c5fa` / `fe40e84`, `6 December 2026, 12:03–12:35 CET`): single-picker 3-file upload (`A`, `B`, `C`) via `Mehrere Dateien hochladen` on `/admin/collections/media` with per-file `alt` and `rightsNote`, draft gallery persistence & guest isolation, published `C–A–B` and `B–C–A` gallery ordering & cover-image updates with bound captions/`alt` texts, immediate fallback to `C–A` (cover `C`) and `403` denial on `B`'s file URL upon revoking `B`'s approval, clean synthetic deletion, and `HEALTH-PRE`/`HEALTH-POST` `200` with `0` OOM/crash/error events (ephemeral `/tmp` scope only; does not establish restart persistence).
+7. **Smoobu per-apartment booking mapping — local QA (`MAP-BASELINE`, `MAP-ALL`, `MAP-NEU`, `MAP-SIL`, `MAP-NEGATIVE`, `MAP-NAVIGATION`, `MAP-FAILURE`, `MAP-RESPONSIVE`, `MAP-CLEANUP`, all `PASS` `9/10` on `95840c04d50a383bf7335c819c7fd6cf7476c963`, `10 December 2026`):** Verified locally at `http://127.0.0.1:3260` against isolated `PostgreSQL 17.4` and the real Smoobu `1947006` widget (`3587886` → only `Neuastenberg`; `3587887` → only `Silbach`; general `/buchen` → both units; `404` for unknown/draft/empty/duplicate/fixture slugs; explicit unavailable notice + `/kontakt` & `/buchen` links when `smoobuApartmentId` is unset; ignored visitor query injection; clean SPA/history remounting; Desktop `1280px` & Mobile `375px` layout + help panel). **Not yet deployed on Render.**
+8. **Physical iOS Safari & Touch staging checks (`10 December 2026` on `dep-dc9n4huk1f9s73ff39b0` / `589c5fa`, Apple iPhone 17 Pro, `iOS 27.2.1`, native Safari):** `DEVICE-SAFARI` (`PASS`, `8/10` for landing, mobile `Menü` navigation, help panel, and portrait + landscape Smoobu calendar/search/results; non-sticky `.site-header` UX noted), `DEVICE-TOUCH` (`PASS`, `9/10` for virtual keyboard reachability, input preservation across help overlay open/close, and scroll recovery), and `DEVICE-HEALTH` (`PASS`, `9/10` pre/post `200 {"status":"ok"}` and `0` Render crash/OOM/error events). Physical Safari inspection of published apartment cards/detail galleries (`DEVICE-SAFARI-LISTINGS`) remains **`BLOCKED`** (unscored) until published apartment listings and `95840c04` are present on staging.
 
 Do not repeat already passing suites without a relevant code or configuration change. Live external mail (`MAIL-LIVE`), paid Render Persistent Disk durability (`RENDER-DISK-PERSISTENCE`), Render backup/restore (`RENDER-BACKUP-RESTORE`), real Smoobu production pricing/transactions/confirmations/QR, customer content/legal copy, and final client acceptance remain open release prerequisites (see [DEPLOYMENT.md](DEPLOYMENT.md) and [TASKS.md](TASKS.md)); `R2-LIVE` remains **superseded / not selected**.
 
@@ -82,7 +86,7 @@ with a deliberately nonexistent Playwright project and asserts its diagnostic.
 **Current unverified release boundaries (remain open):**
 - Temporary Smoobu test values (`100 EUR`/night, max `2` guests, `0 EUR` fees, no connected external portals) do **not** verify final production rates, seasonal rules, cleaning/mandatory fees, or OTA synchronization.
 - Widget search/selection checks do **not** establish real booking submission, payment-provider handoff/failure recovery, booking confirmation emails, or guest confirmation/QR behavior (`SMOOBU-TX-CONFIRM`).
-- Physical mobile/Safari device checks, customer-approved licensed photography (7–10 landscape images per unit) and copy/legal notices, live external mail (`MAIL-LIVE`), paid Render Persistent Disk durability across restarts (`RENDER-DISK-PERSISTENCE`), Render backup/restore (`RENDER-BACKUP-RESTORE`), and final client acceptance remain open. No production-readiness claim follows from passing staging/local tests.
+- Physical iOS Safari inspection of published apartment list/detail galleries & deployed `/buchen?unterkunft=<slug>` (`DEVICE-SAFARI-LISTINGS`), customer-approved licensed photography (7–10 landscape images per unit) and copy/legal notices, live external mail (`MAIL-LIVE`, paused pending secure mailbox credentials from Finn), paid Render Persistent Disk durability across restarts (`RENDER-DISK-PERSISTENCE`), Render backup/restore (`RENDER-BACKUP-RESTORE`), and final client acceptance remain open. No production-readiness claim follows from passing staging/local tests.
 
 ## Local S3 media & Smoobu QA procedure (3 December 2026)
 
@@ -286,3 +290,24 @@ elevation, system-wide installers, or modifying repository lockfiles:
      deletion (apartment first, then media), and `HEALTH-PRE`/`HEALTH-POST` `200` with
      `0` `server_failed`/OOM/error events in Render Logs & Events. Does not verify
      persistence across server restarts (`RENDER-DISK-PERSISTENCE` remains open).
+7. **Per-apartment Smoobu booking mapping & physical iOS Safari acceptance (`10 December 2026`):**
+   - **Track A (local QA on `95840c04d50a383bf7335c819c7fd6cf7476c963`, not deployed on Render):**
+     Verified frozen install, `typecheck`, `lint`, `13` unit tests, `build`, `125` `test:cms`
+     assertions, and Playwright + real Smoobu widget tests at `http://127.0.0.1:3260` against
+     isolated `PostgreSQL 17.4` (`qa_smoobu_mapping_20261210`) plus a `DEVELOPMENT_FIXTURES=true`
+     `next dev` boundary check at `http://127.0.0.1:3261`. Confirmed `apartmentGroups[]=3587886`
+     returns only `Neuastenberg`, `apartmentGroups[]=3587887` returns only `Silbach`, general
+     `/buchen` returns both, missing `smoobuApartmentId` shows `"Online-Buchung derzeit nicht verfügbar"`
+     with working `/buchen` & `/kontakt` links, unknown/draft/empty/duplicate/fixture slugs
+     return `404` with `0` leaked draft data or Smoobu requests, visitor query parameters
+     cannot alter provider URLs, SPA/back/forward navigation remounts cleanly via `key={url}`
+     with `1` matching iframe, blocked script triggers the honest failure panel, and Desktop
+     (`1280px`) + Mobile (`375px`) + floating help panel show `0` outer overflow.
+   - **Track B (physical iPhone 17 Pro, `iOS 27.2.1`, native Apple Safari on `dep-dc9n4huk1f9s73ff39b0` / `589c5fa`):**
+     Verified landing page, mobile `Menü` navigation (noting `.site-header` is non-sticky on
+     long scroll), floating `Hilfe` open/scroll/`×` close, portrait + landscape `/buchen`
+     Smoobu search (`10.–14.02.2027`, `2` guests, both cards visible without overflow), iOS
+     virtual-keyboard reachability & preserved input values across `Hilfe` toggle, page scroll
+     recovery, and `DEVICE-HEALTH` pre/post `HTTP 200 {"status":"ok"}` (`0` Render crash/OOM
+     events). `DEVICE-SAFARI-LISTINGS` remains `BLOCKED` until published apartments and
+     `95840c04` are present on staging.
