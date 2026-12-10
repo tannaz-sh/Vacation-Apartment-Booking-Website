@@ -9,3 +9,14 @@ export function smoobuEmbedUrl(raw: string | undefined): string | null {
     return url.href;
   } catch { return null; }
 }
+
+// Official group-filter integration, using one CMS-owned property ID.
+// https://support.smoobu.com/hc/en-us/articles/360015377680
+// Keep raw embed configuration strict; never forward visitor query parameters.
+export function smoobuApartmentEmbedUrl(raw: string | undefined, apartmentId: string | null): string | null {
+  const base = smoobuEmbedUrl(raw);
+  if (!base || !apartmentId || !/^[1-9]\d{0,19}$/.test(apartmentId)) return null;
+  const url = new URL(base);
+  url.searchParams.set('apartmentGroups[]', apartmentId);
+  return url.href;
+}

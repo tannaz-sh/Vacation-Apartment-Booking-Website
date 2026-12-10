@@ -18,5 +18,5 @@ export default async function Apartment({params}: {params: Promise<{slug: string
     <p className="preserve-lines">{apartment.description}</p><h2>Ausstattung</h2><ul>{apartment.amenities.map(a => <li key={a}>{a}</li>)}</ul><p>Bis zu {apartment.capacity} Gäste · {apartment.bedrooms} Schlafzimmer</p>
     {apartment.arrival && <><h2>Anreise</h2><p className="preserve-lines">{apartment.arrival}</p></>}
     {apartment.houseRules && <><h2>Hausregeln</h2><p className="preserve-lines">{apartment.houseRules}</p></>}
-    <h2>Buchung</h2>{apartment.fixture ? <p>Dieses Entwicklungsbeispiel kann nicht gebucht werden.</p> : <><p>Verfügbarkeit, verbindliche Preise und Bedingungen finden Sie im Buchungsformular. Wählen Sie dort die gewünschte Unterkunft aus.</p><Link href="/buchen" className="button">Verfügbarkeit prüfen</Link></>}</>;
+    <h2>Buchung</h2>{apartment.fixture ? <p>Dieses Entwicklungsbeispiel kann nicht gebucht werden.</p> : <><p>Verfügbarkeit, verbindliche Preise und Bedingungen finden Sie im Buchungsformular für diese Unterkunft.</p><Link href={{ pathname: '/buchen', query: { unterkunft: apartment.slug } }} className="button">Verfügbarkeit prüfen</Link></>}</>;
 }
