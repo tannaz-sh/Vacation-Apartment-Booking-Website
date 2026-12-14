@@ -1,5 +1,6 @@
 'use client';
 
+import { siteName } from '@/lib/brand';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -36,7 +37,7 @@ function SupportPanel({ topics, unavailable, pathname }: { topics: SupportTopic[
 
   return <div className="support-widget">
     {open && <div id="support-panel" className="support-panel" role="dialog" aria-labelledby="support-heading" ref={panel}>
-      <div className="support-header"><div><span>RF Sauerland Immobilien</span><h2 id="support-heading" tabIndex={-1} ref={heading}>{selected?.title ?? 'Wie können wir helfen?'}</h2></div>
+      <div className="support-header"><div><span>{siteName}</span><h2 id="support-heading" tabIndex={-1} ref={heading}>{selected?.title ?? 'Wie können wir helfen?'}</h2></div>
         <button className="support-close" onClick={close} aria-label="Hilfe schließen">×</button></div>
       <div className="support-content">
         {selected ? <><button className="support-back" onClick={() => setTopicId(null)}>Alle Themen</button>

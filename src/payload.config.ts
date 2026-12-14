@@ -1,3 +1,4 @@
+import { siteName } from './lib/brand.ts';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
@@ -18,7 +19,7 @@ export default buildConfig({
   routes: { admin: '/admin', api: '/api/cms' },
   admin: { user: 'admins', importMap: { baseDir: dirname,
     importMapFile: path.resolve(dirname, 'app/(payload)/admin/importMap.ts') },
-    meta: { titleSuffix: ' | RF Sauerland Verwaltung' } },
+    meta: { titleSuffix: ` | ${siteName} – Verwaltung` } },
   i18n: { supportedLanguages: { de }, fallbackLanguage: 'de' },
   cors: [], csrf: process.env.SITE_URL ? [process.env.SITE_URL] : [],
   collections: [Admins, SupportTopics, Media, Apartments, Pages],
