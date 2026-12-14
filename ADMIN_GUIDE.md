@@ -2,7 +2,7 @@
 
 ## Current administration
 
-Payload administration at `/admin` includes support topics, administrator
+Payload administration for **Design Apartments Winterberg** at `/admin` (displaying localized view titles with suffix `| Design Apartments Winterberg – Verwaltung` and `noindex, nofollow`) includes support topics, administrator
 accounts, apartments, images and page texts. Reservations, prices, availability
 and payments remain in Smoobu.
 

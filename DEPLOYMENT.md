@@ -1,11 +1,11 @@
 # Deployment, recovery, and release prerequisites
 
-*Updated: 6 December 2026 (aligned with verified QA baseline `b1b5ddda5c2562023fd9e3066e53c12402159095`).*
+*Updated: 14 December 2026 (public brand **Design Apartments Winterberg** verified on `review/quality-gate` at `505e10b4a9b433e9429bdb7bd1cec356c1eac7f3`; Render staging at `dep-dcdgive1egvs73adaqtg` / `41373bc`).*
 
-## Current deployment status (6 December 2026)
+## Current deployment status (14 December 2026)
 
 - **Private Render Free staging is deployed for QA only:**
-  - Service: `rf-sauerland-form-test-cjwe` (`srv-dc7k2cp7lnhs73c0o7ng`, Frankfurt, `https://rf-sauerland-form-test-cjwe.onrender.com`), live deployment `dep-dc9n4huk1f9s73ff39b0` (`589c5fa` / application code `fe40e84`).
+  - Service: `rf-sauerland-form-test-cjwe` (`srv-dc7k2cp7lnhs73c0o7ng`, Frankfurt, `https://rf-sauerland-form-test-cjwe.onrender.com`, technical resource name retained), live deployment `dep-dcdgive1egvs73adaqtg` (`41373bc` / application code `95840c04`). The verified **Design Apartments Winterberg** branding commit `505e10b` is pushed on `review/quality-gate` and awaits a future Codex staging rollout.
   - Database: `rf-sauerland-form-test-db-cjwe` (`dpg-dc7k1np7lnhs73c0m46g-a`, Free PostgreSQL 17, Frankfurt, private network only, **expires 31 December 2026** unless upgraded).
   - Protection & limits: gated behind HTTP Basic Auth (`STAGING_MODE=true`), `SITE_INDEXABLE=false`, `DEVELOPMENT_FIXTURES=false`, `CONTACT_ENABLED=false`, ephemeral `/tmp/rf-sauerland-test-media` uploads (lost on spin-down/redeploy), Free 512 MB / 0.15 CPU (sleeps after inactivity).
 - **Read-only Render workspace & billing baseline (verified 6 December 2026):**
@@ -32,14 +32,14 @@ Production launch remains blocked until **every** item below is completed and ve
    - Provision paid non-expiring Render PostgreSQL and mounted Render Persistent Disk (`MEDIA_DIR` outside `public/`), migrate schema cleanly, and export/retire any needed staging evidence before Free DB expiry (`31 December 2026`).
    - Execute `RENDER-DISK-PERSISTENCE`: verify single and multiple high-resolution uploads, generated `card` thumbnails, approval/revocation access control, and SHA-256 checksum survival across Render service restarts and redeployments.
    - Execute `RENDER-BACKUP-RESTORE`: configure encrypted Render PostgreSQL backups and Persistent Disk snapshots, document retention/owners outside Git, and rehearse restoration to an isolated target verifying admin login, draft/published separation, gallery files, and Smoobu IDs.
-2. **Live Email Delivery & Operator Admin Handover (`MAIL-LIVE`):**
-   - Configure an operator-approved email domain/sender (`SPF`/`DKIM`/`DMARC`) and production transport (`RESEND_API_KEY` or paid-tier TLS `SMTP_*`; note Render Free blocks outbound SMTP ports `25`/`465`/`587`) plus private `CONTACT_TO` recipient in Render secrets.
-   - Execute `MAIL-LIVE` only after approved privacy notice (`datenschutz`) is published: verify real contact-form delivery to Finn's inbox (`Reply-To`, formatting, rate-limit behavior) and real administrator password-recovery email delivery.
+2. **Live Email Delivery & Operator Admin Handover (`LOCAL-LIVE-CONTACT`, `LOCAL-LIVE-RECOVERY`, `MAIL-LIVE`):**
+   - Resolve the external STRATO mailbox credential blocker (`LGI-0006` observed on 13 December 2026) with verified mailbox credentials from Finn, complete local STRATO delivery verification (`LOCAL-LIVE-CONTACT`, `LOCAL-LIVE-RECOVERY`), and configure production transport (`RESEND_API_KEY` or paid-tier TLS `SMTP_*` with `SPF`/`DKIM`/`DMARC`; note Render Free blocks outbound SMTP ports `25`/`465`/`587`) plus private `CONTACT_TO` recipient in Render secrets.
+   - Execute `MAIL-LIVE` on hosted Render only after approved privacy notice (`datenschutz`) is published: verify real contact-form delivery to the operator inbox (`Reply-To`, formatting, rate-limit behavior) and real administrator password-recovery email delivery.
    - Provision the operator/client's real production administrator account, remove `BOOTSTRAP_ADMIN_*` variables afterwards, and remove temporary QA/review staging accounts before public launch.
-3. **Customer Content, Photography, Multi-Image Galleries & Legal Texts (`MULTI-IMG`, Content Gate):**
-   - Obtain and enter final operator-approved rental copy across all pages (`home`, `ueber-uns`, `kontakt`, curated `support-topics`/`/faq`), verified free of any property-sales wording and placeholder notices.
+3. **Customer Content, Licensed Photography & Legal Texts (Content Gate):**
+   - Obtain and enter final operator-approved rental copy for **Design Apartments Winterberg** across all pages (`home`, `ueber-uns`, `kontakt`, curated `support-topics`/`/faq`), verified free of any property-sales wording and placeholder notices.
    - Obtain and publish operator-approved German legal texts: `Impressum` (§ 5 DDG), `Datenschutzerklärung` (GDPR, covering Render, Smoobu GmbH AVV, mail provider), and `Buchungsbedingungen` / AGB (including § 312g Abs. 2 Nr. 9 BGB no-withdrawal notice and PAngV total-price compliance).
-   - Upload licensed/owned landscape photography (`3:2` / `4:3`, ideally `2400x1600` sRGB JPEG `< 10 MiB`) for both apartments (`Neuastenberg` and `Silbach`, 7–10 images each) with German alt texts, rights documentation, and explicit publication approval; execute `MULTI-IMG` (multi-image gallery upload, ordering, and featured cover image).
+   - Upload licensed/owned landscape photography (`3:2` / `4:3`, ideally `2400x1600` sRGB JPEG `< 10 MiB`) for both apartments (`Neuastenberg` and `Silbach`, 7–10 images each) with German alt texts, rights documentation, and explicit publication approval. *(Technical `MULTI-IMG` bulk upload/ordering/revocation and physical iPhone Safari listing/mapping `DEVICE-SAFARI-LISTINGS`/`SAFARI-MAP` passed with synthetic fixtures on 6 & 13 December 2026; real licensed photography remains open).*
    - Configure approved per-route SEO titles/descriptions and verify `sitemap.xml` exposes only published records.
 4. **Smoobu Production Configuration, Transactions & Confirmation/QR (`SMOOBU-TX-CONFIRM`):**
    - Replace all temporary QA test values in Smoobu account `1947006` (`100 EUR`/night `10.–13.02.2027`, max `2` guests, `0 EUR` fees) with final operator-approved nightly/seasonal prices, actual guest capacities, minimum stays, mandatory cleaning/tax settings, cancellation terms, and external portal (OTA) calendar connections if applicable.

@@ -1,10 +1,10 @@
 # Architecture
 
-*Updated: 6 December 2026 (reconciled with verified QA baseline `b1b5ddda5c2562023fd9e3066e53c12402159095` / application code `fe40e8479d8ca5cc2fcf73aa774e6474fe1df29e`).*
+*Updated: 14 December 2026 (reconciled with verified application commit `505e10b4a9b433e9429bdb7bd1cec356c1eac7f3` for **Design Apartments Winterberg** and Render staging deployment `dep-dcdgive1egvs73adaqtg` / `41373bc`).*
 
 ## Website and Payload CMS
 
-Next.js `16.4.6` App Router + React `19.3.1` + TypeScript `5.9` on Node `24.22.3` (`>=24.22.3 <25`, `pnpm@11.25.0`). Public German rental pages live in the `(website)` route group; Payload `3.94.1` lives in `(payload)` (`/admin` and `/api/cms`) with an isolated root layout so CMS styles do not affect public pages.
+Next.js `16.4.6` App Router + React `19.3.1` + TypeScript `5.9` on Node `24.22.3` (`>=24.22.3 <25`, `pnpm@11.25.0`) for **Design Apartments Winterberg** (`src/lib/brand.ts`: `siteName = 'Design Apartments Winterberg'`, `siteInitials = 'DAW'`; technical package name `rf-sauerland-immobilien` retained). Public German rental pages live in the `(website)` route group; Payload `3.94.1` lives in `(payload)` (`/admin` and `/api/cms`) with an isolated root layout and dynamic `generatePageMetadata` view titles (`| Design Apartments Winterberg – Verwaltung` with `noindex, nofollow`, falling back to `Inhaltsverwaltung | Design Apartments Winterberg` without DB initialization when `!cmsConfigured()`).
 
 ### Implemented CMS collections (`src/cms/`)
 
@@ -30,7 +30,7 @@ Smoobu is the sole source of truth for inventory availability, nightly/seasonal 
 
 - Configured public embed endpoint: `https://login.smoobu.com/de/booking-tool/iframe/1947006` (optional `SMOOBU_EMBED_URL` validated strictly against `https://login.smoobu.com/<lang>/booking-tool/iframe/<id>`).
 - `BookingEmbed` (`src/components/booking-embed.tsx`) loads Smoobu's official `BookingToolIframe.js` only after guest interaction on `/buchen`, mounts the `#booking-tool-iFrame-allApartments` iframe inline with `iframeResizer`, and displays an honest non-booking fallback if the provider does not load within 20s.
-- Smoobu account `1947006` holds an active `Professional Pre-paid` subscription (2 units: `Neuastenberg` `3587886` and `Silbach` `3587887`), verified with temporary QA test rates on 4 December 2026. Final production pricing/fees, CMS `smoobuApartmentId` mapping, authorized end-to-end checkout/payment handoffs, and confirmation/QR flows remain open release prerequisites.
+- Smoobu account `1947006` holds an active `Professional Pre-paid` subscription (2 units: `Neuastenberg` `3587886` and `Silbach` `3587887`). Per-apartment `/buchen?unterkunft=<slug>` scoping via Smoobu's official `apartmentGroups[]` filter (`src/lib/booking-embed.ts`, `95840c04`) is verified locally and on physical iPhone Safari against `dep-dcdgive1egvs73adaqtg` (`13 December 2026`). Final production pricing/fees, published production apartment records, authorized end-to-end checkout/payment handoffs, and confirmation/QR flows (`SMOOBU-TX-CONFIRM`) remain open release prerequisites.
 
 ## Contact, mail transport, and staging operations
 

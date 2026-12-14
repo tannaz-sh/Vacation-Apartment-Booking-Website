@@ -1,8 +1,8 @@
 # Antigravity QA handoff
 
-Updated: 3 December 2026. Owner: Amir (`pashmak2233`). Client brand: RF Sauerland Immobilien.
+Updated: 14 December 2026. Owner: Amir (`pashmak2233`). Client brand: **Design Apartments Winterberg** *(formerly working title RF Sauerland Immobilien in historical checkpoints below)*.
 
-> **Current source of truth:** See [QA_STATUS.md](QA_STATUS.md) for the live test status, verified deployment (`4bd93b4ba76b180dcdbb03066326b80aead6d06f` / `dep-dc899859fdbs73b24log`), open blockers, and next targeted checks. Historical checkpoints below are preserved as evidence and superseded where newer entries exist.
+> **Current source of truth:** See [QA_STATUS.md](QA_STATUS.md) for the live test status, latest verified application commit (`505e10b4a9b433e9429bdb7bd1cec356c1eac7f3` on `review/quality-gate`), verified Render staging deployment (`dep-dcdgive1egvs73adaqtg` / `41373bc`), open blockers, and next targeted checks. Historical checkpoints below are preserved as evidence and superseded where newer entries exist.
 
 ## Shared working agreement (updated 3 December 2026)
 

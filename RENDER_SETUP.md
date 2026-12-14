@@ -1,8 +1,9 @@
 # Render staging setup
 
-## Current workspace & staging status (6 December 2026)
+## Current workspace & staging status (14 December 2026)
 
-- **Active private staging:** Blueprint `RF Sauerland Formularprüfung` (`Sync paused`) is deployed on `rf-sauerland-form-test-cjwe` (`srv-dc7k2cp7lnhs73c0o7ng`, Free, Frankfurt, live revision `589c5fa` / app code `fe40e84`) and `rf-sauerland-form-test-db-cjwe` (`dpg-dc7k1np7lnhs73c0m46g-a`, Free PostgreSQL 17, Frankfurt, **expires 31 December 2026**). Post-rollout checks (`DEPLOY-HEALTH-AUTH`, `ADMIN-SMOKE`, `CONTACT-STAGING`, `MEDIA-LOCAL-SMOKE`) passed `9/10` (`QA_STATUS.md`).
+- **Public brand & preserved technical identifiers:** Public website brand is **Design Apartments Winterberg** (`505e10b`, verified on `review/quality-gate` and awaiting future staging rollout). Existing Render Blueprint (`RF Sauerland Formularprüfung`, `Sync paused`) and technical service names (`rf-sauerland-form-test-cjwe`, `rf-sauerland-form-test-db-cjwe`) remain intentionally unchanged.
+- **Active private staging:** Deployed on `rf-sauerland-form-test-cjwe` (`srv-dc7k2cp7lnhs73c0o7ng`, Free, Frankfurt, live deployment `dep-dcdgive1egvs73adaqtg` / commit `41373bc` / app code `95840c04`) and `rf-sauerland-form-test-db-cjwe` (`dpg-dc7k1np7lnhs73c0m46g-a`, Free PostgreSQL 17, Frankfurt, **expires 31 December 2026**). Post-rollout smoke checks (`DEPLOY-HEALTH-AUTH`, `ADMIN-SMOKE`, `CONTACT-STAGING`, `MEDIA-LOCAL-SMOKE`), multi-image CMS workflow (`MULTI-IMG`), and physical iPhone Safari listing/mapping/navigation checks (`DEVICE-SAFARI`, `DEVICE-TOUCH`, `DEVICE-HEALTH`, `DEVICE-SAFARI-LISTINGS`, `SAFARI-MAP`, `SAFARI-NAV`) all passed (`QA_STATUS.md`).
 - **Read-only workspace & base-fee baseline (`tea-dc29knd6e07s73b6g760`, `My Workspace`):** Verified on 6 December 2026 on the **`Hobby` plan (`$0/month` workspace base fee)**, `Starter` build pipeline (`500` free build minutes/month), **`$0` monthly spend limit**, and **`$0/month` current recurring fees** (`0` paid disks/services). See [DEPLOYMENT.md](DEPLOYMENT.md) for all remaining open production release prerequisites.
 
 ## Temporary form acceptance blueprint (historical 1 December 2026 preparation)

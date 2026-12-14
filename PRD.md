@@ -1,7 +1,7 @@
 # Product requirements
 
 ## Confirmed
-RF Sauerland Immobilien offers short-term holiday apartment stays in Winterberg, Germany. German responsive website, custom code. Client owns hosting/domain/Smoobu/third-party costs. Planning target: 30 working days plus 30 calendar days post-delivery technical support; dependencies and approvals affect dates.
+**Design Apartments Winterberg** (customer-confirmed public brand name as of December 2026, replacing the initial working title *RF Sauerland Immobilien*) offers short-term holiday apartment stays in Winterberg, Germany. German responsive website, custom code. Client owns hosting/domain/Smoobu/third-party costs. Planning target: 30 working days plus 30 calendar days post-delivery technical support; dependencies and approvals affect dates.
 
 ## Public scope and acceptance
 - Home, apartment listing and details, about, contact, FAQ; accessible mobile/tablet/desktop navigation.

@@ -1,6 +1,6 @@
-# RF Sauerland Immobilien
+# Design Apartments Winterberg
 
-German holiday-rental website for Winterberg. Work in progress; not production-ready.
+German holiday-rental website for **Design Apartments Winterberg** (Winterberg, Sauerland). Work in progress; not production-ready. *(Technical package and existing staging resource identifiers such as `rf-sauerland-immobilien` and `rf-sauerland-form-test-cjwe` are intentionally retained unchanged).*
 
 ## Run
 
@@ -32,15 +32,21 @@ against the built application. It requires the exact isolated database name
 
 ## Implemented in the current review
 
-- Account-provided Smoobu Booking Engine (`1947006`) embedded inline on `/buchen`,
-  loaded on guest request with honest loading/failure states and verified with
+- **Design Apartments Winterberg** public brand identity (`505e10b`), customer-supplied
+  homepage mountain/tree hero artwork (`/design-apartments-winterberg.jpg`), compact
+  mobile help trigger (`<= 700px`), and localized Payload Admin view titles
+  (`| Design Apartments Winterberg – Verwaltung`).
+- Account-provided Smoobu Booking Engine (`1947006`) embedded inline on `/buchen`
+  and per-apartment `/buchen?unterkunft=<slug>` (`apartmentGroups[]` mapping via
+  `smoobuApartmentId`, `95840c04`), loaded on guest request with honest loading/failure
+  states and verified on physical iOS Safari (`dep-dcdgive1egvs73adaqtg`) with
   temporary QA test rates (`Neuastenberg` & `Silbach`). No independent local
   checkout or price calculation exists.
 - Payload `3.94.1` + PostgreSQL `17` CMS across all five collections (`admins`,
   `support-topics`, `media`, `apartments`, `pages`) with draft/publish isolation,
-  version history, SEO metadata, approval-gated private media streaming, protected
-  advisory-locked first-admin bootstrap, and `>= 14`-character admin password
-  enforcement across create, update, and password reset.
+  version history, SEO metadata, multi-image bulk upload (`MULTI-IMG`), approval-gated
+  private media streaming, protected advisory-locked first-admin bootstrap, and
+  `>= 14`-character admin password enforcement across create, update, and password reset.
 - Floating contextual support panel (`support-topics`) and `/faq` with expandable
   Q&As, keyboard close/focus return, and contact link.
 - Hardened contact endpoint (`POST /api/kontakt`), concurrent-submit protection &
@@ -52,13 +58,15 @@ against the built application. It requires the exact isolated database name
   Frankfurt, `$0/month` `Hobby` workspace).
 
 See [ADMIN_GUIDE.md](ADMIN_GUIDE.md) for CMS operations, [QA_STATUS.md](QA_STATUS.md)
-and [TEST_PLAN.md](TEST_PLAN.md) for current verification (`b1b5ddd`), and
+and [TEST_PLAN.md](TEST_PLAN.md) for current verification (`505e10b` locally;
+`dep-dcdgive1egvs73adaqtg` / `41373bc` on Render staging), and
 [DEPLOYMENT.md](DEPLOYMENT.md) / [TASKS.md](TASKS.md) for all remaining open
-release prerequisites (paid Render Persistent Disk & backup/restore, live external
-email `MAIL-LIVE`, approved customer copy/photos/`MULTI-IMG` & German legal texts,
-production Smoobu rates/transactions/confirmation/QR `SMOOBU-TX-CONFIRM`, and
-final client acceptance). No real reservation, live email to real recipients, or
-paid Render upgrade has been executed.
+release prerequisites (staging rollout of `505e10b`, paid Render Persistent Disk &
+backup/restore, live external email `LOCAL-LIVE-CONTACT`/`LOCAL-LIVE-RECOVERY`/`MAIL-LIVE`,
+approved customer copy/licensed photography & German legal texts, production Smoobu
+rates/transactions/confirmation/QR `SMOOBU-TX-CONFIRM`, and final client acceptance).
+No real reservation, successful external email delivery, or paid Render upgrade has
+been executed.
 
 ## Verification and delivery
 
