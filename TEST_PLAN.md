@@ -1,6 +1,6 @@
 # Test plan and evidence
 
-## Current QA ownership & Render staging baseline (`dep-dcg46hdbedkc73b9v39g` / `505e10b`) — 14 December 2026
+## Current QA ownership & Render staging baseline (`dep-dcg5a2g473hc73dsep20` / `505e10b`) — 14 December 2026
 
 **Temporary coverage (14 December):** Codex covers QA and documentation until the operator reports that Antigravity is available again.
 
@@ -8,14 +8,18 @@
 
 **Latest verified application commit on `review/quality-gate` (now deployed on Render staging):** **`505e10b4a9b433e9429bdb7bd1cec356c1eac7f3`** (`feat: apply Design Apartments Winterberg branding and generate Payload admin titles`, verified Git tree `4192342b97dcb6225304fb184f89fa7f3f147808`, GitHub Actions `Quality` run `49186783738` `SUCCESS`).
 
-**Current verified Render staging deployment:** `https://rf-sauerland-form-test-cjwe.onrender.com`, paid web service, deployment **`dep-dcg46hdbedkc73b9v39g`**, deployed commit **`c802c937f781c9cd99695a8865ed3955ca8e66a2`**, application basis **`505e10b4a9b433e9429bdb7bd1cec356c1eac7f3`**. Earlier deployment references in historical sections below are preserved for audit traceability.
+**Current verified Render staging deployment:** `https://rf-sauerland-form-test-cjwe.onrender.com`, paid web service, deployment **`dep-dcg5a2g473hc73dsep20`**, deployed commit **`d4e7229c511bfa264adbf6b2f4d1ed1d9f4c21eb`**, application basis **`505e10b4a9b433e9429bdb7bd1cec356c1eac7f3`**. Earlier deployment references in historical sections below are preserved for audit traceability.
+
+### Disk rollout — 14 December 2026
+
+`RENDER-DISK-ATTACH` and `DISK-DEPLOY-HEALTH` passed (9/10 each). For `RENDER-DISK-PERSISTENCE`, confirm `MEDIA_DIR` matches `/var/data/media`. Upload one new synthetic image in the protected CMS. Keep it unapproved. Record its ID and checksums for both stored image and preview using an authenticated, cache-free request. Confirm guest denial. Repeat after a controlled restart and redeploy with storage retained. Clean up only the test record after verification. Pre-attachment files are outside this test. Never restore over this service to test backups.
 
 ### Mail handoff — 14 December 2026
 
 1. Local `MAIL-CONFIG-GATES`, `MAIL-FAILURE-MAPPING` and `MAIL-ALIAS-ROUTING` passed (9/10 each, see QA_STATUS.md). A local TLS listener accepted the synthetic alias case. This does not verify STRATO's sender permissions or actual inbox delivery.
-2. The operator confirmed alias membership. Verify the primary mailbox login once in STRATO Webmail, privately. Stop on rejection. Do not retry credentials, change the mailbox password or create another mailbox. Confirm provider permission to send from the intended alias.
+2. The operator signed into Webmail with the alias and received a reply. The outgoing message landed in spam. After the reported SPF change, verify a fresh message with a distinct subject, recording only authentication verdicts and initial folder.
 3. For `LOCAL-LIVE-CONTACT`, submit one marked synthetic contact message in the isolated local setup. Check SMTP acceptance and actual arrival separately, including spam, subject, sender, guest reply address and umlauts. Stop if delivery is unclear. Only then run `LOCAL-LIVE-RECOVERY` once for a disposable local administrator. Do not open or record reset links.
-4. For `MAIL-LIVE`, verify the effective provider, TLS configuration, primary account login, secret presence, intended sender and recipient, contact enablement and published approved privacy page. Direct Render variable names omit `SMTP_PASSWORD`. Linked groups were not covered. Keep staging protected and log only sanitized outcomes. Require separate hosted receipt evidence before passing.
+4. Hosted `MAIL-CONFIG-KEYS` passed (9/10). For `MAIL-LIVE`, confirm the approved privacy page is published, staging stays protected and the sender and recipient are the intended mailbox. Submit one synthetic inquiry. Check acceptance and actual receipt separately, including spam and Reply-To. Stop on failure or uncertainty. Never log credentials, addresses, tokens or message bodies.
 
 Summary of verified milestones and current open checks (full evidence tables in [QA_STATUS.md](QA_STATUS.md)):
 

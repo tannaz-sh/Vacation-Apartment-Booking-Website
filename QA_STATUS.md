@@ -10,7 +10,25 @@ This checkpoint tracks the current QA status, scores, blockers, and next steps; 
 - Only `tannaz-sh/Vacation-Apartment-Booking-Website`, branch `review/quality-gate` (GitHub operator `pashmak2233`). No Thirtyfold, default-branch merge, production deployment, or paid upgrade.
 - Failed checks below 8/10 remain open until corrected and retested. Blocked/unexecuted checks have no score. Scores apply to the observed scope, not complete release readiness.
 
-## Current checkpoint — 14 December 2026 (CET) — Mail configuration and routing
+## Current checkpoint — 14 December 2026, 21:43–21:48 CET — Private staging disk rollout
+
+Codex is temporarily covering QA. The operator attached a 1 GB disk to the existing Frankfurt web service. Render started `dep-dcg5a2g473hc73dsep20` at 21:43:54 CET. It went live at 21:47:40 CET on `d4e7229c511bfa264adbf6b2f4d1ed1d9f4c21eb`. The diff from application commit `505e10b` contains only documentation. PostgreSQL 17 was available. No further deploy, account change, recovery request or external message was initiated by Codex.
+
+| ID | Status | Score /10 | Expected | Observed | Evidence | Next action |
+| --- | --- | --- | --- | --- | --- | --- |
+| RENDER-DISK-ATTACH | PASS | 9/10 | Paid service shows the intended disk after rollout | 1 GB at `/var/data/media` on `1c-2g` | Render service metadata before and after the live transition | Verify new uploads separately |
+| DISK-DEPLOY-HEALTH | PASS | 9/10 | Application starts, queries the CMS database and protects staging | Two HTTPS GETs to `/api/health` returned 200 and `{"status":"ok"}`. Unauthenticated `/kontakt` returned 401, Basic challenge and no-store | curl exit 0. Second health response at 21:48:10 CET. New instance completed migrations and left existing admins unchanged | Monitor during persistence test |
+| MAIL-CONFIG-KEYS | PASS | 9/10 | Required service keys present | All eight mail/contact keys present including corrected `SMTP_PASSWORD`. Misspelled key absent | Render key names only. Values, effective flag and credentials unverified | Verify delivery only after content checks |
+| RENDER-DISK-PERSISTENCE | BLOCKED | — | Newly uploaded original and preview survive a restart and redeploy | No authenticated upload on this deployment yet | Disk attachment alone cannot establish file durability | Follow TEST_PLAN.md |
+| MAIL-LIVE | BLOCKED | — | Hosted form accepts a marked synthetic inquiry and it reaches the operator inbox | Published privacy page and hosted SMTP delivery still unverified | No live request sent in this run | Check the published page, then run one controlled submission |
+
+The retiring instance logged one informational `ELIFECYCLE` at 21:46:41 CET. Its cause is unconfirmed. The replacement reached Next.js readiness at 21:47:36 CET. No crash, OOM or failed deployment was observed on the replacement during the check.
+
+**Separate Webmail evidence.** The operator confirmed sign-in using the alias and receipt of a reply in the shared mailbox. The original outbound message was reported in spam (inbox placement 6/10, open). The recipient header showed SPF none, one passing DKIM signature and DMARC pass. The operator subsequently reported enabling STRATO SPF on the primary domain. A fresh message is needed to verify the change. The earlier SMTP failure remains undiagnosed. These observations do not test the hosted contact form. Isolated recovery and backup restoration remain unverified.
+
+---
+
+## Checkpoint — 14 December 2026 (CET) — Mail configuration and routing
 
 Codex is temporarily covering QA and documentation until Antigravity's quota resets. The regular split above resumes afterwards. No application changes, external messages, recovery requests, account changes or deployments were made in this check.
 
