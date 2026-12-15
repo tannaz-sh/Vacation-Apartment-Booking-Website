@@ -13,8 +13,12 @@ This checkpoint tracks the current QA status, scores, blockers, and next steps; 
 
 ## Follow-up — Smoobu confirmation email (15 December 2026)
 
-- **SMOOBU-CONFIRMATION-EMAIL: FAIL, 4/10.** After the successful Neuastenberg test reservation, the operator reported that no booking confirmation email arrived. This records the observed outcome only; the Smoobu delivery cause has not been diagnosed, and no application defect is inferred.
-- **Next action:** Check the guest email address saved for that test reservation and Smoobu’s guest confirmation settings/delivery status. If needed, perform a controlled retest only after the recipient and test procedure are agreed; do not use a real guest booking.
+- **SMOOBU-CONFIRMATION-EMAIL — FAIL (4/10).** The operator reported no guest confirmation email after the Neuastenberg booking.
+- **Mailbox check.** The guest address matched the connected Gmail mailbox. Searches on 15 December, including spam and trash, found no matching confirmation. A preliminary Outlook search also returned no match. Only Gmail was the booking recipient.
+- **Host account check.** The booking tool recorded the four-night stay for two at 400.00 EUR on 15 December at 19:26 (as displayed), channel `Webseite`, guest language German, payment by invoice. The reservation was marked `CANCELLED`. The conversation was empty, with no scheduled messages or invoice visible. This post-cancellation view alone cannot establish the send history.
+- **Configuration.** Under `Gästeerlebnis` → `Kommunikation`, Smoobu displayed a sender alias and explicitly reported zero templates across all properties. `Buchung erfolgreich` exposed a success message, return URL and conversion tag. No guest email control appeared there. Only invoice was enabled in the payment options. PayPal and Stripe card payments were disabled.
+- **Assessment.** Missing confirmation automation is the likely cause. There is no evidence of a website mail defect or provider rejection. This check is separate from the website contact form (`MAIL-LIVE`).
+- **Next action.** A guest confirmation was examined in an unsaved draft for Neuastenberg and Silbach, channel `Webseite`, trigger `Buchung`, no attachments. Smoobu disabled preview because there was no upcoming reservation. No automation was activated, message sent, booking created or payment taken during diagnosis. After approval, enable the template and follow the [controlled retest](TEST_PLAN.md).
 - This email failure does not change the scoped `SMOOBU-CHECKOUT-SUBMISSION` PASS for booking submission and cancellation. The parent `SMOOBU-TX-CONFIRM` remains **OPEN** until confirmation delivery, payment handoff/failure behavior, and QR capability are verified.
 
 
