@@ -1,3 +1,9 @@
+## Smoobu confirmation email follow-up — 15 December 2026
+
+- **SMOOBU-CONFIRMATION-EMAIL: FAIL, 4/10.** The operator reports that no Smoobu booking confirmation email arrived after the successful test reservation. Delivery cause is not diagnosed; no application defect is inferred.
+- Next action: check the guest address saved for that reservation and Smoobu’s guest confirmation settings and delivery status. If needed, agree on a controlled retest.
+- QR behavior remains unverified; parent `SMOOBU-TX-CONFIRM` remains open. See [QA_STATUS.md](QA_STATUS.md).
+
 
 ## Staging booking submission & cancellation — 15 December 2026
 
