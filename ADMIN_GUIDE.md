@@ -107,9 +107,9 @@ Each published apartment detail page (`/ferienwohnungen/<slug>`) links its
 1. **Mapped apartment (`Smoobu-Unterkunftsnummer` set):** In `/admin` under
    **Ferienwohnungen**, enter the property's numeric Smoobu unit ID in
    **Smoobu-Unterkunftsnummer** (`smoobuApartmentId` — positive digits only, up to
-   20 digits, e.g. `3587886` for `Neuastenberg` or `3587887` for `Silbach`; invalid
+   20 digits). The IDs `3587886` and `3587887` are for testing only. Invalid
    formats such as `0`, leading zeros, negative numbers, or URLs/query strings are
-   rejected). On `/buchen?unterkunft=<slug>`, the page displays the apartment's
+   rejected. On `/buchen?unterkunft=<slug>`, the page displays the apartment's
    heading, offers an **Alle Unterkünfte durchsuchen** link back to general
    `/buchen`, and scopes Smoobu's widget exclusively to that unit via the official
    `apartmentGroups[]=<smoobuApartmentId>` filter. Visitor-supplied query parameters
@@ -132,6 +132,15 @@ minimum stays, mandatory fees, cancellations, payment methods and confirmation
 messages directly inside Smoobu (replacing any temporary QA test rates prior to
 launch). Verify end-to-end checkout, payment-provider handoffs, and genuine
 booking confirmations under an agreed operator test procedure before go-live.
+
+### Smoobu guest confirmation and operator handover
+
+**Both current listings are for testing only.** Neuastenberg (`3587886`) and Silbach (`3587887`) are examples. The German template `Ihre Buchungsbestätigung | Design Apartments Winterberg` is saved in [Smoobu](https://login.smoobu.com/de/custom-mail) under **Gästeerlebnis → Kommunikation**. **Nur manuelles Senden** keeps it available as a draft. It can still be sent by hand. Do not send it to guests or enable automatic delivery for these test listings.
+
+1. Confirm the name and ID of each real unit in Smoobu. Match each one to **Ferienwohnungen → Smoobu-Unterkunftsnummer** in Payload. Verify the booking form opens the intended unit.
+2. In the template, replace both test entries under **Anwendungsbereich → Unterkünfte** with the real units. Limit **Buchungsportale** to **Webseite** and select **Gast** as recipient. Check the guest, unit, dates, party size, total and booking reference. Save with **Nur manuelles Senden** and verify the list.
+3. Only after explicit operator approval, change **Auslöser, Zeitpunkt und Regeln** to **Buchung** and save. This applies to all matching new bookings. Run the [controlled retest](TEST_PLAN.md) and check both the conversation and the destination mailbox before cancelling. Verify the calendar is free again.
+4. To pause automatic delivery or if the retest fails, restore **Nur manuelles Senden**, save and check the template list. Record any remaining issue in [QA_STATUS.md](QA_STATUS.md).
 
 ## Still planned
 
