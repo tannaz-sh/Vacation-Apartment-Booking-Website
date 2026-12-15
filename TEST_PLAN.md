@@ -1,3 +1,10 @@
+
+## Staging booking submission & cancellation — 15 December 2026
+
+- **SMOOBU-CHECKOUT-SUBMISSION: PASS, 9/10** for the tested flow. On Render staging `/buchen`, Smoobu search for 10–14.02.2027 / 2 guests showed both apartments at 400.00 EUR for four nights. The operator completed a real Neuastenberg (3587886) booking using the available Rechnung method; Smoobu confirmed 400.00 EUR. The operator cancelled it in Smoobu, and a fresh search showed the apartment available again for the same dates.
+- No card/PayPal transaction was attempted. Guest confirmation-email receipt and QR-code behavior remain unverified; ask the operator whether the confirmation arrived and whether it contained a QR code. Final production Smoobu settings remain pending operator approval. See [QA_STATUS.md](QA_STATUS.md) for evidence and scope limits.
+- The parent `SMOOBU-TX-CONFIRM` release check remains open; this pass does not establish payment-provider success/failure behavior or production readiness.
+
 # Test plan and evidence
 
 ## Current QA ownership & Render staging baseline (`dep-dcg9epmc6qcc73e57p4g` / `505e10b`) — 15 December 2026
