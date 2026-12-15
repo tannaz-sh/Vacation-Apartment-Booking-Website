@@ -2,6 +2,15 @@
 
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
 
+## Checkpoint — 15 December 2026: Staging Smoobu booking submission & cancellation (SMOOBU-CHECKOUT-SUBMISSION — PASS, 9/10)
+
+- **Test scope:** Real visitor flow from the Render staging booking page /buchen through Smoobu checkout for one apartment. No application code, Smoobu prices, or payment settings were changed for this test.
+- **Availability search:** 10–14 February 2027, 2 guests. Smoobu returned both Neuastenberg and Silbach at 400.00 EUR for 4 nights each.
+- **Submission:** Selected Neuastenberg (Smoobu apartment 3587886). Checkout offered Rechnung as its payment method; Smoobu displayed the booking success page for 10–14 February 2027, 2 guests, total 400.00 EUR.
+- **Cancellation and recovery:** The operator cancelled the test reservation in the Smoobu host account. A fresh public availability search then showed Neuastenberg as Verfügbar – Jetzt buchen! again for the same dates and price, confirming that the dates were released.
+- **Not covered:** No card/PayPal charge or payment-provider handoff/failure test was performed. Receipt of the guest confirmation email and QR-code behavior have not yet been confirmed. No guest contact details were stored in this report.
+- **Release gate:** This scoped checkout subtest passes. Parent SMOOBU-TX-CONFIRM remains **OPEN** until approved final prices, capacities, fees/taxes, cancellation terms and OTA settings are configured, and the payment, confirmation-email, and QR checks are completed.
+
 ## Ownership and scope
 
 - **Antigravity** owns all frontend, backend, integration, and acceptance tests, reproduces defects with reproducible evidence, maintains all project documentation on GitHub, and commits/pushes documentation updates to `review/quality-gate` without modifying application code or deployment configuration. *(Normal split restored on 5–6 December 2026; the temporary 5 December exception below is historical).*
