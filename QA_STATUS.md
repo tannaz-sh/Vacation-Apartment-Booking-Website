@@ -8,8 +8,16 @@ This checkpoint tracks the current QA status, scores, blockers, and next steps; 
 - **Availability search:** 10–14 February 2027, 2 guests. Smoobu returned both Neuastenberg and Silbach at 400.00 EUR for 4 nights each.
 - **Submission:** Selected Neuastenberg (Smoobu apartment 3587886). Checkout offered Rechnung as its payment method; Smoobu displayed the booking success page for 10–14 February 2027, 2 guests, total 400.00 EUR.
 - **Cancellation and recovery:** The operator cancelled the test reservation in the Smoobu host account. A fresh public availability search then showed Neuastenberg as Verfügbar – Jetzt buchen! again for the same dates and price, confirming that the dates were released.
-- **Not covered:** No card/PayPal charge or payment-provider handoff/failure test was performed. Receipt of the guest confirmation email and QR-code behavior have not yet been confirmed. No guest contact details were stored in this report.
+- **Not covered:** No card/PayPal charge or payment-provider handoff/failure test was performed. The operator later reported that no guest confirmation email arrived; QR-code behavior remains unverified. No guest contact details were stored in this report.
 - **Release gate:** This scoped checkout subtest passes. Parent SMOOBU-TX-CONFIRM remains **OPEN** until approved final prices, capacities, fees/taxes, cancellation terms and OTA settings are configured, and the payment, confirmation-email, and QR checks are completed.
+
+## Follow-up — Smoobu confirmation email (15 December 2026)
+
+- **SMOOBU-CONFIRMATION-EMAIL: FAIL, 4/10.** After the successful Neuastenberg test reservation, the operator reported that no booking confirmation email arrived. This records the observed outcome only; the Smoobu delivery cause has not been diagnosed, and no application defect is inferred.
+- **Next action:** Check the guest email address saved for that test reservation and Smoobu’s guest confirmation settings/delivery status. If needed, perform a controlled retest only after the recipient and test procedure are agreed; do not use a real guest booking.
+- This email failure does not change the scoped `SMOOBU-CHECKOUT-SUBMISSION` PASS for booking submission and cancellation. The parent `SMOOBU-TX-CONFIRM` remains **OPEN** until confirmation delivery, payment handoff/failure behavior, and QR capability are verified.
+
+
 
 ## Ownership and scope
 
