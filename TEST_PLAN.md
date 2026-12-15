@@ -1,17 +1,19 @@
-## Smoobu confirmation email follow-up — 15 December 2026
+# Test plan and evidence
 
-- **SMOOBU-CONFIRMATION-EMAIL: FAIL, 4/10.** The operator reports that no Smoobu booking confirmation email arrived after the successful test reservation. Delivery cause is not diagnosed; no application defect is inferred.
-- Next action: check the guest address saved for that reservation and Smoobu’s guest confirmation settings and delivery status. If needed, agree on a controlled retest.
-- QR behavior remains unverified; parent `SMOOBU-TX-CONFIRM` remains open. See [QA_STATUS.md](QA_STATUS.md).
+## Smoobu guest confirmation — 15 December 2026
 
+**`SMOOBU-CONFIRMATION-EMAIL` — FAIL (4/10).** The guest address matched the checked mailbox. No confirmation was found. The cancelled booking had no messages and Smoobu listed no templates. See [QA_STATUS.md](QA_STATUS.md) for the diagnostic evidence. The following retest is pending.
+
+1. Confirm the approved template is enabled once for Neuastenberg and Silbach, channel `Webseite`, trigger `Buchung`, recipient `Gast`. Check that it does not depend on a pre-existing invoice.
+2. With the operator’s agreement, use one controlled website booking and the designated test mailbox. Record the time and confirm the property, dates, party size and amount against Smoobu. Do not charge a payment method.
+3. Before cancellation, check the booking conversation and scheduled messages. Independently check the mailbox including spam. Record timing, duplicate count, correct guest and stay details, resolved placeholders and QR presence separately. A success page or manual resend alone cannot pass automatic delivery.
+4. After the agreed observation window, cancel the test reservation even if delivery failed. Verify that the dates reopen. Record results without personal data, links containing tokens or message bodies.
 
 ## Staging booking submission & cancellation — 15 December 2026
 
 - **SMOOBU-CHECKOUT-SUBMISSION: PASS, 9/10** for the tested flow. On Render staging `/buchen`, Smoobu search for 10–14.02.2027 / 2 guests showed both apartments at 400.00 EUR for four nights. The operator completed a real Neuastenberg (3587886) booking using the available Rechnung method; Smoobu confirmed 400.00 EUR. The operator cancelled it in Smoobu, and a fresh search showed the apartment available again for the same dates.
-- No card/PayPal transaction was attempted. Guest confirmation-email receipt and QR-code behavior remain unverified; ask the operator whether the confirmation arrived and whether it contained a QR code. Final production Smoobu settings remain pending operator approval. See [QA_STATUS.md](QA_STATUS.md) for evidence and scope limits.
+- No card/PayPal transaction was attempted. The guest reported no confirmation email. QR behavior remains unverified. Final production Smoobu settings remain pending operator approval. See [QA_STATUS.md](QA_STATUS.md) for evidence and scope limits.
 - The parent `SMOOBU-TX-CONFIRM` release check remains open; this pass does not establish payment-provider success/failure behavior or production readiness.
-
-# Test plan and evidence
 
 ## Current QA ownership & Render staging baseline (`dep-dcg9epmc6qcc73e57p4g` / `505e10b`) — 15 December 2026
 
