@@ -2,12 +2,14 @@
 
 ## Smoobu guest confirmation — 15 December 2026
 
-**`SMOOBU-CONFIRMATION-EMAIL` — FAIL (4/10).** The guest address matched the checked mailbox. No confirmation was found. The cancelled booking had no messages and Smoobu listed no templates. See [QA_STATUS.md](QA_STATUS.md) for the diagnostic evidence. The following retest is pending.
+**`SMOOBU-CONFIRMATION-EMAIL` — FAIL (4/10).** The guest address matched the checked mailbox. No confirmation was found. At diagnosis the cancelled booking had no messages and Smoobu listed no templates. One guest confirmation has since been saved with `Nur manuelles Senden` for the two test listings, Neuastenberg and Silbach, limited to `Webseite`. This does not trigger a message on booking. See [QA_STATUS.md](QA_STATUS.md) for the evidence.
 
-1. Confirm the approved template is enabled once for Neuastenberg and Silbach, channel `Webseite`, trigger `Buchung`, recipient `Gast`. Check that it does not depend on a pre-existing invoice.
+**Retest deferred until real units are mapped and the operator explicitly approves automatic delivery and a controlled booking.** Keep the template manual during setup. Do not enable it for either test listing.
+
+1. Follow [ADMIN_GUIDE.md](ADMIN_GUIDE.md) to verify each real Smoobu ID in Payload and replace both test listings in the template. After approval, verify exactly one active confirmation for the real units, channel `Webseite`, trigger `Buchung`, recipient `Gast`. Check that it does not depend on a pre-existing invoice.
 2. With the operator’s agreement, use one controlled website booking and the designated test mailbox. Record the time and confirm the property, dates, party size and amount against Smoobu. Do not charge a payment method.
 3. Before cancellation, check the booking conversation and scheduled messages. Independently check the mailbox including spam. Record timing, duplicate count, correct guest and stay details, resolved placeholders and QR presence separately. A success page or manual resend alone cannot pass automatic delivery.
-4. After the agreed observation window, cancel the test reservation even if delivery failed. Verify that the dates reopen. Record results without personal data, links containing tokens or message bodies.
+4. After the agreed observation window, cancel the test reservation even if delivery failed. Verify that the dates reopen. If delivery fails or ongoing automation has not been approved, restore `Nur manuelles Senden` and verify the saved setting. Record results without personal data, links containing tokens or message bodies.
 
 ## Staging booking submission & cancellation — 15 December 2026
 
