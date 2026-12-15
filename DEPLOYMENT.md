@@ -2,7 +2,9 @@
 
 ## Staging booking checkpoint — 15 December 2026
 
-`SMOOBU-CHECKOUT-SUBMISSION` passed (`9/10`) for one real staging booking: Smoobu showed both apartments at 400.00 EUR for 10–14 February 2027 / 2 guests; Neuastenberg (3587886) was booked using the available invoice method, confirmed at 400.00 EUR, then cancelled by the operator. A fresh search confirmed the dates were available again. No card/PayPal transaction, guest confirmation-email receipt, or QR behavior was verified. The parent `SMOOBU-TX-CONFIRM` remains an open production release prerequisite pending approved final Smoobu configuration and remaining payment/confirmation checks. See [QA_STATUS.md](QA_STATUS.md) and [TEST_PLAN.md](TEST_PLAN.md) for scope and evidence.
+`SMOOBU-CHECKOUT-SUBMISSION` passed (`9/10`) for one real staging booking: Smoobu showed both apartments at 400.00 EUR for 10–14 February 2027 / 2 guests; Neuastenberg (3587886) was booked using the available invoice method, confirmed at 400.00 EUR, then cancelled by the operator. A fresh search confirmed the dates were available again. No card or PayPal transaction was attempted. QR behavior remains unverified.
+
+**`SMOOBU-CONFIRMATION-EMAIL` remains FAIL (4/10).** The guest mailbox matched the test booking. No matching email was found. The cancelled booking had no visible outgoing or scheduled message, and the host account showed no communication templates. The success screen alone does not establish email delivery. Before release, approve and enable a guest confirmation for the `Webseite` channel and verify both the Smoobu conversation and actual inbox receipt on a controlled booking. The parent `SMOOBU-TX-CONFIRM` remains an open production release prerequisite pending approved final Smoobu configuration and remaining payment/confirmation checks. See [QA_STATUS.md](QA_STATUS.md) and [TEST_PLAN.md](TEST_PLAN.md) for scope and evidence.
 
 *Updated: 15 December 2026 (public brand **Design Apartments Winterberg** verified and deployed on private Render staging at `dep-dcg9epmc6qcc73e57p4g` / `866b014`, application basis `505e10b4a9b433e9429bdb7bd1cec356c1eac7f3`).*
 
