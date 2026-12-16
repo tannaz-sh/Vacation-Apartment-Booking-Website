@@ -1,6 +1,10 @@
 # Deployment, recovery, and release prerequisites
 
-## Staging booking checkpoint — 15 December 2026
+## Booking checkpoint — 16 December 2026
+
+**Direct guest form.** The current test listings both preselect invoice by bank transfer and allow pay on arrival. The operator reported Stripe and PayPal disconnected. On both units the previous total persisted after a search changed the stay to unavailable. Resolve [SMOOBU-STALE-TOTAL](TEST_PLAN.md) with the provider and repeat the hosted check before acceptance. No booking or payment was submitted in this review.
+
+### Earlier booking evidence — 15 December 2026
 
 `SMOOBU-CHECKOUT-SUBMISSION` passed (`9/10`) for one real staging booking: Smoobu showed both apartments at 400.00 EUR for 10–14 February 2027 / 2 guests; Neuastenberg (3587886) was booked using the available invoice method, confirmed at 400.00 EUR, then cancelled by the operator. A fresh search confirmed the dates were available again. No card or PayPal transaction was attempted. The first booking did not cover guest guide access.
 
@@ -28,7 +32,7 @@
 
 Node-compatible Next.js `16.4.6` + Payload `3.94.1` + Managed PostgreSQL + durable media on **Render** (`DECISIONS.md`):
 - Website runtime (always-on paid Web Service, no sleep mode), managed PostgreSQL (with automated backups and no 30-day expiry), and durable image storage remain on Render; images use a **Render Persistent Disk** (`MEDIA_STORAGE=local`, `MEDIA_DIR` mounted outside `public/`).
-- Target production budget frame: approximately **50–60 EUR/month** on Render (separate from the client's Smoobu `Professional Pre-paid` subscription and domain/email provider fees). Keep all Render resources on the Free tier until an itemized quote is approved by the operator.
+- Maintain the existing paid staging resources. Any plan change or additional service requires separate operator approval. Review recurring costs with the operator before launch.
 - `R2-LIVE` is **superseded / not selected** (never marked `PASS`); the optional `MEDIA_STORAGE=s3` code (`03452125`) remains unchanged in the repository, disabled by default. Note that local files in `MEDIA_DIR` are never auto-transferred if switching storage backends.
 - Account for Render's Persistent Disk single-instance attachment constraint (zero-downtime multi-instance horizontal scaling is not used while a single Persistent Disk backs `MEDIA_DIR`).
 
@@ -52,7 +56,7 @@ Production launch remains blocked until **every** item below is completed and ve
 4. **Smoobu Production Configuration, Transactions & Confirmation/QR (`SMOOBU-TX-CONFIRM`):**
    - Replace all temporary QA test values in Smoobu account `1947006` (`100 EUR`/night `10.–13.02.2027`, max `2` guests, `0 EUR` fees) with final operator-approved nightly/seasonal prices, actual guest capacities, minimum stays, mandatory cleaning/tax settings, cancellation terms, and external portal (OTA) calendar connections if applicable.
    - Treat Neuastenberg (`3587886`) and Silbach (`3587887`) as test data only. Verify each real unit ID in Smoobu, map it to `smoobuApartmentId` in the corresponding CMS record, check the booking form and replace the test units in the guest template before enabling it.
-   - Under an explicitly agreed operator test procedure (never unauthorized live bookings/charges), execute `SMOOBU-TX-CONFIRM`: verify real or sandbox end-to-end booking submission, configured payment-provider handoff (e.g. Stripe/PayPal/invoice) and failed-payment/outage handling, genuine Smoobu booking confirmation delivery, and guest confirmation/QR behavior (or document exact provider capability boundaries if Smoobu's standard confirmation omits QR codes).
+   - Confirm accepted payment methods and the default with the operator. Invoice by transfer and pay on arrival do not process money at checkout. For any requested online method, agree on the live test and refund procedure in advance. Smoobu has no simulated card checkout. Cancellation does not issue a refund. Verify provider handoff and failure handling separately from guest email delivery and guide access. See the [payment test plan](TEST_PLAN.md).
 5. **Cross-Device QA, Domain/TLS Cutover & Final Client Acceptance:**
    - Perform final visual, responsive, and accessibility audit against customer design expectations across desktop, tablet, and physical mobile devices (including iOS Safari and Android Chrome).
    - Remove staging Basic Auth (`STAGING_MODE=false`), connect custom production domain + verified HTTPS/TLS, set exact production `SITE_URL`, enable `SITE_INDEXABLE=true` and update `robots.ts` indexing rules only upon final launch approval, verify monitoring/health alerts, complete formal client sign-off, and start the agreed 30-calendar-day post-launch support window.
