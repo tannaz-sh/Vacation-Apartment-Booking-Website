@@ -2,7 +2,13 @@
 
 Updated: 16 December 2026. Owner: Amir (`pashmak2233`). Client brand: **Design Apartments Winterberg** *(formerly working title RF Sauerland Immobilien in historical checkpoints below)*.
 
-> **Current source of truth:** See [QA_STATUS.md](QA_STATUS.md) for the live test status, latest verified application commit (`505e10b4a9b433e9429bdb7bd1cec356c1eac7f3` on `review/quality-gate`), verified Render staging deployment (`dep-dcdgive1egvs73adaqtg` / `41373bc`), open blockers, and next targeted checks. Historical checkpoints below are preserved as evidence and superseded where newer entries exist.
+> **Current source of truth:** See [QA_STATUS.md](QA_STATUS.md) for the live test status, latest verified application commit (`505e10b4a9b433e9429bdb7bd1cec356c1eac7f3` on `review/quality-gate`), last documented Render staging deployment (`dep-dcg9epmc6qcc73e57p4g` / `866b014`), open blockers, and next targeted checks. Historical checkpoints below are preserved as evidence and superseded where newer entries exist.
+
+## Focused QA handoff — 16 December 2026
+
+- Codex is covering tests while the operator is mobile. Resume operator-led manual checks when the operator confirms the connection is restored. The person executing the work records the evidence.
+- Direct guest payment options passed for both test apartments. **SMOOBU-STALE-TOTAL remains open (6/10).** Reproduce using the [departure-date sequence](TEST_PLAN.md) and request provider review. The previous quote persists on an unavailable stay. Keep the website free of independent pricing logic.
+- Recheck the embedded flow on private staging when accessible. Local consent, mapping and provider failure recovery passed with a simulated widget. Do not book, charge, send or change settings based on this handoff. Confirm which payment methods Finn wants before planning live provider tests.
 
 ## Shared working agreement (updated 16 December 2026)
 
