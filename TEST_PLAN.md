@@ -1,5 +1,13 @@
 # Test plan and evidence
 
+## Smoobu payment methods — 16 December 2026
+
+**SMOOBU-PAYMENT-OPTIONS — PASS (9/10) for two test listings.** In the English Smoobu guest form, Neuastenberg and Silbach each showed the correct unit, two guests, 10–14 February 2027 and EUR 400.00. Both defaulted to invoice by bank transfer. Switching to pay on arrival and back kept the same total and left consent unchecked. These were the only two payment choices. The operator reported PayPal and Stripe disconnected and disabled. No guest details, submission, new reservation or charge. This check covered Smoobu directly. The hosted Render page could not be opened from the test browser.
+
+1. Open each test listing for the same stay. Record the initial choice, options, guest count and total. Switch payment methods in both directions. Stop before accepting terms or submitting. For real listings first confirm the intended default and prices with the operator.
+2. Keep online provider checks **BLOCKED** and unscored while disconnected. Smoobu has no simulated card checkout. Cancellation alone does not refund a charge. If online payments are requested, separately agree on the provider, amount, success and failure cases, refund procedure and cleanup before any live test.
+3. Record the observed scope in [QA_STATUS.md](QA_STATUS.md). Earlier offline bookings do not establish online payment success or bank receipt. See Smoobu's [payment options](https://support.smoobu.com/hc/de/articles/360013554600-Welche-Zahlungsmethoden-kann-ich-anbieten) and [test booking guidance](https://support.smoobu.com/hc/de/articles/360021211020-Wie-mache-ich-eine-Testbuchung).
+
 ## Smoobu guest confirmation — 15 December 2026
 
 **`SMOOBU-CONFIRMATION-EMAIL` — PASS (9/10) on the revised template.** One additional authorized booking at 21:40 CET generated one Smoobu confirmation and one Gmail Inbox receipt at 21:43:36. The company sender, branded `Reply-To`, booking details and `400,00 €` matched. The personal `[guestAppLink]` in the email showed the active stay and a map. After cancellation the same URL showed no guest data in a new tab or after reload. The dates reopened. Both test listings are back on manual sending. No QR image or online charge. See [QA_STATUS.md](QA_STATUS.md).
