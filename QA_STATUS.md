@@ -2,6 +2,16 @@
 
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
 
+## German Smoobu reset link and Render booking check — 16 December 2026 (CET)
+
+**SMOOBU-RESET-LABEL — PASS (9/10).** Codex added a [German label and reset notice](ADMIN_GUIDE.md#german-reset-link-in-embedded-offers) to the existing × link in embedded offers. [Smoobu documents the return to all properties](https://support.smoobu.com/hc/de/articles/360015377680). The destination, filtering behavior and prices are unchanged. A fresh settings view matched the original CSS, including the price fix, plus the marked block. All 27 visible checkbox, radio and selection values matched the baseline.
+
+- **Live widget on loopback.** At 1280 × 720 and 390 × 844, both scoped entries and the general list produced the expected initial results. The offer showed the label and notice once, without overlap. The general list and a standalone direct offer did not get this label. Verified the keyboard focus outline and Tab → Enter navigation on the mobile viewport. Adjusted excess spacing in the first version. One parallel calendar run selected the wrong arrival before search. Retested Silbach separately with the correct dates. Temporary tabs and server removed, listening port cleared and viewport restored.
+- **SMOOBU-RENDER-GENERAL — PASS (9/10).** The earlier authentication blocker cleared for this session. On Render `/buchen` the page had zero provider scripts and iframes before consent and one booking iframe after load at both widths. Opened Neuastenberg and Silbach in turn at each width. In all four detail runs, changing dates via Suche kept the selected unit and two guests. The sequence returned EUR 400 → unavailable → EUR 300 → unavailable → EUR 400. Each unavailable state showed a warning and disabled booking control with zero visible or accessible amounts. The reset link returned to the default dates and one guest. Searching again returned both named units. No horizontal overflow observed.
+- **Render apartment-specific entry — BLOCKED, unscored.** The hosted apartment list displayed the preparation notice with no published detail links. Repeat from both mapped CMS pages after approved publication. Do not publish fixtures to run this check. Earlier blocks below refer to previous runs.
+
+Browser viewport tests only. No guest data entered, booking submitted, charge, message, CMS publication, deployment or staging access change. Application code remains unchanged. See [reproduction steps](TEST_PLAN.md).
+
 ## Live Smoobu widget on a local test page — 16 December 2026 (CET)
 
 Codex tested both test units and the general search at 1280 × 720 and 390 × 844. A temporary loopback page used the repository URL helpers, booking styles and the official Smoobu initializer from the component at `fa174b1`. The widget and quotes were live. The host page was a test harness without Next.js, Payload or Render. [Procedure and limits](TEST_PLAN.md).
