@@ -18,9 +18,11 @@ Authoritative QA evidence and scores for **Design Apartments Winterberg**: [QA_S
 
 - [x] **SMOOBU-STALE-TOTAL — direct guest display (8/10).** On 16 December the [Smoobu rule](ADMIN_GUIDE.md#unavailable-dates-in-the-smoobu-guest-form) hid both stale prices on both units at desktop and phone widths. Valid quotes returned. The underlying values remain in hidden provider elements.
 
+- [x] **Live Smoobu widget on a local host — 16 December (9/10).** The two mapped searches and the general list passed the date sequence at both widths. All four scoped detail checks passed. Desktop availability boundaries and guest counts passed for the test inventory. See [test results](QA_STATUS.md).
+
 ### Remaining release prerequisites (all open)
 
-- [ ] **Embedded quote visibility.** Private Render authentication blocked the hosted check. [Repeat both sequences](TEST_PLAN.md) inside the website on both units at desktop and phone widths before sign-off. Confirm the warning stays visible, the button is disabled and the next valid quote returns. Recheck after Smoobu design changes and when replacing the fixtures.
+- [ ] **Private Render booking page.** Authentication blocked the hosted check. [Repeat both sequences](TEST_PLAN.md) from both website detail pages at desktop and phone widths. Verify the warning, disabled booking control and current amount on recovery. Confirm that guests can distinguish the general search after the internal × from the apartment named by the website. Retest after provider design changes and when replacing the fixtures.
 - [ ] **Hosted mail and ownership.** After operator approval of the privacy page and recipient, verify hosted contact and recovery delivery, create the customer admin, remove temporary bootstrap settings and retire review access.
 - [ ] **Operating costs.** Keep paid staging resources unchanged. Review the existing recurring costs with the operator before launch. No additional resource or upgrade is authorized.
 - [ ] **Media on real listings.** After authorized uploads, verify original images, previews, ordering and public approval for both units.
