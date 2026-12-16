@@ -2,15 +2,19 @@
 
 ## Unavailable dates and booking recovery — 16 December 2026
 
-**SMOOBU-STALE-TOTAL — FAIL (6/10).** Reproduce separately on the direct Neuastenberg and Silbach guest forms. Keep two adults and arrival on 10 February 2027. Use Search after each change. Do not enter guest data or submit.
+**SMOOBU-STALE-TOTAL — direct display PASS (8/10) after the [Smoobu CSS change](ADMIN_GUIDE.md#unavailable-dates-in-the-smoobu-guest-form).** The first run failed (6/10). Reproduce separately on the direct Neuastenberg and Silbach guest forms. Keep two adults and arrival on 10 February 2027. Use Search after each change. Do not enter guest data or submit.
 
-| Departure in February 2027 | Expected | Observed on both test units |
+| Departure in February 2027 | Before, both units | After, both units at 1280 × 720 and 390 × 844 |
 | --- | --- | --- |
-| 14 | Available, four nights | EUR 400 |
-| 15 | Unavailable, no valid total | Unavailable, previous EUR 400 still visible |
-| 13 | Available, three nights | EUR 300 |
-| 15 | Unavailable, no valid total | Unavailable, previous EUR 300 still visible |
-| 14 | Available again | EUR 400 |
+| 14 | EUR 400 | EUR 400, available |
+| 15 | Unavailable, previous EUR 400 still visible | Warning, disabled button, no amount |
+| 13 | EUR 300 | EUR 300, available |
+| 15 | Unavailable, previous EUR 300 still visible | Warning, disabled button, no amount |
+| 14 | EUR 400 | EUR 400, available |
+
+**After saving.** Reload the settings and verify the original design plus the single marked rule. Start with a fresh guest page. Check both price locations after each search. All four displayed amounts disappeared on each invalid stay and returned on the next valid stay. No euro amount appeared in the accessibility tree on unavailable dates. The provider still held values in hidden labels. Browser viewport sizes were verified during the test and reset afterwards.
+
+**Embedded follow-up — BLOCKED, unscored.** Private Render authentication prevented this run. From each mapped detail page open the booking page and load the form after consent. Repeat the same transitions in the iframe, including a narrow screen. Recheck with the final apartments using their actual availability and rates. Do not copy fixture prices into production.
 
 **Retest criteria.** On unavailable dates, both the summary and the booking area must clear the old amount or mark it explicitly as inapplicable. Confirm that returning to valid dates restores the current quote. Verify availability messaging separately from stale amounts. Do not submit to test a disabled control.
 
