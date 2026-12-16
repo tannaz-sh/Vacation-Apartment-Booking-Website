@@ -16,9 +16,11 @@ Authoritative QA evidence and scores for **Design Apartments Winterberg**: [QA_S
 - [x] Staging branding rollout, paid PostgreSQL and Persistent Disk provisioning, media persistence after restart and redeploy, and isolated STRATO contact and recovery were verified on 14–15 December. See [QA_STATUS.md](QA_STATUS.md) for scope. The 6 December Free plan and database expiry above are historical.
 - [x] Both Smoobu guest forms defaulted to invoice by bank transfer and offered pay on arrival. Valid three- and four-night stays showed EUR 300 and EUR 400. Local application checks passed on 16 December.
 
+- [x] **SMOOBU-STALE-TOTAL — direct guest display (8/10).** On 16 December the [Smoobu rule](ADMIN_GUIDE.md#unavailable-dates-in-the-smoobu-guest-form) hid both stale prices on both units at desktop and phone widths. Valid quotes returned. The underlying values remain in hidden provider elements.
+
 ### Remaining release prerequisites (all open)
 
-- [ ] **Smoobu stale quote (6/10).** After an unavailable search for 10–15 February 2027 the direct guest form retained EUR 300 or EUR 400 according to the preceding stay on both units. Request provider review and [repeat both sequences](TEST_PLAN.md) before sign-off. Verify the hosted booking page when accessible.
+- [ ] **Embedded quote visibility.** Private Render authentication blocked the hosted check. [Repeat both sequences](TEST_PLAN.md) inside the website on both units at desktop and phone widths before sign-off. Confirm the warning stays visible, the button is disabled and the next valid quote returns. Recheck after Smoobu design changes and when replacing the fixtures.
 - [ ] **Hosted mail and ownership.** After operator approval of the privacy page and recipient, verify hosted contact and recovery delivery, create the customer admin, remove temporary bootstrap settings and retire review access.
 - [ ] **Operating costs.** Keep paid staging resources unchanged. Review the existing recurring costs with the operator before launch. No additional resource or upgrade is authorized.
 - [ ] **Media on real listings.** After authorized uploads, verify original images, previews, ordering and public approval for both units.
