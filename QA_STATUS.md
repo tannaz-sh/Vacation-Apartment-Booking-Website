@@ -2,6 +2,15 @@
 
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
 
+## Live Smoobu widget on a local test page — 16 December 2026 (CET)
+
+Codex tested both test units and the general search at 1280 × 720 and 390 × 844. A temporary loopback page used the repository URL helpers, booking styles and the official Smoobu initializer from the component at `fa174b1`. The widget and quotes were live. The host page was a test harness without Next.js, Payload or Render. [Procedure and limits](TEST_PLAN.md).
+
+- **SMOOBU-EMBED-QUOTE — PASS (9/10).** All six listing sequences showed the expected unit or both units. For 10–15 February 2027 the lists showed no price or booking link. In all four scoped detail sequences, each unavailable search hid all four amounts from view and the accessibility tree, showed the warning and marked booking disabled. Valid searches restored EUR 300 or EUR 400. Switching from invoice to pay on arrival preserved the price. The choice survived the date changes and was switched back. No horizontal overflow observed in the scoped detail checks.
+- **SMOOBU-DATE-BOUNDARY — PASS (9/10) for test inventory.** With arrival on 10 February the calendar disabled departure on 11 February. Both units returned EUR 200 for 10–12 and 12–14. No offers for 9–11, 13–15 or 14–16. Both four-night links carried the correct dates and guest count for one and two adults. These are fixture observations only.
+- **Return to all properties.** The internal × resets dates and guests and opens the general search. All four scoped runs returned both units after re-entering the same dates. Reloading the scoped host and loading the widget again recovered the original unit on desktop. Use the date fields and Suche to stay on one listing. This is [documented provider navigation](https://support.smoobu.com/hc/de/articles/360015377680). Verify the surrounding website heading during hosted acceptance.
+- **Private Render — BLOCKED, unscored.** Health returned `{"status":"ok"}`. The booking page required authentication. No physical device, real checkout, payment processing or server-side rejection tested. No guest data entered, messages sent, settings changed or deployment performed. Restored the viewport, closed test tabs, stopped the local server and verified the port was clear.
+
 ## Smoobu price display after an unavailable search — 16 December 2026 (CET)
 
 **SMOOBU-STALE-TOTAL — PASS (8/10) for the direct guest form.** The earlier 6/10 describes the failure before this change. The embedded form on private staging remains **BLOCKED, unscored**. This is a display correction in Smoobu. The provider retains the previous numbers in hidden elements.
