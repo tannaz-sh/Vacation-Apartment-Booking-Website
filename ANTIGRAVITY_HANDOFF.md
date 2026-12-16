@@ -1,15 +1,17 @@
 # Antigravity QA handoff
 
-Updated: 14 December 2026. Owner: Amir (`pashmak2233`). Client brand: **Design Apartments Winterberg** *(formerly working title RF Sauerland Immobilien in historical checkpoints below)*.
+Updated: 16 December 2026. Owner: Amir (`pashmak2233`). Client brand: **Design Apartments Winterberg** *(formerly working title RF Sauerland Immobilien in historical checkpoints below)*.
 
 > **Current source of truth:** See [QA_STATUS.md](QA_STATUS.md) for the live test status, latest verified application commit (`505e10b4a9b433e9429bdb7bd1cec356c1eac7f3` on `review/quality-gate`), verified Render staging deployment (`dep-dcdgive1egvs73adaqtg` / `41373bc`), open blockers, and next targeted checks. Historical checkpoints below are preserved as evidence and superseded where newer entries exist.
 
-## Shared working agreement (updated 3 December 2026)
+## Shared working agreement (updated 16 December 2026)
 
-This section supersedes all older statements in this repository that assigned tests or GitHub QA documentation to Codex:
+**Both agents document their own work.** This supersedes older assignments of exclusive documentation responsibility. Whoever performs a test, investigates an issue, fixes a defect or changes a setting must update the relevant files on GitHub in the same work session. Verify the saved branch and report the commit. If saving fails, identify the unsaved work explicitly.
 
-- **Antigravity** performs all frontend, backend, integration, and acceptance tests; reproduces defects with reproducible evidence; maintains all project documentation on GitHub; and commits and pushes documentation changes directly. Antigravity does **not** modify application code or deployment configuration independently.
-- **Codex** performs development, code fixes, and necessary deployments; explains changes; prepares targeted test assignments; and relies on Antigravity's results and GitHub documentation when continuing work.
+- **Antigravity** normally handles frontend, backend, integration and acceptance tests. It records reproducible evidence and does not change application code or deployment configuration independently.
+- **Codex** handles development, fixes, authorized deployments and focused test assignments. When the operator requests temporary QA coverage, Codex runs the agreed checks and records them directly.
+- Record scope, date, actual observations, score where applicable, cleanup, blockers and next steps in [QA_STATUS.md](QA_STATUS.md) and [TEST_PLAN.md](TEST_PLAN.md). Keep [TASKS.md](TASKS.md), [DEPLOYMENT.md](DEPLOYMENT.md) and [ADMIN_GUIDE.md](ADMIN_GUIDE.md) aligned when affected. Omit guest identifiers, private links and credentials.
+- **Smoobu handoff, 15 December 2026.** The revised confirmation passed for one test unit. The reservation was cancelled, availability returned and both test units are back on manual sending. That approval is spent. Leave the template manual. Verify both real mappings, rates, map pins and operator acceptance of the personal link before release. Any future live booking, guest communication or payment test needs its own agreed scope.
 - No direct connection exists between Antigravity and Codex; the operator forwards prompts and sanitized handoffs between them.
 - Only use `tannaz-sh/Vacation-Apartment-Booking-Website`, review branch `review/quality-gate` (GitHub operator `pashmak2233`). Never write to Thirtyfold, push to the default branch, deploy production, or purchase/upgrade paid services.
 - Complete one item, retain evidence, fix and retest failures, then move on. Score observed checks from 1 to 10 (only after actually executed checks). A score below 8 stays open. Do not assign a score to `BLOCKED` or unexecuted work, and never hide a defect behind an average.
