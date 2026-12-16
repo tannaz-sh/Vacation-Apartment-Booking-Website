@@ -1,6 +1,23 @@
-# QA status — 15 December 2026
+# QA status — 16 December 2026
 
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
+
+## Payment options, unavailable dates and local regression — 16 December 2026 (CET)
+
+Temporary Codex QA coverage at the operator's request. Based on `b1f2cb6` on `review/quality-gate`. No application changes, account configuration, deployment, messages to guests, commitments or payments. The two test apartments remain fixtures. See [TEST_PLAN.md](TEST_PLAN.md) for reproduction.
+
+### Direct Smoobu guest checkout (English browser, two adults, February 2027)
+
+- **SMOOBU-PAYMENT-OPTIONS — PASS (9/10).** Neuastenberg and Silbach both defaulted to invoice by bank transfer. The only other option was pay on arrival. Switching to it and back preserved the unit, dates and EUR 400 total for 10–14 February. The operator separately reported both online providers disconnected. No guest data entered, no terms accepted, no submission.
+- **SMOOBU-AVAILABILITY — PASS (9/10) for the visible search result.** Both listings quoted EUR 300 for three nights and EUR 400 for four. Adding the night of 14 February changed the warning and booking control to unavailable. Searching for the original four nights restored availability and EUR 400. Server-side rejection was not exercised.
+- **SMOOBU-STALE-TOTAL — FAIL (6/10), open.** On each unit, two searches for exactly 10–15 February displayed different base prices and totals depending on the last available stay. After 10–14 the amount remained EUR 400. After 10–13 it remained EUR 300. Both unavailable results showed the new dates and the old amounts in the summary and by the booking control. Reproduced directly on Smoobu without the website. Do not rely on either amount. Request a provider-side correction and retest both sequences. No local price calculation or provider DOM changes.
+- **BLOCKED, no score.** The cloud browser could not open the private Render booking page, so this run does not reverify the hosted embed. Online provider handoff, decline and refund checks remain blocked. `SMOOBU-TX-CONFIRM` remains open.
+
+### Isolated local application checks — PASS (9/10 within this scope)
+
+- Node 24.24.0, pnpm 11.25.0 with the frozen lockfile. Typecheck, lint and production build succeeded. All 13 unit tests passed after installing dependencies. Across fresh loopback PostgreSQL 17 instances, 125 backend checks passed (16 bootstrap, 47 content/mail, 25 media HTTP, 37 CMS). Mail was captured locally.
+- Chromium 158.0.8127.0 ran all 60 public tests and 3 CMS admin workflows across desktop, tablet and phone profiles. First launch failed because the system browser executable was missing and the Playwright download unavailable. A separate Chromium executable resolved this without changing the app. No physical device coverage claimed.
+- On a separate synthetic database, a mobile browser opened each detail page and received only its mapped group after consent. No widget for an unmapped listing, a draft or an unknown, empty or repeated selection. A blocked script and a 20-second initialization timeout both showed contact and retry options. Retrying restored the correct scoped widget. The test selector was narrowed to the booking region to disambiguate a footer link. Provider calls were intercepted locally. Temporary databases and test media were removed.
 
 ## Smoobu confirmation and guest guide — 15 December 2026, 21:40–21:45 CET
 
