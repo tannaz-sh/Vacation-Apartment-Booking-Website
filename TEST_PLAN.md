@@ -24,7 +24,16 @@
 
 **SMOOBU-DATE-BOUNDARY — PASS (9/10), desktop.** The 11th was disabled for a 10 February arrival in both detail calendars and the general search. In the general search verify 10–12 and 12–14 return both at EUR 200 and 9–11, 13–15 and 14–16 return none. For 10–14 change adults from one to two and confirm the links reflect the choice. Both showed EUR 400. Only the current test inventory was covered.
 
-**Hosted follow-up — BLOCKED, unscored.** The public health check succeeded, but private Render authentication prevented testing the actual website. Start from each mapped detail page, use the consent control, repeat both sequences and check what the guest sees after × under a unit-specific heading. Repeat with approved dates and rates for the real listings before sign-off. Do not copy fixture prices into production.
+### Hosted general search and German reset notice — 16 December 2026
+
+**SMOOBU-RESET-LABEL and SMOOBU-RENDER-GENERAL — PASS (9/10 each).** The Render booking page opened in the existing browser session. Keep the staging access settings unchanged.
+
+1. Open Render `/buchen` fresh at 1280 × 720, then 390 × 844. Verify no provider script or frame in the page before consent. Click **Buchungsformular laden** and check for one booking iframe. Search 10–14 February 2027 for two adults. Expect both fixtures and no reset label in the result list.
+2. Open one offer via its link. Check that the selected name and prices match, and that **Neue Suche für alle Unterkünfte** and **Reisedaten und Gästezahl werden zurückgesetzt.** appear together once above the fields, including in the accessibility tree. Check the link stays clear of the date inputs at each width. Do not submit the form.
+3. Change the departure through 15 → 13 → 15 → 14 using **Suche**. Check name, two guests, warning, disabled state, four price positions and recovery as above. Activate the labeled link. Expect the initial dates and one guest. Enter the test dates and two guests again and verify both listings. Repeat for the other unit. Four hosted runs passed.
+4. On the local host, also check both scoped entries and general search at both widths. Verify the reset link accepts keyboard focus with a visible outline and Enter returns to the all-unit search. Check a direct standalone offer separately for unintended styling. After saving, confirm the prior price rule and appended [label block](ADMIN_GUIDE.md#german-reset-link-in-embedded-offers) in a fresh settings view. Restore the viewport.
+
+**Hosted apartment detail entry — BLOCKED, unscored.** The apartment list showed no published detail links. Repeat from each approved listing when available, including the surrounding heading after a reset. Use the actual rates and dates for the final units.
 
 **Retest criteria.** On unavailable dates, both the summary and the booking area must clear the old amount or mark it explicitly as inapplicable. Confirm that returning to valid dates restores the current quote. Verify availability messaging separately from stale amounts. Do not submit to test a disabled control.
 
