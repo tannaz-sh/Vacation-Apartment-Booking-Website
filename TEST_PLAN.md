@@ -1,5 +1,21 @@
 # Test plan and evidence
 
+## Unavailable dates and booking recovery — 16 December 2026
+
+**SMOOBU-STALE-TOTAL — FAIL (6/10).** Reproduce separately on the direct Neuastenberg and Silbach guest forms. Keep two adults and arrival on 10 February 2027. Use Search after each change. Do not enter guest data or submit.
+
+| Departure in February 2027 | Expected | Observed on both test units |
+| --- | --- | --- |
+| 14 | Available, four nights | EUR 400 |
+| 15 | Unavailable, no valid total | Unavailable, previous EUR 400 still visible |
+| 13 | Available, three nights | EUR 300 |
+| 15 | Unavailable, no valid total | Unavailable, previous EUR 300 still visible |
+| 14 | Available again | EUR 400 |
+
+**Retest criteria.** On unavailable dates, both the summary and the booking area must clear the old amount or mark it explicitly as inapplicable. Confirm that returning to valid dates restores the current quote. Verify availability messaging separately from stale amounts. Do not submit to test a disabled control.
+
+**Local regression.** Use a clean build and an isolated PostgreSQL 17 database. Run unit, CMS integration, public Playwright and CMS UI suites. For the focused mobile check use two synthetic published units with distinct IDs, an unmapped unit and a draft. Intercept the provider script in the test browser. Verify no pre-consent load, one matching group per detail page and no widget for missing mappings or invalid selections. Abort the script, then separately simulate an initializer that never creates a frame. In each case verify the error message, contact link and retry with the correct unit. See [QA_STATUS.md](QA_STATUS.md) for results.
+
 ## Smoobu payment methods — 16 December 2026
 
 **SMOOBU-PAYMENT-OPTIONS — PASS (9/10) for two test listings.** In the English Smoobu guest form, Neuastenberg and Silbach each showed the correct unit, two guests, 10–14 February 2027 and EUR 400.00. Both defaulted to invoice by bank transfer. Switching to pay on arrival and back kept the same total and left consent unchecked. These were the only two payment choices. The operator reported PayPal and Stripe disconnected and disabled. No guest details, submission, new reservation or charge. This check covered Smoobu directly. The hosted Render page could not be opened from the test browser.
