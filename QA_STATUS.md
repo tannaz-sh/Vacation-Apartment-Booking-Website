@@ -2,6 +2,16 @@
 
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
 
+## Smoobu confirmation and guest guide — 15 December 2026, 21:40–21:45 CET
+
+**SMOOBU-CONFIRMATION-EMAIL — PASS (9/10) for Neuastenberg.** This follow-up resolves the previous reply alias and missing currency for new confirmations. It also verifies the personal link option in the project agreement. No QR image was included.
+
+- **Settings.** With approval, changed the account-wide receiving alias to the branded Smoobu address and confirmed it persisted after reload. Retained the STRATO sender. Kept the seven booking fields, added € after `[price]` for EUR and added `[guestAppLink]` with a privacy reminder. Verified all eight fields after saving. The 33 available placeholders showed no dedicated currency or QR image field. The native guide was enabled with a map and no custom blocks. No new service, deployment or subscription was needed.
+- **Scope.** Temporarily enabled `Buchung` for Neuastenberg only, `Webseite`, `Gast`. Submitted exactly one additional authorized booking in Smoobu guest checkout for 10–14 February 2027, two adults, four nights, EUR 400 payable on arrival. Accepted the terms and privacy notice for this test. Checkout displayed no cancellation conditions. No online payment was made.
+- **Delivery.** The 21:40 booking produced one automatic message at 21:43 and one Gmail Inbox receipt at 21:43:36 CET. No resend or duplicate found, including spam and trash. Both the company sender and branded reply alias matched. No private sender was shown. SPF and DMARC passed. One DKIM result passed and a second was neutral. The booking fields, reference and `400,00 €` matched. Both mail parts contained the personal HTTPS URL with no unresolved fields. It was plain text, so clickability in other clients remains unverified.
+- **Guest access and cleanup.** The delivered URL matched the booking and displayed the test guest, unit, dates, four nights and a map. Restored and rechecked `Nur manuelles Senden` for both test listings on `Webseite`. The booking showed `CANCELLED` and a fresh search offered the same stay at EUR 400. Opening the original email URL in a new tab and reloading the existing tab both showed “Die Gästemappe ist nicht mehr verfügbar.” No guest or stay details were visible. An internal host preview can show sample data, so use the delivered URL for this check.
+- **Release.** `SMOOBU-TX-CONFIRM` stays open. Confirm the personal link with the operator, test both real unit mappings, addresses, map pins, final terms, prices, payment success and failure, and repeat delivery and cancellation. Reply routing for new and earlier mail was not tested. See [TEST_PLAN.md](TEST_PLAN.md), [ADMIN_GUIDE.md](ADMIN_GUIDE.md) and page 4 of the operator handover.
+
 ## Checkpoint — 15 December 2026: Staging Smoobu booking submission & cancellation (SMOOBU-CHECKOUT-SUBMISSION — PASS, 9/10)
 
 - **Test scope:** Real visitor flow from the Render staging booking page /buchen through Smoobu checkout for one apartment. No application code, Smoobu prices, or payment settings were changed for this test.
@@ -40,8 +50,10 @@ This checkpoint tracks the current QA status, scores, blockers, and next steps; 
 
 ## Ownership and scope
 
-- **Antigravity** owns all frontend, backend, integration, and acceptance tests, reproduces defects with reproducible evidence, maintains all project documentation on GitHub, and commits/pushes documentation updates to `review/quality-gate` without modifying application code or deployment configuration. *(Normal split restored on 5–6 December 2026; the temporary 5 December exception below is historical).*
-- **Codex** owns development, code fixes, and necessary deployments, explains changes, prepares targeted test assignments, and uses Antigravity's results and GitHub documentation when continuing work. Outside operator-requested temporary coverage, Codex does not perform QA testing or maintain GitHub QA documentation.
+**Standing instruction from 15 December 2026.** Whoever performs a test, fix or other change must update the relevant GitHub documents on this branch and verify the saved result, including during temporary coverage. Record the scope, evidence, cleanup and remaining work without credentials or guest data.
+
+- **Antigravity** normally runs QA and reproduces defects. It does not independently modify application code or deployment configuration.
+- **Codex** handles development, fixes, authorized deployments and test assignments. Codex also runs checks during operator-requested coverage.
 - The operator forwards prompts and sanitized results between Antigravity and Codex; no direct agent-to-agent connection exists.
 - Only `tannaz-sh/Vacation-Apartment-Booking-Website`, branch `review/quality-gate` (GitHub operator `pashmak2233`). No Thirtyfold, default-branch merge, production deployment, or paid upgrade.
 - Failed checks below 8/10 remain open until corrected and retested. Blocked/unexecuted checks have no score. Scores apply to the observed scope, not complete release readiness.
