@@ -7,7 +7,7 @@ Updated: 16 December 2026. Owner: Amir (`pashmak2233`). Client brand: **Design A
 ## Focused QA handoff — 16 December 2026
 
 - Codex is covering tests while the operator is mobile. Resume operator-led manual checks when the operator confirms the connection is restored. The person executing the work records the evidence.
-- Direct guest payment options passed for both test apartments. **SMOOBU-STALE-TOTAL remains open (6/10).** Reproduce using the [departure-date sequence](TEST_PLAN.md) and request provider review. The previous quote persists on an unavailable stay. Keep the website free of independent pricing logic.
+- Direct guest payment options passed for both test apartments. **SMOOBU-STALE-TOTAL — direct display PASS (8/10), embedded check BLOCKED.** On 16 December the [Smoobu CSS rule](ADMIN_GUIDE.md#unavailable-dates-in-the-smoobu-guest-form) hid the previous base price and total on both unavailable searches. The underlying values remain hidden. Valid prices returned on both units at 1280 × 720 and 390 × 844. Repeat the [departure-date sequence](TEST_PLAN.md) inside the authenticated staging website and after any provider design change. Keep pricing in Smoobu.
 - Recheck the embedded flow on private staging when accessible. Local consent, mapping and provider failure recovery passed with a simulated widget. Do not book, charge, send or change settings based on this handoff. Confirm which payment methods Finn wants before planning live provider tests.
 
 ## Shared working agreement (updated 16 December 2026)
