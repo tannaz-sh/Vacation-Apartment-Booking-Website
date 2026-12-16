@@ -99,6 +99,17 @@ unit selection remain embedded within `/buchen`. The `/de/booking-tool/iframe/..
 endpoint returns widget initialization data and must not be used directly as a
 raw iframe `src`.
 
+### Unavailable dates in the Smoobu guest form
+
+On 16 December 2026 we added the following display rule in **Kernfunktionen → Buchungssystem → Einstellungen Buchungssystem → CSS - Individualisiere das Design → Eigenes CSS**. It applies to single-apartment forms across the booking engine. It hides the previous base price and total when the availability error is shown and the booking button is disabled. Smoobu still controls rates, availability and checkout.
+
+```css
+/* DAW: unavailable dates */
+#book.one-apartment-form:has(.error-message-container:not(.d-none) #availability-validation-error-message):has(#bookingButton.disabled) :is(.basePrice-row,.price-row) { display: none !important; }
+```
+
+After changes to the widget or its design, [repeat the two price transitions](TEST_PLAN.md) on both listings and inside the website. The rule depends on Smoobu's markup and browser support for `:has()`. If valid prices disappear or Smoobu fixes the underlying issue, copy the current CSS for safekeeping and remove only the marked comment and the following rule. Preserve the existing `:root` settings. Click outside the field, reload and verify the saved value. Repeat both searches before sign-off. Never enter a replacement price in the website.
+
 ### Linking CMS apartments to Smoobu (`Smoobu-Unterkunftsnummer`)
 
 Each published apartment detail page (`/ferienwohnungen/<slug>`) links its
