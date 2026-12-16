@@ -112,9 +112,55 @@ After changes to the widget or its design, [repeat the two price transitions](TE
 
 ### Keeping the selected apartment during a search
 
-To change dates for the same apartment, use **Anreise**, **Abreise** and **Suche** inside the form. The small **×** in the embedded offer opens [Smoobu's general search](https://support.smoobu.com/hc/de/articles/360015377680). During testing it reset the dates and guest count. The next search showed both units even when the host page still named one apartment. Always check the apartment name, dates, guests and total on the offer before proceeding.
+To change the dates for the same apartment, use **Anreise**, **Abreise** and **Suche**. The × link now reads **Neue Suche für alle Unterkünfte** with **Reisedaten und Gästezahl werden zurückgesetzt.** in the embedded German offer. It opens [Smoobu's general search](https://support.smoobu.com/hc/de/articles/360015377680). Enter dates and guest count again to compare all units. Confirm the apartment name, dates, guests and total on the offer before proceeding.
 
 To restore the filter, reopen the desired apartment from the website and use **Verfügbarkeit prüfen** followed by **Buchungsformular laden**. Keep the general search available for guests comparing units. Recheck both paths with the final listings.
+
+### German reset link in embedded offers
+
+On 16 December 2026 we added the following block below the price rule in **Eigenes CSS** in the same booking system settings. This change labels the existing link for all matching embedded German offers. Its destination and reset behavior stay the same. The widget declared English even with German text, so the selector uses the German first-name placeholder. It reads no field values. Changes to the placeholder, classes or link target may cause the original icon to appear alone.
+
+```css
+/* DAW: German search reset */
+body.iframe #book.one-apartment-form:has(input[placeholder="Vorname"]) #check-availability-container > a.show-in-iframe[href$="?theme=booking-tool"] {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 2px 0 2px 24px;
+  margin-bottom: 12px;
+  line-height: 0.25;
+  color: #214da6;
+  text-decoration: none;
+}
+body.iframe #book.one-apartment-form:has(input[placeholder="Vorname"]) #check-availability-container > a.show-in-iframe[href$="?theme=booking-tool"] > i.fa-times-circle {
+  top: 5px;
+  left: 0;
+  right: auto !important;
+}
+body.iframe #book.one-apartment-form:has(input[placeholder="Vorname"]) #check-availability-container > a.show-in-iframe[href$="?theme=booking-tool"]::before {
+  content: "Neue Suche für alle Unterkünfte";
+  line-height: 1.4;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.iframe #book.one-apartment-form:has(input[placeholder="Vorname"]) #check-availability-container > a.show-in-iframe[href$="?theme=booking-tool"]::after {
+  content: "Reisedaten und Gästezahl werden zurückgesetzt.";
+  line-height: 1.4;
+  font-size: 14px;
+  color: #465366;
+}
+body.iframe #book.one-apartment-form:has(input[placeholder="Vorname"]) #check-availability-container > a.show-in-iframe[href$="?theme=booking-tool"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+/* DAW: end German search reset */
+```
+
+To undo the label, copy the full CSS first. Remove only the block between the two German search reset comments, including the comments. Keep the price rule and the original design. Click outside the field and verify the saved value in a fresh settings view. [Retest the link and price changes](TEST_PLAN.md) after any design update.
 
 ### Linking CMS apartments to Smoobu (`Smoobu-Unterkunftsnummer`)
 
