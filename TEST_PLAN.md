@@ -14,7 +14,17 @@
 
 **After saving.** Reload the settings and verify the original design plus the single marked rule. Start with a fresh guest page. Check both price locations after each search. All four displayed amounts disappeared on each invalid stay and returned on the next valid stay. No euro amount appeared in the accessibility tree on unavailable dates. The provider still held values in hidden labels. Browser viewport sizes were verified during the test and reset afterwards.
 
-**Embedded follow-up — BLOCKED, unscored.** Private Render authentication prevented this run. From each mapped detail page open the booking page and load the form after consent. Repeat the same transitions in the iframe, including a narrow screen. Recheck with the final apartments using their actual availability and rates. Do not copy fixture prices into production.
+### Live widget on a local host — 16 December 2026
+
+**SMOOBU-EMBED-QUOTE — PASS (9/10).** Use an isolated loopback page with the public booking host configured in `src/lib/booking-embed.ts`. Generate one URL via `smoobuEmbedUrl` and two via `smoobuApartmentEmbedUrl` with the test unit IDs. Use the site page and booking container styles. Only on a load-button click, load the official script and initialize with the URL, base URL and target as in `src/components/booking-embed.tsx`. This checks the real provider widget separately from the Next.js component and the CMS.
+
+1. Run each of the three searches at 1280 × 720 and 390 × 844. Verify zero frames before the click and one afterwards. Choose two adults and apply the date sequence above in the results list. Expect exactly the mapped listing or both for a general search. Check names against the links, including dates, adults and unit ID. The first mobile price wait matched an invisible desktop copy. Target the visible price and verify the actual mobile card.
+2. In each scoped run, follow the offer link to the form. Stop before entering guest data or submitting. Verify invoice is initially selected, switch to pay on arrival, then repeat the date sequence in the detail view. Both invalid searches must hide all amounts, show the warning and mark booking disabled. Verify the four visible amounts and the payment selection on recovery. Return to invoice. All four runs passed.
+3. Separately use the provider ×, then search again. Dates and guests reset. The search now includes all units. To retain the current unit, use the date fields and Suche. To recover the filter, reload the scoped host and load the form again. Desktop recovery passed on both units. No provider navigation was modified.
+
+**SMOOBU-DATE-BOUNDARY — PASS (9/10), desktop.** The 11th was disabled for a 10 February arrival in both detail calendars and the general search. In the general search verify 10–12 and 12–14 return both at EUR 200 and 9–11, 13–15 and 14–16 return none. For 10–14 change adults from one to two and confirm the links reflect the choice. Both showed EUR 400. Only the current test inventory was covered.
+
+**Hosted follow-up — BLOCKED, unscored.** The public health check succeeded, but private Render authentication prevented testing the actual website. Start from each mapped detail page, use the consent control, repeat both sequences and check what the guest sees after × under a unit-specific heading. Repeat with approved dates and rates for the real listings before sign-off. Do not copy fixture prices into production.
 
 **Retest criteria.** On unavailable dates, both the summary and the booking area must clear the old amount or mark it explicitly as inapplicable. Confirm that returning to valid dates restores the current quote. Verify availability messaging separately from stale amounts. Do not submit to test a disabled control.
 
