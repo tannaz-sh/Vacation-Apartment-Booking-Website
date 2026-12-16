@@ -4,7 +4,7 @@
 
 **Direct guest form.** The current test listings both preselect invoice by bank transfer and allow pay on arrival. The operator reported Stripe and PayPal disconnected. [SMOOBU-STALE-TOTAL](TEST_PLAN.md) passed for the direct display (8/10) on both units at desktop and phone widths after a [Smoobu CSS change](ADMIN_GUIDE.md#unavailable-dates-in-the-smoobu-guest-form). The rule lives in Smoobu, outside the application. Rolling back a website release will leave it in place. The private hosted page required authentication. Verify both embedded forms before acceptance and repeat after any widget or design change. No booking, payment or deployment occurred in this retest.
 
-**Embedded test on a local host.** The real Smoobu widget passed [quote and date checks](TEST_PLAN.md) with the test mappings and general search. The host used the repository URL helpers and booking styles. Before release, repeat the flow on the private website and check the return to all properties via × against the selected apartment heading. The health endpoint returned ok while booking page access still required authentication. No service, access or deployment setting changed.
+**Hosted update.** Render `/buchen` became accessible in the browser. The general search passed for both units at desktop and mobile widths, including price recovery and the [German reset label](ADMIN_GUIDE.md#german-reset-link-in-embedded-offers). The label is a separate Smoobu CSS block. Recheck it and the earlier price rule after any provider design change. A website rollback leaves both blocks in place. The hosted listing page has no published apartment links, so the two detail-page entries remain pending. No site deployment or access change was made.
 
 ### Earlier booking evidence — 15 December 2026
 
