@@ -2,7 +2,7 @@
 
 ## Booking checkpoint — 16 December 2026
 
-**Direct guest form.** The current test listings both preselect invoice by bank transfer and allow pay on arrival. The operator reported Stripe and PayPal disconnected. On both units the previous total persisted after a search changed the stay to unavailable. Resolve [SMOOBU-STALE-TOTAL](TEST_PLAN.md) with the provider and repeat the hosted check before acceptance. No booking or payment was submitted in this review.
+**Direct guest form.** The current test listings both preselect invoice by bank transfer and allow pay on arrival. The operator reported Stripe and PayPal disconnected. [SMOOBU-STALE-TOTAL](TEST_PLAN.md) passed for the direct display (8/10) on both units at desktop and phone widths after a [Smoobu CSS change](ADMIN_GUIDE.md#unavailable-dates-in-the-smoobu-guest-form). The rule lives in Smoobu, outside the application. Rolling back a website release will leave it in place. The private hosted page required authentication. Verify both embedded forms before acceptance and repeat after any widget or design change. No booking, payment or deployment occurred in this retest.
 
 ### Earlier booking evidence — 15 December 2026
 
