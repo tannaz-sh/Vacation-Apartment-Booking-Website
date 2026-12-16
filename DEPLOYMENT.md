@@ -2,11 +2,13 @@
 
 ## Staging booking checkpoint — 15 December 2026
 
-`SMOOBU-CHECKOUT-SUBMISSION` passed (`9/10`) for one real staging booking: Smoobu showed both apartments at 400.00 EUR for 10–14 February 2027 / 2 guests; Neuastenberg (3587886) was booked using the available invoice method, confirmed at 400.00 EUR, then cancelled by the operator. A fresh search confirmed the dates were available again. No card or PayPal transaction was attempted. QR behavior remains unverified.
+`SMOOBU-CHECKOUT-SUBMISSION` passed (`9/10`) for one real staging booking: Smoobu showed both apartments at 400.00 EUR for 10–14 February 2027 / 2 guests; Neuastenberg (3587886) was booked using the available invoice method, confirmed at 400.00 EUR, then cancelled by the operator. A fresh search confirmed the dates were available again. No card or PayPal transaction was attempted. The first booking did not cover guest guide access.
 
 **`SMOOBU-CONFIRMATION-EMAIL` passed the controlled retest (9/10).** After the first failed attempt (4/10), the STRATO sender was verified and one authorized Neuastenberg booking with `Zahlung bei Ankunft` triggered one confirmation in the Smoobu conversation and Gmail Inbox. The verified company SMTP sender remains saved. The template is back on `Nur manuelles Senden` for both test listings. Cancellation and availability recovery were verified. No online payment was made.
 
-**`SMOOBU-TX-CONFIRM` remains open.** Before permanent activation, review the visible Smoobu reply alias, include the currency alongside the total, address the absent QR code, test payment-provider handoff and failure behavior, map the actual units and repeat the approved confirmation test. See [ADMIN_GUIDE.md](ADMIN_GUIDE.md), [QA_STATUS.md](QA_STATUS.md) and [TEST_PLAN.md](TEST_PLAN.md).
+**Revised template verified at 21:40–21:45 CET.** A separate approved checkout delivered one email with the company sender, branded account-wide Smoobu reply alias, `400,00 €` and a personal guide link. The guide showed the stay until cancellation. The original guest URL then showed no booking data. Manual sending was restored for both test listings. This configuration uses Smoobu’s native link without a QR image or extra service.
+
+**`SMOOBU-TX-CONFIRM` remains open.** Before permanent activation, confirm the link format with the operator, check both real units and map pins, verify final rates and terms, and repeat the approved checkout and mail checks. Verify reply routing separately with permission. Payment-provider handoff and failure handling remain open. See [ADMIN_GUIDE.md](ADMIN_GUIDE.md), [QA_STATUS.md](QA_STATUS.md) and [TEST_PLAN.md](TEST_PLAN.md).
 
 *Updated: 15 December 2026 (public brand **Design Apartments Winterberg** verified and deployed on private Render staging at `dep-dcg9epmc6qcc73e57p4g` / `866b014`, application basis `505e10b4a9b433e9429bdb7bd1cec356c1eac7f3`).*
 
