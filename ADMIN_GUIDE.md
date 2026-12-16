@@ -110,6 +110,12 @@ On 16 December 2026 we added the following display rule in **Kernfunktionen → 
 
 After changes to the widget or its design, [repeat the two price transitions](TEST_PLAN.md) on both listings and inside the website. The rule depends on Smoobu's markup and browser support for `:has()`. If valid prices disappear or Smoobu fixes the underlying issue, copy the current CSS for safekeeping and remove only the marked comment and the following rule. Preserve the existing `:root` settings. Click outside the field, reload and verify the saved value. Repeat both searches before sign-off. Never enter a replacement price in the website.
 
+### Keeping the selected apartment during a search
+
+To change dates for the same apartment, use **Anreise**, **Abreise** and **Suche** inside the form. The small **×** in the embedded offer opens [Smoobu's general search](https://support.smoobu.com/hc/de/articles/360015377680). During testing it reset the dates and guest count. The next search showed both units even when the host page still named one apartment. Always check the apartment name, dates, guests and total on the offer before proceeding.
+
+To restore the filter, reopen the desired apartment from the website and use **Verfügbarkeit prüfen** followed by **Buchungsformular laden**. Keep the general search available for guests comparing units. Recheck both paths with the final listings.
+
 ### Linking CMS apartments to Smoobu (`Smoobu-Unterkunftsnummer`)
 
 Each published apartment detail page (`/ferienwohnungen/<slug>`) links its
@@ -122,7 +128,7 @@ Each published apartment detail page (`/ferienwohnungen/<slug>`) links its
    formats such as `0`, leading zeros, negative numbers, or URLs/query strings are
    rejected. On `/buchen?unterkunft=<slug>`, the page displays the apartment's
    heading, offers an **Alle Unterkünfte durchsuchen** link back to general
-   `/buchen`, and scopes Smoobu's widget exclusively to that unit via the official
+   `/buchen`, and limits the initial Smoobu search to that unit via the official
    `apartmentGroups[]=<smoobuApartmentId>` filter. Visitor-supplied query parameters
    (`apartmentId`, `apartmentGroups[]`, `redirect`, `url`) are never forwarded.
 2. **Published apartment without `Smoobu-Unterkunftsnummer`:** If a published
