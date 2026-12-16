@@ -20,9 +20,11 @@ Authoritative QA evidence and scores for **Design Apartments Winterberg**: [QA_S
 
 - [x] **Live Smoobu widget on a local host — 16 December (9/10).** The two mapped searches and the general list passed the date sequence at both widths. All four scoped detail checks passed. Desktop availability boundaries and guest counts passed for the test inventory. See [test results](QA_STATUS.md).
 
+- [x] **German search reset and general Render booking page (9/10 each).** The embedded offer now identifies the return to all properties and warns about resetting dates and guest count. Both units passed the [hosted price and navigation sequence](TEST_PLAN.md) on desktop and phone widths on 16 December.
+
 ### Remaining release prerequisites (all open)
 
-- [ ] **Private Render booking page.** Authentication blocked the hosted check. [Repeat both sequences](TEST_PLAN.md) from both website detail pages at desktop and phone widths. Verify the warning, disabled booking control and current amount on recovery. Confirm that guests can distinguish the general search after the internal × from the apartment named by the website. Retest after provider design changes and when replacing the fixtures.
+- [ ] **Hosted entry from each CMS apartment.** The Render listing page currently has no published apartment links. After approved publication, follow both mapped detail links and repeat the [hosted booking checks](TEST_PLAN.md) on desktop and phone widths. Confirm the selected heading remains clear when a guest starts a general search. Use approved rates and real mappings. Leave test listings unpublished.
 - [ ] **Hosted mail and ownership.** After operator approval of the privacy page and recipient, verify hosted contact and recovery delivery, create the customer admin, remove temporary bootstrap settings and retire review access.
 - [ ] **Operating costs.** Keep paid staging resources unchanged. Review the existing recurring costs with the operator before launch. No additional resource or upgrade is authorized.
 - [ ] **Media on real listings.** After authorized uploads, verify original images, previews, ordering and public approval for both units.
