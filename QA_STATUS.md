@@ -2,6 +2,14 @@
 
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
 
+## Smoobu price display after an unavailable search — 16 December 2026 (CET)
+
+**SMOOBU-STALE-TOTAL — PASS (8/10) for the direct guest form.** The earlier 6/10 describes the failure before this change. The embedded form on private staging remains **BLOCKED, unscored**. This is a display correction in Smoobu. The provider retains the previous numbers in hidden elements.
+
+- **Change.** Codex reproduced the old price on both test units and checked that the selector spared valid quotes and controls. Appended one [CSS rule](ADMIN_GUIDE.md#unavailable-dates-in-the-smoobu-guest-form) to the booking engine. Early editor checks still showed the old value in a second tab. After clicking outside the field, fresh settings views confirmed the exact original CSS plus the rule. The visible checkbox, radio and selection values matched the baseline.
+- **Retest.** Direct German guest forms, Neuastenberg and Silbach, two adults, arrival 10 February 2027. At both 1280 × 720 and 390 × 844 CSS pixels, departures 14 → 15 → 13 → 15 → 14 gave EUR 400 → unavailable → EUR 300 → unavailable → EUR 400. Each unavailable result showed the warning and a disabled booking control. Neither summary nor booking area displayed an amount. The four price labels returned with the current amount after each valid search. See [test procedure](TEST_PLAN.md).
+- **Scope.** Browser viewport checks only. The private Render page required authentication. Repeat inside the website before sign-off and after provider markup changes. No guest data, booking, payment, messages, rate or inventory changes, application changes or deployment. The viewport override was reset.
+
 ## Payment options, unavailable dates and local regression — 16 December 2026 (CET)
 
 Temporary Codex QA coverage at the operator's request. Based on `b1f2cb6` on `review/quality-gate`. No application changes, account configuration, deployment, messages to guests, commitments or payments. The two test apartments remain fixtures. See [TEST_PLAN.md](TEST_PLAN.md) for reproduction.
@@ -10,7 +18,7 @@ Temporary Codex QA coverage at the operator's request. Based on `b1f2cb6` on `re
 
 - **SMOOBU-PAYMENT-OPTIONS — PASS (9/10).** Neuastenberg and Silbach both defaulted to invoice by bank transfer. The only other option was pay on arrival. Switching to it and back preserved the unit, dates and EUR 400 total for 10–14 February. The operator separately reported both online providers disconnected. No guest data entered, no terms accepted, no submission.
 - **SMOOBU-AVAILABILITY — PASS (9/10) for the visible search result.** Both listings quoted EUR 300 for three nights and EUR 400 for four. Adding the night of 14 February changed the warning and booking control to unavailable. Searching for the original four nights restored availability and EUR 400. Server-side rejection was not exercised.
-- **SMOOBU-STALE-TOTAL — FAIL (6/10), open.** On each unit, two searches for exactly 10–15 February displayed different base prices and totals depending on the last available stay. After 10–14 the amount remained EUR 400. After 10–13 it remained EUR 300. Both unavailable results showed the new dates and the old amounts in the summary and by the booking control. Reproduced directly on Smoobu without the website. Do not rely on either amount. Request a provider-side correction and retest both sequences. No local price calculation or provider DOM changes.
+- **SMOOBU-STALE-TOTAL — initial FAIL (6/10), before the display correction.** On each unit, two searches for exactly 10–15 February displayed different base prices and totals depending on the last available stay. After 10–14 the amount remained EUR 400. After 10–13 it remained EUR 300. Both unavailable results showed the new dates and the old amounts in the summary and by the booking control. Reproduced directly on Smoobu without the website. Neither amount applied to the unavailable stay. See the follow-up above for the direct retest and remaining hosted check.
 - **BLOCKED, no score.** The cloud browser could not open the private Render booking page, so this run does not reverify the hosted embed. Online provider handoff, decline and refund checks remain blocked. `SMOOBU-TX-CONFIRM` remains open.
 
 ### Isolated local application checks — PASS (9/10 within this scope)
