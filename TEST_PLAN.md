@@ -1,5 +1,11 @@
 # Test plan and evidence
 
+## Direct payments and Booking.com readiness — 17 December 2026 (CET)
+
+**SMOOBU-PAYMENT-OPTIONS — PASS (9/10), display only.** Check the booking engine settings and the two direct guest forms for 10–14 February 2027, two people. Neuastenberg and Silbach each showed EUR 400.00 and an available booking button. Both enabled selectors offered invoice by bank transfer (selected), PayPal / PayPal Credit Card and pay on arrival. All three methods were checked in Smoobu. Stripe card was disabled. The admin default showed “Bitte auswählen” despite invoice appearing first and selected for guests. This supersedes the earlier two-option result. No guest details entered, terms accepted, order submitted or payment attempted. Provider handoff, collection and refunds remain untested.
+
+**BOOKING-COM-SYNC — BLOCKED (unscored).** The Smoobu portal card offered “Verbinden”. Only the two known test IDs appeared in the unit list. No Extranet verification or sync occurred. For each approved real unit, verify its Booking.com property and room, rate plan, cancellation terms and payment responsibility. Reconcile existing bookings and manual closures before connecting. With the listing closed and the operator's approval, compare rates, fees, stay rules and availability for one open and one blocked date. Verify a reversible block and release on that unit only, check the other unit stayed unchanged and restore the original state. Record evidence before opening sales. A real reservation requires a separately agreed test.
+
 ## Unavailable dates and booking recovery — 16 December 2026
 
 **SMOOBU-STALE-TOTAL — direct display PASS (8/10) after the [Smoobu CSS change](ADMIN_GUIDE.md#unavailable-dates-in-the-smoobu-guest-form).** The first run failed (6/10). Reproduce separately on the direct Neuastenberg and Silbach guest forms. Keep two adults and arrival on 10 February 2027. Use Search after each change. Do not enter guest data or submit.
