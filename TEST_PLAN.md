@@ -1,5 +1,12 @@
 # Test plan and evidence
 
+## Approved EUR 2 direct checkouts — 17 December 2026 (CET)
+
+**SMOOBU-LOW-VALUE — voucher and invoice booking PASS (9/10).** After explicit authorization, Codex saved one temporary 99% voucher for the two test units for 10–12 February 2027. On both German Smoobu direct forms, two people, the standard EUR 200.00 less EUR 198.00 yielded EUR 2.00. The selected methods were invoice for Silbach and PayPal for Neuastenberg. No public rate edits or portal changes.
+
+- **Silbach.** Submitted once. The guest confirmation and the host's booked website entry agreed on the unit, dates and EUR 2.00. The host showed invoice (bank transfer), base EUR 200.00 and coupon minus EUR 198.00. No invoice document was generated and no funds were transferred. A fresh search rejected the same dates for Silbach while Neuastenberg remained available. Cancelled only this reservation. A fresh Silbach search returned availability at EUR 200.00 without the code. No matching guest email was found in the initial mailbox check. Messaging automation remained manual.
+- **Neuastenberg.** Submitted to the payment step once. Smoobu showed a EUR 2.00 total and EUR 2.00 due. The live PayPal sign-in opened with an individual merchant name. Before approval the calendar still quoted availability and no corresponding booked row was visible. **Payment and completed booking pending (unscored).** Confirm the intended payee and reconcile the existing checkout before any retry. Verify final booking, payment, calendar block and release, and any separate refund. Remove the temporary voucher and verify removal when testing ends.
+
 ## Low-value direct booking preparation — 17 December 2026 (CET)
 
 **SMOOBU-LOW-VALUE — preflight PASS (9/10), live checkout BLOCKED (unscored).** On each German direct form (Neuastenberg and Silbach, two people), 10–11 February 2027 produced a two-day minimum warning. Changing departure to 12 February made each stay available at EUR 200.00. Selecting PayPal on both forms left the same total. Restored invoice and left consent unchecked. No guest details entered.
