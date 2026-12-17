@@ -4,6 +4,10 @@ Updated: 17 December 2026. Owner: Amir (`pashmak2233`). Client brand: **Design A
 
 > **Current source of truth:** See [QA_STATUS.md](QA_STATUS.md) for the live test status, latest verified application commit (`505e10b4a9b433e9429bdb7bd1cec356c1eac7f3` on `review/quality-gate`), last documented Render staging deployment (`dep-dcg9epmc6qcc73e57p4g` / `866b014`), open blockers, and next targeted checks. Historical checkpoints below are preserved as evidence and superseded where newer entries exist.
 
+## Misassigned guest reply — 17 December 2026
+
+**SMOOBU-REPLY is open.** One approved test reply reached the branded alias and appeared in a different cancelled booking for the same mailbox. See [QA status](QA_STATUS.md) and [test evidence](TEST_PLAN.md). Verify booking references and dates manually. The operator requested documentation only. No ticket was submitted. Do not contact support, send another reply, place a booking or change configuration without separate authorization.
+
 ## Low-value checkout follow-up — 17 December 2026
 
 Both EUR 2.00 direct test stays are cancelled. The Silbach invoice booking involved no transfer. For Neuastenberg, PayPal issued a receipt and Smoobu showed paid with zero outstanding. Availability and voucher cleanup passed on both units. Do not repeat these transactions. The recipient reported EUR 1.55 credited. The EUR 0.45 difference is unitemized and any refund remains unverified. After these checkouts, the operator approved immediate guest confirmations for new website bookings on both test units. Smoobu showed **Buchung → Sofort senden** after reload. Keep the approved setting. No other portal is included. The bank transfer test is SKIPPED by request and unscored. Before launch verify the final booking email and separate transfer instructions. Never infer payment from a booking total or send a second payment request to a paid guest. See [QA status](QA_STATUS.md) and [evidence](TEST_PLAN.md).
