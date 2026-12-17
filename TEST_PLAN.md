@@ -1,5 +1,11 @@
 # Test plan and evidence
 
+## Low-value direct booking preparation — 17 December 2026 (CET)
+
+**SMOOBU-LOW-VALUE — preflight PASS (9/10), live checkout BLOCKED (unscored).** On each German direct form (Neuastenberg and Silbach, two people), 10–11 February 2027 produced a two-day minimum warning. Changing departure to 12 February made each stay available at EUR 200.00. Selecting PayPal on both forms left the same total. Restored invoice and left consent unchecked. No guest details entered.
+
+A proposed private 99% voucher for both test listings, 10–12 February, would target EUR 2.00 per stay. Approval review stopped the save. No active discount or reduced total verified. No price, calendar, channel or messaging settings changed. Before submitting, verify the approved method, reduced total, scope and conditions. Check each resulting booking, availability and cancellation separately. Remove the test voucher if created. Verify any PayPal refund separately from cancellation.
+
 ## Direct payments and Booking.com readiness — 17 December 2026 (CET)
 
 **SMOOBU-PAYMENT-OPTIONS — PASS (9/10), display only.** Check the booking engine settings and the two direct guest forms for 10–14 February 2027, two people. Neuastenberg and Silbach each showed EUR 400.00 and an available booking button. Both enabled selectors offered invoice by bank transfer (selected), PayPal / PayPal Credit Card and pay on arrival. All three methods were checked in Smoobu. Stripe card was disabled. The admin default showed “Bitte auswählen” despite invoice appearing first and selected for guests. This supersedes the earlier two-option result. No guest details entered, terms accepted, order submitted or payment attempted. Provider handoff, collection and refunds remain untested.
