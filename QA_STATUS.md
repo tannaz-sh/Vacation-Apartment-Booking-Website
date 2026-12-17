@@ -2,13 +2,19 @@
 
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
 
+## Automatic guest email enabled — 17 December 2026 (CET)
+
+**SMOOBU-CONFIRMATION-EMAIL — configuration PASS (9/10).** The operator approved immediate booking confirmations for both test units. After reload Smoobu showed **Buchung → Sofort senden**, **Gast**, **Webseite** only, Neuastenberg and Silbach. This supersedes the earlier manual setting. The existing email confirms the stay and total without claiming payment. No new test mail or booking. Delivery for the real units remains open.
+
+**Bank transfer — SKIPPED, unscored.** The operator opted out of the funds transfer test. Invoice booking and PayPal results remain separate. See [test evidence](TEST_PLAN.md) and [operator steps](ADMIN_GUIDE.md#smoobu-guest-confirmation-and-operator-handover).
+
 ## Direct checkout follow-up — 17 December 2026 (CET)
 
 **SMOOBU-LOW-VALUE — voucher and Silbach invoice booking PASS (9/10).** Operator approval superseded the preflight block. The limited 99% code reduced both direct offers to EUR 2.00. Silbach was booked once on invoice, blocked only its own dates, then cancelled and verified available again. No transfer or generated invoice. The [test plan](TEST_PLAN.md) records the evidence.
 
 **Neuastenberg PayPal — PASS (9/10) for the direct checkout and calendar.** The guest success screen, one host booking and the PayPal receipt agreed on EUR 2.00. Smoobu marked PayPal paid with EUR 0.00 outstanding. Neuastenberg was unavailable for 10–12 February 2027 while Silbach remained bookable. Both tests are cancelled. The temporary voucher was removed and both guest forms again quoted EUR 200.00 without a coupon field. The payment entry remained paid after cancellation. The recipient reported EUR 1.55 credited against the EUR 2.00 payment. The EUR 0.45 difference was not independently itemized. Refund status remains unverified. No separate booking email was found with messaging left manual. No public rate, channel, template or deployment changes.
 
-**Guest messaging — open for launch.** Read-only review confirmed one manual website template for both test units. It shows the total without confirming payment. The template, custom success text and new invoice defaults provided no transfer instructions. Verify delivery and payment-specific wording before launch. The earlier branded emails and the PayPal receipt cover separate checks. No repeat charge is needed. See the [test plan](TEST_PLAN.md).
+**Guest messaging before activation.** Read-only review confirmed one manual website template for both test units. It shows the total without confirming payment. The template, custom success text and new invoice defaults provided no transfer instructions. Verify delivery and payment-specific wording before launch. The earlier branded emails and the PayPal receipt cover separate checks. No repeat charge is needed. See the [test plan](TEST_PLAN.md).
 
 ## Low-value booking preflight — 17 December 2026 (CET)
 
