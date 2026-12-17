@@ -1,5 +1,16 @@
 # Test plan and evidence
 
+## Guest replies to website confirmations — 17 December 2026 (CET)
+
+**SMOOBU-REPLY — mailbox delivery PASS (9/10), reservation matching FAIL (4/10).** The operator approved one reply to the revised 15 December confirmation. Both test stays were already cancelled. They shared a guest mailbox, Neuastenberg and arrival on 10 February 2027. Booking A ended on 14 February and booking B on 12 February.
+
+1. Before sending, the original message was present in A's Smoobu conversation at 21:43 on 15 December. Neither of the pre-existing Gmail reply drafts was a sent message.
+2. At 19:14:32 CET on 17 December, Gmail sent a single reply from the booked address to the current branded reply alias. The thread and In-Reply-To header matched A. Both existing drafts were preserved.
+3. After reload, Smoobu showed the reply at 19:14 in B. The quote contained A's booking reference. In the two distinct reservation detail views, A had zero copies of the test reply and B had one. The expected result was one in A and zero in B. Both reservations remained cancelled.
+4. The list filter was restored. No new reservation, payment, resend, alias change or automation change. The old alias, unrelated guests and active reservations were outside scope. The cause is unknown. This observation concerns Smoobu's handling of an email reply.
+
+**Retest with approval.** Check the provider's guidance first. Use a unique address for a baseline, then separately check two reservations sharing the same mailbox. Compare each original reference with the actual conversation and both booking details. Check receipt and assignment separately. Do not copy guest details, personal links or booking IDs into the repository.
+
 ## Automatic website confirmation — 17 December 2026 (CET)
 
 **SMOOBU-CONFIRMATION-EMAIL — configuration PASS (9/10).** With explicit approval, changed the existing German guest template from `Nur manuelles Senden` to `Buchung` with zero days. Smoobu showed no upcoming bookings for the template. The company sender, subject, stay details, guest count, total, booking reference and personal guide were unchanged. No additional recipients, attachments or optional conditions were selected.
