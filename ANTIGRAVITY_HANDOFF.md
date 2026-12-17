@@ -4,6 +4,10 @@ Updated: 17 December 2026. Owner: Amir (`pashmak2233`). Client brand: **Design A
 
 > **Current source of truth:** See [QA_STATUS.md](QA_STATUS.md) for the live test status, latest verified application commit (`505e10b4a9b433e9429bdb7bd1cec356c1eac7f3` on `review/quality-gate`), last documented Render staging deployment (`dep-dcg9epmc6qcc73e57p4g` / `866b014`), open blockers, and next targeted checks. Historical checkpoints below are preserved as evidence and superseded where newer entries exist.
 
+## Low-value checkout follow-up — 17 December 2026
+
+The approved 99% voucher yielded EUR 2.00 on each direct form. Silbach passed on invoice and was cancelled. No transfer. Neuastenberg reached PayPal sign-in. Confirm the payee, reconcile the existing session and check [QA status](QA_STATUS.md) before further action. No duplicate checkout. Remove the temporary voucher after the test. Keep guest communications manual.
+
 ## Booking.com and direct payments — 17 December 2026
 
 - Codex verified three options on both Smoobu guest forms. Invoice was selected, PayPal and pay on arrival were available. No payment test. See [QA status](QA_STATUS.md).
