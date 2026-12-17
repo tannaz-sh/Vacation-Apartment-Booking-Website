@@ -1,5 +1,13 @@
 # Test plan and evidence
 
+## Automatic website confirmation — 17 December 2026 (CET)
+
+**SMOOBU-CONFIRMATION-EMAIL — configuration PASS (9/10).** With explicit approval, changed the existing German guest template from `Nur manuelles Senden` to `Buchung` with zero days. Smoobu showed no upcoming bookings for the template. The company sender, subject, stay details, guest count, total, booking reference and personal guide were unchanged. No additional recipients, attachments or optional conditions were selected.
+
+After reloading Communication, the single entry showed **Buchung → Sofort senden** for **Webseite** only. The expanded row confirmed **Gast**, Neuastenberg and Silbach. Booking.com is excluded. No new reservation, payment or test email was initiated. Inbox delivery for this configuration remains untested. The 15 December evidence covers a previous controlled run on one unit.
+
+**Bank transfer — SKIPPED by operator choice, unscored.** The Silbach test covered booking on invoice only. Neither bank receipt nor reconciliation was tested. The PayPal result does not verify that path. The automatic email confirms the reservation only.
+
 ## Approved EUR 2 direct checkouts — 17 December 2026 (CET)
 
 **SMOOBU-LOW-VALUE — voucher and invoice booking PASS (9/10).** After explicit authorization, Codex saved one temporary 99% voucher for the two test units for 10–12 February 2027. On both German Smoobu direct forms, two people, the standard EUR 200.00 less EUR 198.00 yielded EUR 2.00. The selected methods were invoice for Silbach and PayPal for Neuastenberg. No public rate edits or portal changes.
@@ -15,7 +23,7 @@
 
 - Smoobu listed one manual website guest template for both test units. It includes the stay, guest count, total, booking number and guest guide. It makes no payment claim and gives no transfer instructions. Preview was unavailable without an upcoming booking.
 - The displayed `[rest]` placeholder subtracts prepayment from price. It cannot establish receipt of funds. The custom success text was empty. The new invoice settings showed no default payment method and empty standard terms. This review does not establish whether bank details exist elsewhere.
-- Before launch, check one approved booking confirmation per real unit, including sender, amount and correct guide. Verify that paid guests receive no further payment request. For transfers, check the instructions and actual receipt separately. Pay on arrival must remain distinct. Use previews or approved fixtures first. No additional live payment is required to verify this receipt.
+- Before launch, check one approved booking confirmation per real unit, including sender, amount and correct guide. Verify that paid guests receive no further payment request. For transfers, agree on instructions and who checks incoming funds. The operator skipped the live transfer test. Pay on arrival must remain distinct. Use previews or approved fixtures first. No additional live payment is required to verify this receipt.
 
 ## Low-value direct booking preparation — 17 December 2026 (CET)
 
@@ -86,10 +94,10 @@ A proposed private 99% voucher for both test listings, 10–12 February, would t
 
 **Repeat only for an approved configuration change or the real listings.** Coverage is limited to Neuastenberg. Obtain separate approval for any reply test. Distinguish replies to new mail from replies addressed to the previous alias.
 
-1. Connect the approved STRATO mailbox in Smoobu. Verify the configured domain sender before any test. Limit the template to one selected test unit, channel `Webseite`, recipient `Gast`, with no invoice prerequisite. Use an isolated test window and the designated test mailbox. Keep the trigger manual outside that window.
+1. Connect the approved STRATO mailbox in Smoobu. Verify the configured domain sender before any test. Limit the template to one selected test unit, channel `Webseite`, recipient `Gast`, with no invoice prerequisite. Use an isolated test window and the designated test mailbox. Record the approved trigger and scope before any temporary change.
 2. For the controlled run only, set the trigger to `Buchung` immediately before placing one website booking with `Zahlung bei Ankunft`. Do not charge a payment method. Record the time, unit, dates, party size and total.
 3. Before cancellation, allow time for delivery and refresh the booking conversation and scheduled messages. The successful test took about three minutes. An initially empty conversation alone does not establish a failure. Independently check the mailbox including spam. Confirm exactly one automatic message, the full approved company address in `From`, no private address in guest-facing fields, correct booking details and resolved placeholders. Record timing, verify the branded `Reply-To` and check the total with its currency. Open the personal guide from the actual message. Check the unit, guest, dates, street address and map pin. Keep the URL private. Record separately if a QR image is supplied. A success page or manual resend alone cannot pass automatic delivery.
-4. Restore `Nur manuelles Senden` and the original template scope. Cancel the test reservation even on failure, verify that dates reopen, then check the original email URL in a fresh tab and reload the existing tab. Confirm the guide is unavailable and no guest or stay data is shown. Record results without personal data, tokens or message bodies.
+4. Restore the previously approved trigger and scope after any temporary change. Cancel the test reservation even on failure, verify that dates reopen, then check the original email URL in a fresh tab and reload the existing tab. Confirm the guide is unavailable and no guest or stay data is shown. Record results without personal data, tokens or message bodies.
 5. Before launch, follow [ADMIN_GUIDE.md](ADMIN_GUIDE.md) to replace both test listings, verify each actual unit ID and repeat the check on the real configuration with operator approval. Permanent activation requires a separate release decision.
 
 ## Staging booking submission & cancellation — 15 December 2026
