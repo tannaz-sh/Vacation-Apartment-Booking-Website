@@ -1,6 +1,11 @@
-# QA status — 16 December 2026
+# QA status — 17 December 2026
 
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
+
+## Booking.com readiness and direct payment methods — 17 December 2026 (CET)
+
+- **SMOOBU-PAYMENT-OPTIONS — PASS (9/10), display only.** Codex verified invoice by bank transfer, PayPal and pay on arrival enabled in Smoobu and offered on both direct forms. Stripe card was disabled. The guest view selected invoice and showed EUR 400.00 for two people, 10–14 February 2027. See [test evidence](TEST_PLAN.md). Payment processing remains unverified.
+- **BOOKING-COM-SYNC — BLOCKED (unscored).** Smoobu showed “Verbinden” for Booking.com and only Neuastenberg (3587886) and Silbach (3587887), previously designated as test records. No verified production mapping. Access review prevented inspection of the private Extranet without explicit account authorization. Listing status, payment collection, payouts, rates and calendar sync remain unverified. Keep test inventory off the channel. No changes to settings, connections, rates or availability. No reservation, payment, message or deployment.
 
 ## German Smoobu reset link and Render booking check — 16 December 2026 (CET)
 
