@@ -6,11 +6,11 @@ Updated: 17 December 2026. Owner: Amir (`pashmak2233`). Client brand: **Design A
 
 ## Low-value checkout follow-up — 17 December 2026
 
-Both EUR 2.00 direct test stays are cancelled. The Silbach invoice booking involved no transfer. For Neuastenberg, PayPal issued a receipt and Smoobu showed paid with zero outstanding. Availability and voucher cleanup passed on both units. Do not repeat these transactions. Merchant receipt and any refund require separate verification. Guest messaging remained manual. See [QA status](QA_STATUS.md) and [evidence](TEST_PLAN.md).
+Both EUR 2.00 direct test stays are cancelled. The Silbach invoice booking involved no transfer. For Neuastenberg, PayPal issued a receipt and Smoobu showed paid with zero outstanding. Availability and voucher cleanup passed on both units. Do not repeat these transactions. The recipient reported EUR 1.55 credited. The EUR 0.45 difference is unitemized and any refund remains unverified. Guest messaging remains manual. Before launch verify the final booking email and separate transfer instructions. Never infer payment from a booking total or send a second payment request to a paid guest. See [QA status](QA_STATUS.md) and [evidence](TEST_PLAN.md).
 
 ## Booking.com and direct payments — 17 December 2026
 
-- Codex verified three options on both Smoobu guest forms. Invoice was selected, PayPal and pay on arrival were available. No payment test. See [QA status](QA_STATUS.md).
+- Codex verified three options on both Smoobu guest forms. Invoice was selected, PayPal and pay on arrival were available. This initial check preceded the paid test above. See [QA status](QA_STATUS.md).
 - Booking.com still offered “Verbinden” in Smoobu. Both known IDs belong to the test setup. Leave them unmapped until production identity is confirmed. Obtain the operator's listing, calendar, rate and payment details and follow the [opening checklist](DEPLOYMENT.md) and [sync test](TEST_PLAN.md). No portal changes or reservations were authorized by this check.
 
 ## Focused QA handoff — 16 December 2026
