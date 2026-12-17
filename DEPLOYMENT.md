@@ -8,6 +8,10 @@ The [direct booking form](TEST_PLAN.md) now offers PayPal alongside invoice and 
 2. Follow the [Smoobu connection guide](https://support.smoobu.com/hc/de/articles/360003170920-Wie-verbinde-ich-Booking-com-mit-Smoobu) with operator authorization. Select Smoobu as connectivity provider per property in the Extranet, add the property IDs in Smoobu and verify each room mapping before import.
 3. Review both calendars and approved prices before the separate initial rate transfer. Check fees, minimum stays, availability and block propagation per unit. Resolve discrepancies before Finn opens sales. Website launch and portal opening are separate decisions.
 
+## Website confirmation setting — 17 December 2026
+
+The existing Smoobu guest confirmation is active for both test units on **Webseite** only. The saved trigger is **Buchung → Sofort senden**. A website rollback does not change it. To pause, select **Nur manuelles Senden** in [Communication](https://login.smoobu.com/de/custom-mail), save and verify the list. Recheck the scope before switching to real units. See [operator steps](ADMIN_GUIDE.md#smoobu-guest-confirmation-and-operator-handover). The operator skipped the bank transfer test. This template does not acknowledge receipt of funds.
+
 ## Booking checkpoint — 16 December 2026
 
 **Direct guest form.** The current test listings both preselect invoice by bank transfer and allow pay on arrival. The operator reported Stripe and PayPal disconnected. [SMOOBU-STALE-TOTAL](TEST_PLAN.md) passed for the direct display (8/10) on both units at desktop and phone widths after a [Smoobu CSS change](ADMIN_GUIDE.md#unavailable-dates-in-the-smoobu-guest-form). The rule lives in Smoobu, outside the application. Rolling back a website release will leave it in place. The private hosted page required authentication. Verify both embedded forms before acceptance and repeat after any widget or design change. No booking, payment or deployment occurred in this retest.
