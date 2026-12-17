@@ -1,8 +1,13 @@
 # Antigravity QA handoff
 
-Updated: 16 December 2026. Owner: Amir (`pashmak2233`). Client brand: **Design Apartments Winterberg** *(formerly working title RF Sauerland Immobilien in historical checkpoints below)*.
+Updated: 17 December 2026. Owner: Amir (`pashmak2233`). Client brand: **Design Apartments Winterberg** *(formerly working title RF Sauerland Immobilien in historical checkpoints below)*.
 
 > **Current source of truth:** See [QA_STATUS.md](QA_STATUS.md) for the live test status, latest verified application commit (`505e10b4a9b433e9429bdb7bd1cec356c1eac7f3` on `review/quality-gate`), last documented Render staging deployment (`dep-dcg9epmc6qcc73e57p4g` / `866b014`), open blockers, and next targeted checks. Historical checkpoints below are preserved as evidence and superseded where newer entries exist.
+
+## Booking.com and direct payments — 17 December 2026
+
+- Codex verified three options on both Smoobu guest forms. Invoice was selected, PayPal and pay on arrival were available. No payment test. See [QA status](QA_STATUS.md).
+- Booking.com still offered “Verbinden” in Smoobu. Both known IDs belong to the test setup. Leave them unmapped until production identity is confirmed. Obtain the operator's listing, calendar, rate and payment details and follow the [opening checklist](DEPLOYMENT.md) and [sync test](TEST_PLAN.md). No portal changes or reservations were authorized by this check.
 
 ## Focused QA handoff — 16 December 2026
 
