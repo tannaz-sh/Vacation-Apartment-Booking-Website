@@ -8,6 +8,10 @@ The [direct booking form](TEST_PLAN.md) now offers PayPal alongside invoice and 
 2. Follow the [Smoobu connection guide](https://support.smoobu.com/hc/de/articles/360003170920-Wie-verbinde-ich-Booking-com-mit-Smoobu) with operator authorization. Select Smoobu as connectivity provider per property in the Extranet, add the property IDs in Smoobu and verify each room mapping before import.
 3. Review both calendars and approved prices before the separate initial rate transfer. Check fees, minimum stays, availability and block propagation per unit. Resolve discrepancies before Finn opens sales. Website launch and portal opening are separate decisions.
 
+## Guest reply check — 17 December 2026
+
+The branded Smoobu alias received the approved reply. Reservation matching failed for two cancelled test stays sharing an email address, unit and arrival date. Keep the [manual cross-check](ADMIN_GUIDE.md#smoobu-guest-confirmation-and-operator-handover) in place pending investigation. Verify active booking behavior separately with approval. No website deployment or change to the mail settings.
+
 ## Website confirmation setting — 17 December 2026
 
 The existing Smoobu guest confirmation is active for both test units on **Webseite** only. The saved trigger is **Buchung → Sofort senden**. A website rollback does not change it. To pause, select **Nur manuelles Senden** in [Communication](https://login.smoobu.com/de/custom-mail), save and verify the list. Recheck the scope before switching to real units. See [operator steps](ADMIN_GUIDE.md#smoobu-guest-confirmation-and-operator-handover). The operator skipped the bank transfer test. This template does not acknowledge receipt of funds.
