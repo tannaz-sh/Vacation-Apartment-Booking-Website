@@ -6,7 +6,7 @@ Updated: 17 December 2026. Owner: Amir (`pashmak2233`). Client brand: **Design A
 
 ## Low-value checkout follow-up — 17 December 2026
 
-The approved 99% voucher yielded EUR 2.00 on each direct form. Silbach passed on invoice and was cancelled. No transfer. Neuastenberg reached PayPal sign-in. Confirm the payee, reconcile the existing session and check [QA status](QA_STATUS.md) before further action. No duplicate checkout. Remove the temporary voucher after the test. Keep guest communications manual.
+Both EUR 2.00 direct test stays are cancelled. The Silbach invoice booking involved no transfer. For Neuastenberg, PayPal issued a receipt and Smoobu showed paid with zero outstanding. Availability and voucher cleanup passed on both units. Do not repeat these transactions. Merchant receipt and any refund require separate verification. Guest messaging remained manual. See [QA status](QA_STATUS.md) and [evidence](TEST_PLAN.md).
 
 ## Booking.com and direct payments — 17 December 2026
 
