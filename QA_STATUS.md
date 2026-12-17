@@ -2,6 +2,10 @@
 
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
 
+## Low-value booking preflight — 17 December 2026 (CET)
+
+**SMOOBU-LOW-VALUE — preflight PASS (9/10), checkout BLOCKED (unscored).** Both test units rejected a single night and quoted EUR 200.00 for two people on 10–12 February 2027. PayPal selection preserved the total. The [test plan](TEST_PLAN.md) records the checks and safeguards. Approval review stopped the proposed private voucher before saving. A EUR 2.00 total per stay remains unverified. No reservation, payment, calendar block, guest email or persistent settings change.
+
 ## Booking.com readiness and direct payment methods — 17 December 2026 (CET)
 
 - **SMOOBU-PAYMENT-OPTIONS — PASS (9/10), display only.** Codex verified invoice by bank transfer, PayPal and pay on arrival enabled in Smoobu and offered on both direct forms. Stripe card was disabled. The guest view selected invoice and showed EUR 400.00 for two people, 10–14 February 2027. See [test evidence](TEST_PLAN.md). Payment processing remains unverified.
