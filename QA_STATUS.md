@@ -2,6 +2,12 @@
 
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
 
+## Guest reply assigned to a different reservation — 17 December 2026 (CET)
+
+**SMOOBU-REPLY — receipt PASS (9/10), reservation matching FAIL (4/10), open.** One authorized reply to the current alias reached Smoobu. Gmail and the quoted booking number identified the cancelled stay ending 14 February. Only the cancelled stay ending 12 February contained the reply. Both shared the mailbox, unit and arrival date. No evidence of delivery to a different guest. The cause and behavior for active stays remain unknown.
+
+Until resolved, check the booking reference, dates and intended recipient before answering or changing a reservation. The existing website confirmation rule remains active. The operator requested documentation only. No support ticket was submitted. See [test evidence](TEST_PLAN.md) and [operator steps](ADMIN_GUIDE.md#smoobu-guest-confirmation-and-operator-handover).
+
 ## Automatic guest email enabled — 17 December 2026 (CET)
 
 **SMOOBU-CONFIRMATION-EMAIL — configuration PASS (9/10).** The operator approved immediate booking confirmations for both test units. After reload Smoobu showed **Buchung → Sofort senden**, **Gast**, **Webseite** only, Neuastenberg and Silbach. This supersedes the earlier manual setting. The existing email confirms the stay and total without claiming payment. No new test mail or booking. Delivery for the real units remains open.
