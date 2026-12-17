@@ -6,7 +6,7 @@ This checkpoint tracks the current QA status, scores, blockers, and next steps; 
 
 **SMOOBU-LOW-VALUE — voucher and Silbach invoice booking PASS (9/10).** Operator approval superseded the preflight block. The limited 99% code reduced both direct offers to EUR 2.00. Silbach was booked once on invoice, blocked only its own dates, then cancelled and verified available again. No transfer or generated invoice. The [test plan](TEST_PLAN.md) records the evidence.
 
-**Neuastenberg PayPal — pending (unscored).** The EUR 2.00 checkout reached PayPal sign-in. Verify the individual payee before authorizing payment. No payment or completed reservation was confirmed at this checkpoint. The temporary voucher still requires cleanup at test end. No rate, channel, template or deployment changes.
+**Neuastenberg PayPal — PASS (9/10) for the direct checkout and calendar.** The guest success screen, one host booking and the PayPal receipt agreed on EUR 2.00. Smoobu marked PayPal paid with EUR 0.00 outstanding. Neuastenberg was unavailable for 10–12 February 2027 while Silbach remained bookable. Both tests are cancelled. The temporary voucher was removed and both guest forms again quoted EUR 200.00 without a coupon field. The payment entry remained paid after cancellation. Merchant settlement and refund are unverified. No separate booking email was found with messaging left manual. No public rate, channel, template or deployment changes.
 
 ## Low-value booking preflight — 17 December 2026 (CET)
 
