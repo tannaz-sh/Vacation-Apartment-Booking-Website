@@ -1,5 +1,13 @@
 # Deployment, recovery, and release prerequisites
 
+## Booking.com opening checklist — 17 December 2026
+
+The [direct booking form](TEST_PLAN.md) now offers PayPal alongside invoice and pay on arrival. Verify who collects guest payments and how Finn receives funds separately in the [Booking.com Extranet](https://developers.booking.com/connectivity/docs/payments-api/understanding-the-payments-api). No channel activation or website deployment took place.
+
+1. Keep the intended listing closed during setup. Confirm the real Smoobu unit, Booking.com property ID, room and cancellation policy for each rate plan. Never map test inventory. Reconcile bookings and reproduce manual Booking.com closures in Smoobu before sync. The import skips manual blocks.
+2. Follow the [Smoobu connection guide](https://support.smoobu.com/hc/de/articles/360003170920-Wie-verbinde-ich-Booking-com-mit-Smoobu) with operator authorization. Select Smoobu as connectivity provider per property in the Extranet, add the property IDs in Smoobu and verify each room mapping before import.
+3. Review both calendars and approved prices before the separate initial rate transfer. Check fees, minimum stays, availability and block propagation per unit. Resolve discrepancies before Finn opens sales. Website launch and portal opening are separate decisions.
+
 ## Booking checkpoint — 16 December 2026
 
 **Direct guest form.** The current test listings both preselect invoice by bank transfer and allow pay on arrival. The operator reported Stripe and PayPal disconnected. [SMOOBU-STALE-TOTAL](TEST_PLAN.md) passed for the direct display (8/10) on both units at desktop and phone widths after a [Smoobu CSS change](ADMIN_GUIDE.md#unavailable-dates-in-the-smoobu-guest-form). The rule lives in Smoobu, outside the application. Rolling back a website release will leave it in place. The private hosted page required authentication. Verify both embedded forms before acceptance and repeat after any widget or design change. No booking, payment or deployment occurred in this retest.
