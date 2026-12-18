@@ -36,7 +36,7 @@ try {
     const topic = await payload.create({ collection: 'support-topics', data: { ...topicData, _status: 'published' }, overrideAccess: true });
     const draft = await payload.create({ collection: 'support-topics', data: { ...topicData, title: 'Recovery private draft', _status: 'draft' }, draft: true, overrideAccess: true });
     const apartment = await payload.create({ collection: 'apartments', data: { title: 'Recovery test apartment', slug: 'recovery-test-only', description: 'Synthetic recovery fixture, no real accommodation.', capacity: 2, bedrooms: 1,
-      order: 0, smoobuApartmentId: '12345', gallery: [{ image: image.id, caption: 'Saved gallery caption' }], _status: 'published' }, overrideAccess: true });
+      order: 0, areaSqm: 62.5, smoobuApartmentId: '12345', gallery: [{ image: image.id, caption: 'Saved gallery caption' }], _status: 'published' }, overrideAccess: true });
     const page = await payload.create({ collection: 'pages', data: { slug: 'ueber-uns', title: 'Recovery test page', intro: 'Saved introduction.', _status: 'published' }, overrideAccess: true });
     const files: Record<string, string> = {};
     for (const name of await readdir(mediaDir)) files[name] = hash(await readFile(path.join(mediaDir, name)));
@@ -53,6 +53,7 @@ try {
     const apartment = await payload.findByID({ collection: 'apartments', id: saved.apartmentId, depth: 0, ...guest });
     verify(apartment.gallery?.[0]?.image === saved.imageId, 'Gallery relationship must survive restore.');
     verify(apartment.smoobuApartmentId === '12345', 'Stored provider mapping must survive without calling the provider.');
+    verify(apartment.areaSqm === 62.5, 'The recovered apartment must preserve its fractional floor area.');
     verify((await payload.findVersions({ collection: 'apartments', overrideAccess: true })).totalDocs > 0, 'Editorial versions must survive restore.');
     verify((await payload.findByID({ collection: 'pages', id: saved.pageId, ...guest })).intro === 'Saved introduction.', 'Page text must survive restore.');
     const actualNames = await readdir(mediaDir);
@@ -75,6 +76,8 @@ try {
     const apartmentResponse = await fetch(`${origin}/ferienwohnungen/recovery-test-only`);
     const html = await apartmentResponse.text();
     verify(apartmentResponse.ok && html.includes(imagePath) && html.includes('Saved gallery caption'), 'Restored detail page must render its image and caption.');
+    verify(html.includes('62,5') && html.includes('m²') && html.includes('/buchen?unterkunft=recovery-test-only'),
+      'Restored detail page must render the floor area and keep the booking link scoped to the recovered unit.');
     const loginResponse = await fetch(`${origin}/api/cms/admins/login`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin }, body: JSON.stringify(credentials) });
     verify(loginResponse.ok && loginResponse.headers.getSetCookie().length > 0, 'Restored login HTTP endpoint must issue a valid session.');
   }

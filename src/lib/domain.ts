@@ -5,9 +5,11 @@ export const apartmentSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   title: z.string().min(1), description: z.string(),
   capacity: z.number().int().positive(), bedrooms: z.number().int().nonnegative(),
+  bathrooms: z.number().int().nonnegative().optional(), beds: z.array(z.string()).optional(),
+  areaSqm: z.number().positive().optional(), city: z.string().optional(), propertyType: z.string().optional(),
   amenities: z.array(z.string()), smoobuApartmentId: z.string().nullable(),
   status: z.enum(['draft', 'published']), fixture: z.boolean(),
-  gallery: z.array(z.object({ url: z.string(), alt: z.string(), caption: z.string(), credit: z.string() })).optional(),
+  gallery: z.array(z.object({ url: z.string(), thumbnail: z.string().optional(), alt: z.string(), caption: z.string(), credit: z.string() })).optional(),
   arrival: z.string().optional(), houseRules: z.string().optional(), featured: z.boolean().optional(),
   seo: z.object({ title: z.string().optional(), description: z.string().optional() }).optional(),
 });

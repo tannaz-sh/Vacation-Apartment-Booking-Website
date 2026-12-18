@@ -3,6 +3,7 @@
 import Script from 'next/script';
 import Link from 'next/link';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { consumeBooking } from '@/lib/booking-intent';
 
 declare global {
   interface Window {
@@ -10,12 +11,23 @@ declare global {
   }
 }
 
-export function BookingEmbed({ url }: { url: string }) {
+export function BookingEmbed({ url, slug = null, title }: { url: string; slug?: string | null; title?: string }) {
   const id = `smoobu-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const container = useRef<HTMLDivElement>(null);
   const initialized = useRef(false);
   const [active, setActive] = useState(false);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
+
+  useEffect(() => {
+    const activate = () => setActive(true);
+    window.addEventListener('start-booking', activate);
+    // Let navigation commit before consuming the single-use click, including in StrictMode.
+    const raf = window.requestAnimationFrame(() => { if (consumeBooking(slug)) activate(); });
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('start-booking', activate);
+    };
+  }, [slug]);
 
   const initialize = useCallback(() => {
     if (initialized.current || !window.BookingToolIframe || !container.current) return;
@@ -34,19 +46,19 @@ export function BookingEmbed({ url }: { url: string }) {
       const current = node.querySelector('iframe');
       if (!current || current === frame) return;
       frame = current;
-      frame.title = 'Smoobu – Unterkunft auswählen und buchen';
+      frame.title = title ? 'Smoobu – ' + title + ' buchen' : 'Smoobu – Unterkunft auswählen und buchen';
       frame.addEventListener('load', loaded);
     };
     const observer = new MutationObserver(inspect);
     observer.observe(node, { childList: true, subtree: true });
     inspect();
     return () => { observer.disconnect(); window.clearTimeout(timeout); frame?.removeEventListener('load', loaded); };
-  }, [active]);
+  }, [active, title]);
 
-  return <section className="booking-embed" aria-label="Buchungsformular">
+  return <section id="buchungsformular" className="booking-embed" aria-label="Buchungsformular">
     {!active ? <div className="status-panel"><h2>Ihre Unterkunft direkt hier buchen</h2>
       <p>Das Buchungsformular wird von Smoobu bereitgestellt. Beim Laden wird eine Verbindung zu Smoobu und den für das Formular benötigten Diensten hergestellt.</p>
-      <button onClick={() => setActive(true)}>Buchungsformular laden</button><p><Link href="/datenschutz">Datenschutzhinweise</Link></p>
+      <button type="button" onClick={() => setActive(true)}>Buchen</button><p><Link href="/datenschutz">Datenschutzhinweise</Link></p>
     </div> : <>
       {state === 'loading' && <p role="status">Das Buchungsformular wird geladen …</p>}
       {state === 'failed' && <div role="status" className="status-panel"><h2>Buchungsformular nicht erreichbar</h2>

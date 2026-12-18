@@ -40,16 +40,34 @@ test('booking loads the account embed in place without a provider link-out', asy
   });
   await page.goto('/buchen');
   expect(loaded).toBe(false);
-  await page.getByRole('button', { name: 'Buchungsformular laden' }).click();
+  await page.getByRole('button', { name: 'Buchen', exact: true }).click();
   await expect(page.locator('iframe[title="Smoobu – Unterkunft auswählen und buchen"]')).toBeVisible();
   await expect(page).toHaveURL(/\/buchen$/);
   expect(loaded).toBe(true);
 });
 
+test('one booking link click loads the form without a second activation', async ({ page }) => {
+  let requests = 0;
+  await page.route('https://login.smoobu.com/js/Settings/BookingToolIframe.js', route => {
+    requests++;
+    return route.fulfill({ contentType: 'application/javascript', body: `window.BookingToolIframe = { initialize(options) {
+      const frame = document.createElement('iframe'); frame.src = '/faq';
+      document.querySelector(options.target).appendChild(frame);
+    } };` });
+  });
+  await page.goto('/');
+  expect(requests).toBe(0);
+  await page.locator('.hero').getByRole('link', { name: 'Buchen', exact: true }).click();
+  await expect(page).toHaveURL(/\/buchen$/);
+  await expect(page.locator('.booking-frame-container iframe')).toHaveCount(1);
+  expect(requests).toBe(1);
+  await expect(page.getByRole('button', { name: 'Buchen', exact: true })).toHaveCount(0);
+});
+
 test('booking reports a failed provider script without redirecting or claiming confirmation', async ({ page }) => {
   await page.route('https://login.smoobu.com/js/Settings/BookingToolIframe.js', route => route.abort());
   await page.goto('/buchen');
-  await page.getByRole('button', { name: 'Buchungsformular laden' }).click();
+  await page.getByRole('button', { name: 'Buchen', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Buchungsformular nicht erreichbar' })).toBeVisible();
   await expect(page).toHaveURL(/\/buchen$/);
 });

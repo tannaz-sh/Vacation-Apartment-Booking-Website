@@ -8,7 +8,7 @@
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
-    "test": "node --experimental-strip-types --test tests/domain.test.ts tests/support.test.ts tests/configuration.test.ts tests/email.test.ts",
+    "test": "node --experimental-strip-types --test tests/domain.test.ts tests/support.test.ts tests/configuration.test.ts tests/email.test.ts tests/publication.test.ts tests/smoobu-prices.test.ts tests/property-booking.test.ts",
     "test:e2e": "playwright test",
     "cms:types": "payload generate:types",
     "cms:migrate": "payload migrate",

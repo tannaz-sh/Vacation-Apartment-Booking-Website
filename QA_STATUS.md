@@ -1,6 +1,48 @@
 # QA status — 18 December 2026
 
+## Operator self-service | 18 December 2026
+
+**PASS 9/10 locally.** On desktop, tablet and phone Chromium profiles, a signed-in administrator created a draft with an ID and slug, reopened it, added a studio, published, edited its area, checked the guest page, withdrew and removed the example. There are now twelve CMS browser cases. Both legal routes passed the synthetic draft, publication and withdrawal checks and footer links were present. The duplicate-ID test kept the original mapping intact. Live operator entry, customer training, GitHub CI and hosted verification remain separate.
+
+## Current local acceptance | 18 December 2026
+
+**PASS 9/10 per local track.** After fixing the tablet menu and the guest count on return, the build, type check, lint, 29 unit tests, 66 public browser cases, 12 CMS browser cases, 132 backend checks plus publication integration and 17 recovery assertions passed. See the [December review](REVIEW_2026-12-18.md) for environment adjustments and scope. This supersedes earlier local package and build blockers. Earlier isolated totals overlap with these runs.
+
+**Pending, unscored.** At packaging the review write had returned HTTP 403. No CI or hosted result covers these changes. Render still reported `866b014` with automatic deployment off. Provider calls were simulated. No live Smoobu retest is requested.
+
+## Earlier checkpoints in reverse order
+
+The entries below record evidence at the time of each attempt. Use the summary above for the current candidate.
+
+## Operator settings and private image notes — 18 December 2026
+
+**PASS 8/10 locally.** All 32 isolated checks passed, including four added cases for booking guidance, editorial overrides, optional attribution and administrator-only notes. Isolated Chrome checks passed for the gallery, example prices and scoped booking flow at 320, 390 and 1280 px. No live Smoobu calls or transactions were made. The team excluded further live Smoobu testing from developer acceptance. Earlier live checklists are historical or optional operator references.
+
+**Blocked, unscored.** In a separate attempt to run all unit suites, the same 15 repository tests passed. Four other files stopped at import because Zod or the Payload Nodemailer package was missing. The dependency registry is inaccessible. The full Next build, Payload database integration and full Playwright suite have not run for this revision. GitHub rejected the write with HTTP 403, so CI on this source remains unavailable.
+
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
+
+## Apartment data and direct form entry — local review, 18 December 2026
+
+**PASS 8/10 for isolated checks.** Six new automated tests cover property data and booking scope. Local harnesses also checked admin draft saves, the published listing projection and two simulated booking targets at 320, 390 and 1280 px. They used synthetic data, simulated framework boundaries and a stubbed Smoobu initializer. [Test details](TEST_PLAN.md).
+
+**Blocked and unscored.** The GitHub integration returned HTTP 403 on a write, and the local environment could not reach Git or install the missing dependencies. No remote branch, CI result, Next build, migrated database, hosted form or live account data was verified for this change. Staging and production remain unchanged.
+
+## Apartment photos and prices — 18 December 2026 (CET)
+
+**Isolated checks PASS (8/10).** Five synthetic tests cover rate reads, signing, valid dates, exclusions, guest counts and failures. The gallery and price components passed isolated Chrome checks at 320, 390 and 1280 pixels with simulated data and a substitute JSX runtime. [Scope and outstanding checks](TEST_PLAN.md).
+
+**Real Smoobu, Next.js and hosted checks BLOCKED, unscored.** No server configuration or publication was changed. No provider request, payment, booking, real photo upload or portal change was made. Both real mappings, authorized API setup and fee-inclusive comparison remain open. Local dependency downloads and Git transport are still unavailable.
+
+## Launch preparation — 18 December 2026 (CET)
+
+**Local publication and search checks — PASS (8/10 within this scope).** Four Node tests cover explicit indexing, staging precedence, published paths and inventory filters. Three additional route checks used simulated CMS data and a stand-in for NextResponse. Four component checks used synthetic data and a JSX stand-in. See [test details](TEST_PLAN.md). No browser, real CMS, email, booking or payment was exercised by these checks.
+
+**Build, CI and deployment — BLOCKED, unscored.** The review branch was read at `3206e09`. Package downloads were unavailable locally. The GitHub integration refused writes (403) and Git transport could not connect. Changes remain local. The new PostgreSQL and Next.js integration checks have not run. No release sign-off.
+
+**Render — read-only inventory.** The service was unsuspended with a 1 GB disk and automatic deploys disabled. The live staging deployment still pointed to `866b014`. PostgreSQL 17 was available with external access closed. A database read was denied. No row counts, live health response, mail delivery or backup restoration were verified. No Render settings were changed.
+
+**Content.** Photos received by Amir, upload pending. Apartment descriptions are outstanding. Actual listing details, rights and final copy need approval. The About entry remains a private draft. See [action list](TASKS.md).
 
 ## About page — 18 December 2026 (CET)
 
@@ -8,9 +50,9 @@ This checkpoint tracks the current QA status, scores, blockers, and next steps; 
 
 ## Guest reply assigned to a different reservation — 17 December 2026 (CET)
 
-**SMOOBU-REPLY — receipt PASS (9/10), reservation matching FAIL (4/10), open.** One authorized reply to the current alias reached Smoobu. Gmail and the quoted booking number identified the cancelled stay ending 14 February. Only the cancelled stay ending 12 February contained the reply. Both shared the mailbox, unit and arrival date. No evidence of delivery to a different guest. The cause and behavior for active stays remain unknown.
+**SMOOBU-REPLY — receipt PASS (9/10), reservation matching FAIL (4/10), historical.** One authorized reply to the current alias reached Smoobu. Gmail and the quoted booking number identified the cancelled stay ending 14 February. Only the cancelled stay ending 12 February contained the reply. Both shared the mailbox, unit and arrival date. No evidence of delivery to a different guest. The cause and behavior for active stays remain unknown.
 
-Until resolved, check the booking reference, dates and intended recipient before answering or changing a reservation. The existing website confirmation rule remains active. The operator requested documentation only. No support ticket was submitted. See [test evidence](TEST_PLAN.md) and [operator steps](ADMIN_GUIDE.md#smoobu-guest-confirmation-and-operator-handover).
+**Scope decision, 18 December.** Amir excluded this issue from release work. No retest or ticket is planned. The automatic confirmation rule is unaffected. See [evidence](TEST_PLAN.md) and [ordinary booking checks](ADMIN_GUIDE.md#smoobu-guest-confirmation-and-operator-handover).
 
 ## Automatic guest email enabled — 17 December 2026 (CET)
 

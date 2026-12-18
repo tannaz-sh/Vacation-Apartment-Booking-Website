@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { stagingAccess } from './lib/staging-access';
+import { publicOrigin } from './lib/publication';
 
 export function proxy(request: NextRequest) {
   const status = stagingAccess(request.headers.get('authorization'));
@@ -15,7 +16,14 @@ export function proxy(request: NextRequest) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
     return response;
   }
-  return NextResponse.next();
+  // Runtime flags can change after the build. Keep aliases out of search too.
+  const origin = publicOrigin();
+  const response = NextResponse.next();
+  if (!origin || request.headers.get('host') !== new URL(origin).host ||
+      request.nextUrl.pathname.startsWith('/admin')) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+  return response;
 }
 // Only the anonymous health result is exempt; APIs, uploads and admin are gated.
 export const config = { matcher: ['/((?!api/health$|_next/static|_next/image|favicon.ico).*)'] };

@@ -186,16 +186,28 @@ export interface SupportTopic {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Nur eigene oder lizenzierte Bilder hochladen. Ohne Freigabe sind Bilddateien nicht öffentlich abrufbar.
+ * Laden Sie hier Ihre Fotos hoch. Geben Sie nur Bilder frei, die öffentlich erreichbar sein dürfen. Ordnen Sie die Fotos anschließend unter Ferienwohnungen in der Bildergalerie zu.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
+  /**
+   * Beschreiben Sie kurz, was zu sehen ist, zum Beispiel „Helles Wohnzimmer mit Zugang zum Balkon“.
+   */
   alt: string;
+  /**
+   * Dieser Text wird beim Bild angezeigt. Leer lassen, wenn keine Namensnennung gewünscht oder vorgeschrieben ist.
+   */
   credit?: string | null;
+  /**
+   * Nur für die Verwaltung. Bei eigenen Fotos kurz festhalten, wer sie aufgenommen und wann für die Website freigegeben hat. Eine gemeinsame Freigabe kann für mehrere Bilder gelten.
+   */
   rightsNote: string;
+  /**
+   * Nach der Freigabe kann die Datei auch dann öffentlich erreichbar sein, wenn die Wohnung noch ein Entwurf ist.
+   */
   approved: boolean;
   prefix?: string | null;
   _objectKey?: string | null;
@@ -222,18 +234,44 @@ export interface Media {
   };
 }
 /**
- * Beschreibung und Bilder der Unterkunft. Verfügbarkeit, Preise und Buchungen werden in Smoobu gepflegt.
+ * Legen Sie pro Wohnung einen eigenen Entwurf an. Tragen Sie die Smoobu-Nummer ein, ergänzen Sie Text und Bilder und prüfen Sie alles vor der Veröffentlichung. Preise, Kalender und Buchungsbedingungen pflegen Sie in Smoobu.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "apartments".
  */
 export interface Apartment {
   id: number;
-  title: string;
+  /**
+   * Für „Buchen“ die Nummer dieser Unterkunft aus Smoobu eintragen. Jede Wohnung braucht eine eigene Nummer. Speichern Sie den Entwurf und öffnen Sie ihn erneut, um übernommene Daten zu prüfen.
+   */
+  smoobuApartmentId?: string | null;
+  /**
+   * Ein leerer Name wird im Entwurf nach Möglichkeit aus Smoobu übernommen. Prüfen Sie, ob der Name für Gäste bestimmt ist.
+   */
+  title?: string | null;
+  /**
+   * Nur das letzte Stück der Adresse eintragen, zum Beispiel wohnung-am-wald. Pro Wohnung eine eigene Adresse wählen und später beibehalten, damit gespeicherte Links funktionieren.
+   */
   slug: string;
+  /**
+   * Beschreiben Sie Lage, Wohngefühl und Besonderheiten. Preis und Verfügbarkeit kommen aus Smoobu. Geben Sie hier keine privaten Daten oder Türcodes ein.
+   */
   description: string;
-  capacity: number;
-  bedrooms: number;
+  /**
+   * Bei aktiver Schnittstelle aus Smoobu. Ergänzen Sie die Gästezahl nur, wenn sie nach dem Speichern des Entwurfs fehlt.
+   */
+  capacity?: number | null;
+  /**
+   * Bei aktiver Schnittstelle aus Smoobu. Fehlt der Wert, geben Sie die Anzahl der separaten Schlafzimmer ein. Bei einem Studio ohne separates Schlafzimmer ist das 0.
+   */
+  bedrooms?: number | null;
+  /**
+   * Nur die bestätigte Wohnfläche eintragen. Ohne Angabe bleibt die Fläche ausgeblendet.
+   */
+  areaSqm?: number | null;
+  /**
+   * Bei aktiver Schnittstelle werden verfügbare Merkmale aus Smoobu angezeigt. Ergänzen Sie hier nur fehlende Merkmale.
+   */
   amenities?:
     | {
         label: string;
@@ -241,7 +279,7 @@ export interface Apartment {
       }[]
     | null;
   /**
-   * Die Reihenfolge hier bestimmt die Anzeige; das erste freigegebene Bild ist das Titelbild.
+   * Fügen Sie pro Foto eine Zeile hinzu und wählen Sie ein Bild aus der Mediathek. Das erste freigegebene Bild ist das Titelbild. Ab zwei freigegebenen Bildern können Gäste blättern.
    */
   gallery?:
     | {
@@ -250,9 +288,11 @@ export interface Apartment {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Dieser Text ist öffentlich. Zugangscodes und persönliche Anreisehinweise gehören nur in die direkte Gästenachricht.
+   */
   arrival?: string | null;
   houseRules?: string | null;
-  smoobuApartmentId?: string | null;
   featured?: boolean | null;
   order: number;
   seo?: {
@@ -462,11 +502,13 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "apartments_select".
  */
 export interface ApartmentsSelect<T extends boolean = true> {
+  smoobuApartmentId?: T;
   title?: T;
   slug?: T;
   description?: T;
   capacity?: T;
   bedrooms?: T;
+  areaSqm?: T;
   amenities?:
     | T
     | {
@@ -482,7 +524,6 @@ export interface ApartmentsSelect<T extends boolean = true> {
       };
   arrival?: T;
   houseRules?: T;
-  smoobuApartmentId?: T;
   featured?: T;
   order?: T;
   seo?:

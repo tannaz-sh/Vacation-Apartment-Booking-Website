@@ -1,5 +1,52 @@
 # Test plan and evidence
 
+## Latest run | 18 December 2026
+
+The [December review](REVIEW_2026-12-18.md) supersedes earlier partial runs below. Full local checks passed after the two navigation fixes. The workflow below is for a fresh environment. The local run reused installed dependencies and a temporary PostgreSQL launcher as documented in the review.
+
+1. With the pinned Node and pnpm versions run `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build`. Expect 29 unit passes across seven files.
+2. Use only a disposable loopback PostgreSQL 17 test database as `TEST_DATABASE_URL`. Run `pnpm test:cms`. Check all five migrations, 16 bootstrap, 47 content/mail, 32 media and 37 CMS checks plus publication and withdrawal. No external email.
+3. With Chromium installed run `pnpm test:e2e` then `pnpm test:cms:ui`. Expect 66 and 12 cases respectively. Repeat the operator draft, studio, edit, publish, withdraw and delete flow. The publication integration also checks both legal paths and a conflicting Smoobu number. Use the isolated runner for two generated listings and stubbed booking. Test both actions, photos, party size after return, tablet menu, copied URL, footer and authenticated support changes.
+4. Run `pnpm test:recovery` separately. Require all 17 assertions and rejection of the missing-media control. Keep the Render restore rehearsal separate.
+5. Link the Quality result for the resulting remote SHA when available. Any real inventory or payment procedure in earlier records is outside developer acceptance.
+
+## Historical evidence
+
+## Developer acceptance scope — 18 December 2026
+
+Use synthetic inventory, generated media and simulated Smoobu responses. Exclude live data checks, test bookings, charges, replies and changes to operator terms. This supersedes any live provider steps below for this development pass.
+
+- **PASS 8/10 locally.** The local harnesses confirmed the terms page guides visitors to the form without a draft warning, preserves approved text and leaves other legal pages unchanged. The private image note remains restricted to administrators. Optional attribution and unapproved images were checked separately. Totals were 15 repository tests plus 17 isolated route, component, data and hook checks. Gallery and booking harnesses also passed at three widths.
+- **Pending, unscored.** Run the full Quality workflow and browser suites with installed dependencies. The added Playwright check covers navigation without provider requests. The isolated Payload integration covers the draft and published terms paths and media metadata without public credit.
+
+## Property data and selected booking — 18 December 2026
+
+1. **PASS 8/10 locally.** Run `node --test tests/property-booking.test.ts tests/smoobu-prices.test.ts tests/publication.test.ts` with the project Node version. Six property and booking tests, five price tests and four publication tests passed. Additional local harnesses simulated three server route checks, five component checks, three admin hook checks and two listing projection checks. They covered two unit IDs, invalid/duplicate mappings, drafts, studio bedrooms, saved facts on outage and preservation of approved content.
+2. **PASS 8/10 in an isolated browser.** A local Chrome harness with simulated navigation, hooks and provider tested the header and bottom links for both units at 320, 390 and 1280 px. It observed one activation, only the matching ID, no horizontal overflow and no automatic provider load on a copied URL. Historical button labels below refer to earlier deployments.
+3. **Pending, unscored.** Run the Quality workflow, browser suites and PostgreSQL migration on an isolated database. Check draft save, publication, version restore, duplicate IDs and a changed assignment. Verify capacity and amenities also update search filters. Check an omitted floor area and an approved decimal value. Ensure no private fields, keys, street or internal names reach the guest.
+4. **Pending, unscored.** With approved IDs and server credentials, compare cards, details, galleries and quotes to the corresponding Smoobu entries. Use both detail buttons, header, mobile menu and footer. Require one click to a single matching embedded form. Check Back, switching apartments, copied links, missing IDs, provider outage, changing dates, general search and deliberate reset on desktop and mobile. Stop before submitting. Record any second unit selector as a failure.
+
+## Gallery and price examples — 18 December 2026
+
+1. **PASS 8/10 locally.** Run `node --test tests/smoobu-prices.test.ts`. Five tests passed with synthetic responses including signed request shapes, a daylight-saving transition, differing rates, provider total, unavailable nights, fallback behavior, failed arrivals, isolation and expiry. No provider was contacted.
+2. **PASS 8/10 isolated UI.** A local Chrome harness loaded the transpiled gallery and price components with simulated JSX, hooks, images and quotes. At 320, 390 and 1280 CSS pixels it checked zero, one and ten photos, wraparound, keys, swipe events, thumbnails, captions, credits, playback controls, different nightly rates, no-price fallback and horizontal overflow. A timed advance passed at 390 pixels. The harness is separate from the repository. This does not establish React hydration or native phone behavior.
+3. **Pending.** Run the full Quality workflow. The CMS integration checks include private image exclusion, single and multi-photo displays, withdrawal, guest count links and a disabled price service. Check the same flows on actual devices with approved photos. Compare both units with the live provider on protected staging as described in [Deployment](DEPLOYMENT.md).
+
+## Release controls, search and booking links — 18 December 2026
+
+| Scope | Result | Evidence |
+| --- | --- | --- |
+| Local rules | PASS 8/10 | `node --test tests/publication.test.ts` on Node 24.22.3 passed four tests. Invalid or missing settings, private preview, fixtures, draft and duplicate paths, German amenity order and capacity above six were covered. |
+| Isolated route logic | PASS 8/10 | Three local harness checks used synthetic CMS data and simulated NextResponse. Verified the preview challenge, stripped authorization, private headers, empty preview sitemap without CMS reads, host and admin exclusions, publish and withdrawal. |
+| Isolated component logic | PASS 8/10 | Four local harness checks exercised the TSX functions with a simulated JSX runtime. Verified search with and without a home entry, matching and empty lists, two distinct group URLs, the reset notice, invalid or ambiguous slugs, fixture rejection and ignored extra group parameters. No network calls. |
+| Full project | BLOCKED, unscored | Dependency downloads unavailable. Existing configuration and support tests stopped before their assertions because `zod` was missing. Typecheck, lint, complete unit suite, build and new integration coverage require an installed toolchain. The review write failed before CI could run. |
+
+Only the four rules tests and the integration suite are part of the repository. The seven supplementary checks ran in local diagnostic harnesses. The latter do not verify rendering, accessibility, Payload or provider behavior.
+
+1. Run the Quality workflow on the approved review branch. After the build, `pnpm test:cms` calls `tests/publication.integration.ts` against the existing guarded loopback `support_review_test` database. Never point it at Render.
+2. The integration suite starts local production-mode servers for private preview and public configuration. It checks access to the page, admin, API and crawler routes, the preview notice, canonical metadata, noindex fallbacks, homepage search, two test apartments and removal from the sitemap. It must leave the synthetic records deleted.
+3. After separate deployment approval verify the private environment first. After content approval follow each guest-facing detail link on desktop and phone, confirm the opening unit and reset behavior inside the provider, and stop before guest data unless a live procedure is authorized.
+
 ## About page — 18 December 2026 (CET)
 
 **CMS About draft — operator confirmed.** The operator entered the supplied German text under **Seitentexte → Über uns**, reopened the entry and confirmed that the text was saved as **Entwurf**. The project code selects the published page for `/ueber-uns` and displays fallback content when there is no published version.
@@ -15,7 +62,7 @@
 3. After reload, Smoobu showed the reply at 19:14 in B. The quote contained A's booking reference. In the two distinct reservation detail views, A had zero copies of the test reply and B had one. The expected result was one in A and zero in B. Both reservations remained cancelled.
 4. The list filter was restored. No new reservation, payment, resend, alias change or automation change. The old alias, unrelated guests and active reservations were outside scope. The cause is unknown. This observation concerns Smoobu's handling of an email reply.
 
-**Retest with approval.** Check the provider's guidance first. Use a unique address for a baseline, then separately check two reservations sharing the same mailbox. Compare each original reference with the actual conversation and both booking details. Check receipt and assignment separately. Do not copy guest details, personal links or booking IDs into the repository.
+**Out of scope since 18 December.** Keep this observation for history. No investigation, ticket or follow-up email is planned.
 
 ## Automatic website confirmation — 17 December 2026 (CET)
 

@@ -58,6 +58,7 @@ export async function checkMediaHTTP(payload: Payload, origin: string, cookie: s
     verify(!publicImage.sizes?.card?.filename, 'An undersized image must not create an enlarged card thumbnail.');
     const publicPath = `/api/cms/media/file/${encodeURIComponent(publicImage.filename)}`;
     const publicMeta = await (await fetch(`${origin}/api/cms/media/${publicImage.id}`)).json();
+    verify(publicMeta.alt === publicData.alt && !publicMeta.credit, 'The optional public credit may stay empty on approved images.');
     verify(!('rightsNote' in publicMeta), 'Internal rights note must not be exposed.');
     const publicFile = await fetch(`${origin}${publicPath}`);
     verify(publicFile.ok && publicFile.headers.get('cache-control')?.includes('no-store'), 'Approved fixture must be retrievable without stale public caching.');
@@ -77,6 +78,23 @@ export async function checkMediaHTTP(payload: Payload, origin: string, cookie: s
     const html = await page.text();
     verify(page.ok && html.includes(publicData.alt) && html.includes(publicPath) && html.includes('Original test caption'), 'Public apartment must render the approved image and caption.');
     verify(!html.includes(privateData.alt) && !html.includes(imagePath), 'Unapproved supplied image must stay out of the public page.');
+    verify(!html.includes('Nächstes Foto'), 'One approved image must have no carousel controls.');
+    const extra = await request('media', { method: 'POST', body: form({ ...publicData, alt: 'Second test photo' },
+      { bytes: fixture, name: `second-${marker}.png`, type: 'image/png' }) });
+    verify(extra.status === 201, 'A second generated image must upload.');
+    const second = (await extra.json()).doc;
+    ids.push(second.id);
+    const two = await request(`apartments/${apartmentId}`, { method: 'PATCH',
+      body: form({ gallery: [...data.gallery, { image: second.id }], _status: 'published' }) });
+    verify(two.ok, 'Two approved images and the unapproved file can be assigned together.');
+    const gallery = await (await fetch(`${origin}/ferienwohnungen/${data.slug}`)).text();
+    const cards = await (await fetch(`${origin}/ferienwohnungen`)).text();
+    for (const rendered of [gallery, cards]) {
+      verify(rendered.includes('Nächstes Foto') && rendered.includes('Vorheriges Foto') &&
+        !rendered.includes(imagePath) && !rendered.includes(privateData.alt), 'Only authorized slides reach the client.');
+    }
+    verify(gallery.includes('Diashow') && gallery.includes('Second test photo') &&
+      gallery.includes(second.sizes.card.filename), 'Detail page must expose playback and approved thumbnail metadata.');
     const changed = await request(`apartments/${apartmentId}`, { method: 'PATCH', body: form({ gallery: [{ image: publicImage.id, caption: 'Updated test caption' }], _status: 'published' }) });
     verify(changed.ok && (await (await fetch(`${origin}/ferienwohnungen/${data.slug}`)).text()).includes('Updated test caption'), 'Edited caption must persist and render without rebuilding.');
     verify((await request(`media/${publicImage.id}`, { method: 'DELETE' })).status === 400, 'Referenced images must not be deleted.');

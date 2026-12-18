@@ -6,6 +6,7 @@ import { getPayload } from 'payload';
 import { checkContent } from './content.integration.ts';
 import { checkMediaHTTP } from './media-http.integration.ts';
 import { checkBootstrap } from './bootstrap.integration.ts';
+import { checkPublication } from './publication.integration.ts';
 
 // Explicit isolated database only. Never run this against a customer database.
 const raw = process.env.TEST_DATABASE_URL;
@@ -15,6 +16,9 @@ if (!['127.0.0.1', 'localhost'].includes(db.hostname) || db.pathname !== '/suppo
   throw new Error('Tests require the isolated local support_review_test database.');
 }
 process.env.DATABASE_URL = raw;
+process.env.SMOOBU_PROPERTY_DETAILS = 'false';
+process.env.SMOOBU_PRICE_PREVIEWS = 'false';
+process.env.SMOOBU_SINGLE_EMBEDS = '';
 process.env.PAYLOAD_SECRET ??= randomBytes(48).toString('hex');
 const { default: config } = await import('../src/payload.config.ts');
 const payload = await getPayload({ config });
@@ -62,7 +66,7 @@ try {
   // Exercise the built HTTP boundary too, including cookie authentication and CSRF origin.
   const origin = 'http://127.0.0.1:5143';
   server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', '5143'], {
-    env: { ...process.env, SITE_URL: origin }, stdio: 'ignore',
+    env: { ...process.env, SITE_URL: origin, SMOOBU_PRICE_PREVIEWS: 'false' }, stdio: 'ignore',
   });
   let ready = false;
   for (let attempt = 0; attempt < 100; attempt++) {
@@ -116,6 +120,7 @@ try {
   verify((await payload.find({ collection: 'support-topics', where: { id: { equals: topic.id } }, overrideAccess: false, user: null })).docs.length === 0);
   await checkContent(payload, auth, origin);
   await checkMediaHTTP(payload, origin, cookie);
+  await checkPublication(payload);
   console.log(`CMS integration: ${assertions} checks passed (real PostgreSQL, Payload auth, draft/read/write/delete restrictions).`);
 } finally {
   if (server && server.exitCode === null) {

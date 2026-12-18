@@ -13,9 +13,21 @@ export function smoobuEmbedUrl(raw: string | undefined): string | null {
 // Official group-filter integration, using one CMS-owned property ID.
 // https://support.smoobu.com/hc/en-us/articles/360015377680
 // Keep raw embed configuration strict; never forward visitor query parameters.
-export function smoobuApartmentEmbedUrl(raw: string | undefined, apartmentId: string | null): string | null {
+export function smoobuApartmentEmbedUrl(raw: string | undefined, apartmentId: string | null, singleEmbeds?: string): string | null {
   const base = smoobuEmbedUrl(raw);
   if (!base || !apartmentId || !/^[1-9]\d{0,19}$/.test(apartmentId)) return null;
+  // Optional URLs copied from Smoobu's per-property embed code. Accept only the
+  // configured account and matching numeric ID. Never ingest script markup.
+  if (singleEmbeds?.trim()) {
+    try {
+      const entries = JSON.parse(singleEmbeds);
+      if (!entries || typeof entries !== 'object' || Array.isArray(entries)) return null;
+      const value = entries[apartmentId];
+      return value === base + '/' + apartmentId || value === base + '?apartmentId=' + apartmentId ? value : null;
+    } catch { return null; }
+  }
+  // The existing one-member group was tested with both properties. Never
+  // fall back to the full inventory when the mapping is missing or invalid.
   const url = new URL(base);
   url.searchParams.set('apartmentGroups[]', apartmentId);
   return url.href;

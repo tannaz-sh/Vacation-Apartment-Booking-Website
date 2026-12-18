@@ -4,7 +4,7 @@ test('German navigation, empty inventory and safe booking state',async({page})=>
  await page.getByRole('link',{name:'Ferienwohnungen entdecken'}).click();
  await expect(page.getByRole('heading',{level:1})).toHaveText('Ferienwohnungen in Winterberg');
  await expect(page.getByRole('status')).toContainText('vorbereitet');
- await page.goto('/buchen'); await expect(page.getByRole('button',{name:'Buchungsformular laden'})).toBeVisible();
+ await page.goto('/buchen'); await expect(page.getByRole('button',{name:'Buchen',exact:true})).toBeVisible();
  await expect(page.getByRole('link',{name:'Smoobu-Buchungsportal öffnen'})).toHaveCount(0);
  await expect(page.locator('body')).not.toContainText(/Kaufen|Verkaufen|Kaufpreis/);
 });
@@ -55,6 +55,18 @@ test('home capacity search and mobile navigation work',async({page})=>{
   await page.getByRole('navigation',{name:'Mobile Navigation'}).getByRole('link',{name:'Über uns',exact:true}).click();
   await expect(page.getByRole('heading',{level:1})).toContainText('Persönlich. Regional.');
  }
+});
+test('unpublished booking terms point to the booking form without loading the provider',async({page})=>{
+ let providerRequests=0;
+ await page.route(/^https:\/\/([a-z0-9-]+\.)*smoobu\.com\//,route=>{providerRequests++;return route.abort()});
+ await page.goto('/buchungsbedingungen');
+ const content=page.getByRole('main');
+ await expect(content).toContainText('Buchungsformular von Smoobu');
+ await expect(content).not.toContainText('Entwurf');
+ await expect(content.locator('iframe')).toHaveCount(0);
+ await content.getByRole('link',{name:'Ferienwohnungen ansehen'}).click();
+ await expect(page).toHaveURL(/\/ferienwohnungen$/);
+ expect(providerRequests).toBe(0);
 });
 test('all public routes omit sales messaging and unconfirmed prices',async({request})=>{
  for(const path of ['/','/ferienwohnungen','/ueber-uns','/kontakt','/faq','/buchen','/impressum','/datenschutz','/buchungsbedingungen']){

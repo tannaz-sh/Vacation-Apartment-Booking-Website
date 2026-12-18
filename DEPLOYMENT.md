@@ -1,5 +1,49 @@
 # Deployment, recovery, and release prerequisites
 
+## Content responsibility | 18 December 2026
+
+Finn manages both real properties, images, descriptions and operator choices directly. The developer prepares the integration, demonstrates it and installs the approved imprint and privacy policy. Requests for the operator to provide inventory for data entry below are superseded. Do not populate real listings, share credentials or make test transactions during the developer handover.
+
+## Candidate status | 18 December 2026
+
+The [December review](REVIEW_2026-12-18.md) records local verification. The local database migration and recovery exercise passed. Render still reported the earlier protected build, with automatic deployment off. The remaining steps describe a future authorized rollout. Do not infer a hosted migration, a recoverable Render backup or public approval from the local results.
+
+## Division of work — 18 December 2026
+
+Developer acceptance uses isolated data and provider doubles. Live Smoobu checks below are outside the current developer scope. Finn is responsible for configuring actual offers, payments, booking and cancellation terms in Smoobu. Keep live feature activation and deployment separate from synthetic test results. The website can guide guests to the provider terms without a second copy.
+
+## Property data and booking links — local review, 18 December 2026
+
+1. After review and CI, back up staging and run the project's `pnpm cms:migrate` process against the intended staging database before serving the new code. Migration `20261218_110000_apartment_area` adds nullable numeric columns to apartments and versions. Check an existing entry and a new draft through publish and restore. Keep the columns on code rollback. The down migration removes saved floor areas.
+2. Configure the three server-only credentials below. On protected staging set `SMOOBU_PROPERTY_DETAILS=true`. The signed reads use `GET /api/apartments/{id}` for facts and `GET /api/apartments` only for an empty admin draft title. Check IDs and guest-facing labels. Verify both units with [the operator](ADMIN_GUIDE.md). Do not publish street, coordinates, private notes or account labels. The flag is independent of `SMOOBU_PRICE_PREVIEWS`. Facts and misses may be cached per process for three minutes. Turn off the affected flag and restart on discrepancies.
+3. Obtain each [single-unit embed](https://support.smoobu.com/hc/de/articles/360010836700) directly from Smoobu. Optionally set `SMOOBU_SINGLE_EMBEDS` to a JSON object mapping both numeric ID strings to the exact initializer URLs. Only the configured account URL followed by `/<id>` or `?apartmentId=<id>` for the matching ID is accepted. Do not construct URLs, paste scripts or assume a standalone booking link works here. If supplied, an absent or invalid entry disables that apartment's form. With no override, the site uses the existing [group filter](https://support.smoobu.com/hc/de/articles/360015377680) with just the selected ID.
+4. Verify the actual embedded form on both real pages. Require one click, one form and no second apartment selection. Reject any configuration that offers both units on initial entry or needs a second choice. Check reset behavior, copied links and the general route independently. Refresh the German handover instructions and screenshots after hosted acceptance.
+
+## Optional nightly examples — disabled until verified
+
+1. Keep the existing booking iframe. Its URL is public and does not provide API access. With operator authorization, set the Smoobu customer ID and the [HMAC credentials](https://docs.smoobu.com/) as server-only variables `SMOOBU_CUSTOMER_ID`, `SMOOBU_API_KEY` and `SMOOBU_API_SECRET`. Keep credentials out of the CMS, public variables, client code, logs, tickets and Git.
+2. Verify both real apartment IDs. The historical QA IDs, draft records and fixtures are excluded. Enable `SMOOBU_PRICE_PREVIEWS=true` first on protected staging only. Confirm EUR, the units and the date-specific base rates against the Smoobu calendar. Compare the stay total to the actual website form for the exact dates and same guest count, including cleaning and guest charges. Verify differing nightly rates, minimum stays, closed periods and both listings. Stop before checkout. Keep the feature off outside private staging until the numbers and display are approved.
+3. The server reads a 90-day window starting tomorrow in Berlin. It tries up to three candidate stays per unit at the applicable minimum length. Only the provider's positive EUR quote and original nightly rates are shown. There is no computed average or guaranteed lowest price. The window and the guest count (default one) are examples. A visit to the booking page selects only the unit. No booking or payment API is called.
+4. On missing configuration, missing or rejected prices, timeout, or unsupported currency the guest is directed to the booking form. A process caches examples or misses for up to three minutes. After a rate change, wait for expiry and compare again. Disable previews and restart with the approved configuration on discrepancy. No price migration or changes to Smoobu are needed.
+
+## Release controls — prepared locally on 18 December 2026
+
+The proposed release uses the canonical origin `https://designapartments-winterberg.de`. Confirm that choice and the alternate domain redirect before launch. The preview notice stays visible and indexing remains disabled unless all five runtime values match exactly.
+
+| Setting | Required for an approved public release |
+| --- | --- |
+| `NODE_ENV` | `production` |
+| `STAGING_MODE` | `false` |
+| `DEVELOPMENT_FIXTURES` | `false` |
+| `SITE_INDEXABLE` | `true` |
+| `SITE_URL` | `https://designapartments-winterberg.de` without a trailing slash |
+
+1. Keep the existing protected service on `STAGING_MODE=true`, `SITE_INDEXABLE=false` and fixtures disabled. Verify the Basic Auth challenge without a session. With authorized access, verify the notice, `noindex`, a root disallow and an empty sitemap. Crawler instructions do not protect private data.
+2. Confirm CI, accepted content, private recovery arrangements, HTTPS, canonical host and cutover authorization before changing access. Verify that only published CMS pages, FAQ with published topics, the nonempty listing index and real published apartment paths appear in the sitemap. Never publish test records. Booking and legal pages keep noindex. Check admin, API, alias host and fallback page exclusions independently.
+3. After an approved change, check the headers, a published page, metadata, both booking entry points and `GET /api/health`. If release checks fail, restore the previous protected configuration and verify the challenge again. Restore the last accepted build if needed. Recheck Smoobu independently. Do not rely on `SITE_INDEXABLE=false` to restore access restrictions.
+
+The read-only Render check still showed `866b014` on staging and automatic deployment disabled. No environment values were changed.
+
 ## Booking.com opening checklist — 17 December 2026
 
 The [direct booking form](TEST_PLAN.md) now offers PayPal alongside invoice and pay on arrival. Verify who collects guest payments and how Finn receives funds separately in the [Booking.com Extranet](https://developers.booking.com/connectivity/docs/payments-api/understanding-the-payments-api). No channel activation or website deployment took place.
@@ -10,7 +54,7 @@ The [direct booking form](TEST_PLAN.md) now offers PayPal alongside invoice and 
 
 ## Guest reply check — 17 December 2026
 
-The branded Smoobu alias received the approved reply. Reservation matching failed for two cancelled test stays sharing an email address, unit and arrival date. Keep the [manual cross-check](ADMIN_GUIDE.md#smoobu-guest-confirmation-and-operator-handover) in place pending investigation. Verify active booking behavior separately with approval. No website deployment or change to the mail settings.
+The 17 December observation is recorded in [QA status](QA_STATUS.md). Amir excluded reply assignment from the release checklist on 18 December. No configuration change or follow-up test.
 
 ## Website confirmation setting — 17 December 2026
 
@@ -68,7 +112,7 @@ Production launch remains blocked until **every** item below is completed and ve
    - Provision the operator/client's real production administrator account, remove `BOOTSTRAP_ADMIN_*` variables afterwards, and remove temporary QA/review staging accounts (plus unapproved test Media ID `17` when no longer needed) before public launch.
 3. **Customer Content, Licensed Photography & Legal Texts (Content Gate):**
    - Obtain and enter final operator-approved rental copy for **Design Apartments Winterberg** across all pages (`home`, `ueber-uns`, `kontakt`, curated `support-topics`/`/faq`), verified free of any property-sales wording and placeholder notices.
-   - Obtain and publish operator-approved German legal texts: `Impressum` (§ 5 DDG), `Datenschutzerklärung` (GDPR, covering Render, Smoobu GmbH AVV, mail provider), and `Buchungsbedingungen` / AGB (including § 312g Abs. 2 Nr. 9 BGB no-withdrawal notice and PAngV total-price compliance).
+   - Publish operator-approved `Impressum` and `Datenschutzerklärung`. Finn maintains the commercial terms in Smoobu. Leave the optional website page unpublished unless the operator supplies approved additional content.
    - Upload licensed/owned landscape photography (`3:2` / `4:3`, ideally `2400x1600` sRGB JPEG `< 10 MiB`) for both real apartments (7–10 images each) with German alt texts, rights documentation, and explicit publication approval. *(Technical `MULTI-IMG` bulk upload/ordering/revocation and physical iPhone Safari listing/mapping `DEVICE-SAFARI-LISTINGS`/`SAFARI-MAP` passed with synthetic fixtures on 6 & 13 December 2026; real licensed photography remains open).*
    - Configure approved per-route SEO titles/descriptions and verify `sitemap.xml` exposes only published records.
 4. **Smoobu Production Configuration, Transactions & Confirmation/QR (`SMOOBU-TX-CONFIRM`):**
@@ -77,7 +121,7 @@ Production launch remains blocked until **every** item below is completed and ve
    - Confirm accepted payment methods and the default with the operator. Invoice by transfer and pay on arrival do not process money at checkout. For any requested online method, agree on the live test and refund procedure in advance. Smoobu has no simulated card checkout. Cancellation does not issue a refund. Verify provider handoff and failure handling separately from guest email delivery and guide access. See the [payment test plan](TEST_PLAN.md).
 5. **Cross-Device QA, Domain/TLS Cutover & Final Client Acceptance:**
    - Perform final visual, responsive, and accessibility audit against customer design expectations across desktop, tablet, and physical mobile devices (including iOS Safari and Android Chrome).
-   - Remove staging Basic Auth (`STAGING_MODE=false`), connect custom production domain + verified HTTPS/TLS, set exact production `SITE_URL`, enable `SITE_INDEXABLE=true` and update `robots.ts` indexing rules only upon final launch approval, verify monitoring/health alerts, complete formal client sign-off, and start the agreed 30-calendar-day post-launch support window.
+   - Remove staging Basic Auth (`STAGING_MODE=false`), connect custom production domain + verified HTTPS/TLS, set exact production `SITE_URL`, enable `SITE_INDEXABLE=true` only upon final launch approval and verify the runtime indexing rules, verify monitoring/health alerts, complete formal client sign-off, and start the agreed 30-calendar-day post-launch support window.
 
 ## Local/staging operational baseline
 

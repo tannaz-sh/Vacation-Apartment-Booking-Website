@@ -1,5 +1,45 @@
 # Administrator guide
 
+## Operator walkthrough | 18 December 2026
+
+Finn uses his own administrator login. Amir demonstrates the first exercise. Finn repeats it independently for the second apartment. Keep public inventory out of training exercises.
+
+1. In Smoobu, locate or create the unit under **Kernfunktionen → Unterkünfte**. Use **Preisgestaltung** for nightly rates and minimum stays. Go to **Kernfunktionen → Buchungssystem → In Webseite integrieren**. Select one unit. Copy only the digits after `apartmentIframe` from the first line. `apartmentIframeAll` means all units. [Smoobu guidance](https://support.smoobu.com/hc/de/articles/360010836700).
+2. In `/admin` open **Ferienwohnungen**. Use the plus for a new entry. Enter the unit number and a distinct lowercase slug. Save a draft and reopen. Check imported values if available. Add the description, area and extras. Keep rates, availability and payment information in Smoobu.
+3. Under **Bilder** upload the photos, enter alt text and a private note, and release approved files only. Return to the draft to assign one row per photo. The first approved photo is the cover.
+4. Save and reopen the draft. Demonstrate **Änderungen veröffentlichen** in isolation, check the guest page and use the three-dot menu to withdraw it. Calendar closures belong in Smoobu. Never submit a real booking during training.
+5. Amir takes only the approved **Impressum** and **Datenschutzerklärung**. In **Seitentexte**, edit or create **Impressum** and **Datenschutz** once each. Keep drafts private until approved. Verify both footer routes and the contact page after publication. Finn maintains later edits.
+
+## Returning from a booking page
+
+On the website, **Zurück zur Wohnung** preserves the search party size for the selected listing. Only the unit selection is sent to the embedded form. Guests choose their actual dates and party size in Smoobu. Opening a copied booking link requires a fresh **Buchen** click.
+
+## Operator settings and photo approvals — 18 December 2026
+
+Finn manages payment methods, payment deadlines, booking terms and cancellations in Smoobu. The developer maintains the integration. A second copy of the terms is optional. With no published CMS entry, **Buchungsbedingungen** shows the path to the offer in Smoobu. Opening this help page makes no booking and loads no external form. A published entry takes precedence. If an old copy exists, Finn should check its accuracy before release.
+
+Finn took the apartment photos. Record the covered files, date of approval and requested attribution once for the set. In **Bilder**, the internal note on each image may reference the same approval. Keep the optional public credit empty if no attribution is requested or required. Give each image a descriptive alternative text. Release only approved images. Do not copy private messages into captions.
+
+## Real listing intake — local review, 18 December 2026
+
+Use these steps after the [staging setup](DEPLOYMENT.md). No real listings have been published by this change. Finn uploads his own images and maintains both listings. No listing questionnaire or photo submission to the developer is needed.
+
+| Owner | Where to edit | Enter once per apartment |
+| --- | --- | --- |
+| Finn | Smoobu → Unterkünfte | Confirm the real unit ID, name, location, type, guest limit, bedrooms, bathrooms, beds and amenities. Check the calendar and portal assignments for the same unit. |
+| Finn | Smoobu → Preisgestaltung and Buchungssystem | Maintain rates by date, minimum stays, closed periods, extra guests, cleaning, deposits, currency, booking rules, payment methods and terms. Check the unit is enabled and appears correctly in Smoobu's own form. |
+| Finn | Payload → Ferienwohnungen | Connect the ID to a stable page address. Add the approved description, confirmed floor area, arrival information, house rules and only amenities missing from Smoobu. Review the guest-facing name. |
+| Finn | Payload → Bilder | Upload approved pictures with German alt text, rights notes, captions and any required credit. Order the gallery per apartment. |
+
+1. Open **Ferienwohnungen**. Enter the numeric **Smoobu-Unterkunftsnummer** and the **Adresse der Unterseite**. Add the approved description when available. Save as a draft and reopen. When connected, the site imports the guest limit and bedroom count if supplied. A blank draft name can be filled from the account list. Review it for internal labels. Existing titles are preserved. A missing guest limit, bedroom count or title blocks publication.
+2. With the API enabled the website refreshes supported facts automatically. Existing capacity and bedroom values remain available during an outage. Verify the saved values after a change. Other absent provider fields stay hidden. The documented [apartment response](https://docs.smoobu.com/) has no floor area, gallery or marketing description field. Leave **Wohnfläche in m²** blank until confirmed. The website does not export its copy or images to Smoobu.
+3. In **Bilder**, use **Mehrere Dateien hochladen**. Review rights before checking the release box. A released file can be accessible even when the listing is a draft. In **Bildergalerie**, put the cover first. Two or more approved photos enable arrows and touch navigation on both views. The detail page also provides thumbnails, keyboard navigation and optional playback.
+4. After approval, open each published page as a guest. Check the cover, credits, filters, room counts and booking form against the matching unit. When reassigning an ID, check the entire draft again, including saved values, photos and text.
+
+Use a distinct Smoobu number per published listing. A duplicate number is rejected on publication. Compare the unit numbers in the admin list. Drafts can be prepared before the mappings are final.
+
+Enter prices only in Smoobu. Each example uses a stated date range and guest count. Expand varying rates for each night. A base rate can differ from the total due to fees. The guest chooses dates and party size in Smoobu. See [pricing](https://support.smoobu.com/hc/de/articles/360003157139) and [booking engine setup](https://support.smoobu.com/hc/de/articles/360003157159).
+
 ## Current administration
 
 Payload administration for **Design Apartments Winterberg** at `/admin` (displaying localized view titles with suffix `| Design Apartments Winterberg – Verwaltung` and `noindex, nofollow`) includes support topics, administrator
@@ -91,13 +131,9 @@ This is a curated FAQ helper, not generative AI and not a live chat inbox.
 
 ## Smoobu and per-apartment booking mapping
 
-The provided Booking Engine endpoint for account `1947006`
-(`https://login.smoobu.com/de/booking-tool/iframe/1947006`) is integrated using
-Smoobu's official `BookingToolIframe.js` initializer. No Smoobu network request
-occurs until the guest clicks **Buchungsformular laden**; normal form display and
-unit selection remain embedded within `/buchen`. The `/de/booking-tool/iframe/...`
-endpoint returns widget initialization data and must not be used directly as a
-raw iframe `src`.
+In the review version, **Buchen** on a detail page opens the selected apartment on `/buchen?unterkunft=<slug>`. Use the button near the price, the bottom button or the navigation. A normal click in the same tab activates Smoobu's `BookingToolIframe.js` once. Opening a copied link, opening a new tab or refreshing requires a fresh click on **Buchen**. Server-side reads for facts and prices are independent of this guest action. A click opens the form without creating a reservation.
+
+Use **Buchen** on the homepage for the full selection. Smoobu handles dates, guest count, availability, totals and confirmation. Confirm the unit in the actual form before proceeding. The initialization URL is for the provider script and cannot serve as a raw iframe `src`.
 
 ### Unavailable dates in the Smoobu guest form
 
@@ -114,7 +150,7 @@ After changes to the widget or its design, [repeat the two price transitions](TE
 
 To change the dates for the same apartment, use **Anreise**, **Abreise** and **Suche**. The × link now reads **Neue Suche für alle Unterkünfte** with **Reisedaten und Gästezahl werden zurückgesetzt.** in the embedded German offer. It opens [Smoobu's general search](https://support.smoobu.com/hc/de/articles/360015377680). Enter dates and guest count again to compare all units. Confirm the apartment name, dates, guests and total on the offer before proceeding.
 
-To restore the filter, reopen the desired apartment from the website and use **Verfügbarkeit prüfen** followed by **Buchungsformular laden**. Keep the general search available for guests comparing units. Recheck both paths with the final listings.
+To return to the original apartment after a reset, reopen its detail page and choose **Buchen**. Check the current reset behavior with both approved units after deployment.
 
 ### German reset link in embedded offers
 
@@ -164,37 +200,10 @@ To undo the label, copy the full CSS first. Remove only the block between the tw
 
 ### Linking CMS apartments to Smoobu (`Smoobu-Unterkunftsnummer`)
 
-Each published apartment detail page (`/ferienwohnungen/<slug>`) links its
-**Verfügbarkeit prüfen** button to `/buchen?unterkunft=<slug>`:
-
-1. **Mapped apartment (`Smoobu-Unterkunftsnummer` set):** In `/admin` under
-   **Ferienwohnungen**, enter the property's numeric Smoobu unit ID in
-   **Smoobu-Unterkunftsnummer** (`smoobuApartmentId` — positive digits only, up to
-   20 digits). The IDs `3587886` and `3587887` are for testing only. Invalid
-   formats such as `0`, leading zeros, negative numbers, or URLs/query strings are
-   rejected. On `/buchen?unterkunft=<slug>`, the page displays the apartment's
-   heading, offers an **Alle Unterkünfte durchsuchen** link back to general
-   `/buchen`, and limits the initial Smoobu search to that unit via the official
-   `apartmentGroups[]=<smoobuApartmentId>` filter. Visitor-supplied query parameters
-   (`apartmentId`, `apartmentGroups[]`, `redirect`, `url`) are never forwarded.
-2. **Published apartment without `Smoobu-Unterkunftsnummer`:** If a published
-   apartment leaves **Smoobu-Unterkunftsnummer** empty (or if the booking embed URL
-   configuration is invalid), `/buchen?unterkunft=<slug>` deliberately does **not**
-   fall back silently to all accommodations. Instead, it displays **Online-Buchung
-   derzeit nicht verfügbar** (confirming no reservation was made) together with
-   working links to **Alle Unterkünfte durchsuchen** (`/buchen`) and **Zum Kontakt**
-   (`/kontakt`). Populate and verify **Smoobu-Unterkunftsnummer** before publishing
-   any production listing intended for online booking.
-3. **Unpublished, unknown, or fixture slugs:** Draft apartments, unknown slugs,
-   empty or repeated `unterkunft` query parameters, and development fixtures return
-   `404` (**Seite nicht gefunden**) without exposing unpublished content or
-   initializing the booking widget.
-
-Configure apartment inventory, language, currency, dates, production rates,
-minimum stays, mandatory fees, cancellations, payment methods and confirmation
-messages directly inside Smoobu (replacing any temporary QA test rates prior to
-launch). Verify end-to-end checkout, payment-provider handoffs, and genuine
-booking confirmations under an agreed operator test procedure before go-live.
+1. Give each apartment a different positive numeric Smoobu ID, up to 20 digits without leading zeros. Use the IDs from the correct Smoobu account. The historical IDs `3587886` and `3587887` are for testing only.
+2. The site resolves the published slug on the server. It sends a single configured unit to the booking engine. Additional query parameters cannot override the ID or redirect guests. See [deployment](DEPLOYMENT.md) for per-unit embed settings.
+3. If the ID is missing or duplicated, or the embed configuration is invalid, the page displays **Online-Buchung derzeit nicht verfügbar** and **Zum Kontakt**. Fix the mapping before opening bookings. Drafts, unknown slugs, fixtures, empty slugs and repeated `unterkunft` keys return 404.
+4. Developer tests use synthetic units and simulated provider data only. Finn manages real inventory and the commercial settings before opening sales.
 
 ### Smoobu guest confirmation and operator handover
 
@@ -206,7 +215,7 @@ booking confirmations under an agreed operator test procedure before go-live.
 
 **Business replies.** Under **Alias & SMTP bearbeiten**, keep **Eigener SMTP-Server** selected. The account-wide **Empfangsadresse** now uses the branded Smoobu alias. Keep the approved STRATO sender in place. Compare both addresses in the received message with the handover guide on page 4. Changing the alias affects the whole account. Older messages still contain the original reply address. On 17 December a test reply reached the current alias but appeared under another cancelled reservation using the same mailbox. The previous alias remains untested.
 
-**Before acting on a guest reply.** In **Nachrichten**, compare the quoted booking number, apartment and stay dates with **Buchungen → Mehr anzeigen**. Check the recipient before sending. If details differ, pause any change, cancellation or refund. Confirm the intended reservation without disclosing details of other stays. Use **Hilfe → Ein Ticket eröffnen** for unresolved matching errors. Share only necessary references through the private support channel.
+**Before acting on a guest reply.** In **Nachrichten**, compare the quoted booking number, apartment and stay dates with **Buchungen → Mehr anzeigen**. Check the recipient before sending. If details differ, pause any change, cancellation or refund. Confirm the intended reservation without disclosing details of other stays.
 
 **Total and guest guide.** For these EUR rates keep `[price] €` in the template. Recheck the label if the currency changes. Place `[guestAppLink]` on its own line with a reminder to keep the link private. Smoobu inserts a personal URL for the stay. The tested template uses the link option and has no separate QR image. See [Smoobu’s guest guide instructions](https://support.smoobu.com/hc/de/articles/360017241879-Wie-richte-ich-meine-digitale-G%C3%A4stemappe-ein). Check each actual address and map pin under **Kernfunktionen → Webseiten-Baukasten → Unterkünfte → Details & Fotos**. Keep entry codes and key instructions out of the guide.
 

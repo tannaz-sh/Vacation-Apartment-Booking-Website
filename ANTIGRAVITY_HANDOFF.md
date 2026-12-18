@@ -1,12 +1,20 @@
 # Antigravity QA handoff
 
-Updated: 17 December 2026. Owner: Amir (`pashmak2233`). Client brand: **Design Apartments Winterberg** *(formerly working title RF Sauerland Immobilien in historical checkpoints below)*.
+## Current handoff | 18 December 2026
 
-> **Current source of truth:** See [QA_STATUS.md](QA_STATUS.md) for the live test status, latest verified application commit (`505e10b4a9b433e9429bdb7bd1cec356c1eac7f3` on `review/quality-gate`), last documented Render staging deployment (`dep-dcg9epmc6qcc73e57p4g` / `866b014`), open blockers, and next targeted checks. Historical checkpoints below are preserved as evidence and superseded where newer entries exist.
+Design Apartments Winterberg. Developer: Amir. Target: 23 December. Read the [December review](REVIEW_2026-12-18.md) and [current tasks](TASKS.md) before resuming. Local tests passed. The GitHub integration could read the repository but rejected writes. Protected staging last reported `866b014`. Leave Render read-only.
 
-## Misassigned guest reply — 17 December 2026
+### Transfer the cumulative candidate once
 
-**SMOOBU-REPLY is open.** One approved test reply reached the branded alias and appeared in a different cancelled booking for the same mailbox. See [QA status](QA_STATUS.md) and [test evidence](TEST_PLAN.md). Verify booking references and dates manually. The operator requested documentation only. No ticket was submitted. Do not contact support, send another reply, place a booking or change configuration without separate authorization.
+- Work only on `tannaz-sh/Vacation-Apartment-Booking-Website`, branch `review/quality-gate`. Use an authenticated fresh checkout of that branch. Expected base: `3206e0935f89c42a892bd49176f06c6e4d328fc5`. The package replaces previous patches. Do not stack them, push reconstructed history or overwrite other work.
+- Check `git status --porcelain` is empty and `git rev-parse HEAD` matches the base. If the branch has moved, inspect the diff and reconcile before repeating affected tests. If the target tree is already present, skip applying the patch.
+- With `Winterberg-Review.patch` in the parent directory, run `git apply --check --whitespace=error-all ../Winterberg-Review.patch`, `git apply --index --whitespace=error-all ../Winterberg-Review.patch` and `git diff --cached --check`. Compare `git write-tree` with the target in the accompanying project report. Stop on errors or any mismatch.
+- For the verified tree, commit with an English message and push `git push origin HEAD:refs/heads/review/quality-gate`. No force, no `main`, no deployment. Verify the remote SHA and inspect its Quality jobs. The optional browser jobs only run on manual dispatch with the browser input. Record the SHA, run link, actual checks and failures in the handover.
+- Use only synthetic listings and intercepted provider and mail traffic. No live Smoobu tests, external messages, charges or reply troubleshooting. Finn owns both real listings, image uploads and booking settings. Train him on the admin screens. Request only the two approved legal texts for integration. No separate request for apartment descriptions or media.
+
+## Prior evidence
+
+The following records describe earlier configurations. Treat any pending live provider steps in them as operator references only.
 
 ## Low-value checkout follow-up — 17 December 2026
 

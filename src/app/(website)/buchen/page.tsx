@@ -2,27 +2,38 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BookingEmbed } from '@/components/booking-embed';
 import { configuredBookingEmbed, smoobuApartmentEmbedUrl, smoobuEmbedUrl } from '@/lib/booking-embed';
-import { getApartments } from '@/lib/content';
+import { bookingMappings } from '@/lib/content';
+import { listingGuestCount } from '@/lib/booking-intent';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Buchung' };
 export default async function Booking({ searchParams }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const { unterkunft } = await searchParams;
+  const { unterkunft, gaeste } = await searchParams;
+  const guests = listingGuestCount(gaeste);
   let apartment = null;
+  let duplicate = false;
   if (unterkunft !== undefined) {
     if (typeof unterkunft !== 'string' || !unterkunft) notFound();
-    apartment = (await getApartments()).find(item => item.slug === unterkunft && !item.fixture) ?? null;
+    const inventory = await bookingMappings();
+    apartment = inventory.find(item => item.slug === unterkunft) ?? null;
     if (!apartment) notFound();
+    const selected = apartment;
+    duplicate = inventory.some(other => other.slug !== selected.slug && other.smoobuApartmentId === selected.smoobuApartmentId);
   }
   const configuredUrl = process.env.SMOOBU_EMBED_URL ?? configuredBookingEmbed;
-  const url = apartment
-    ? smoobuApartmentEmbedUrl(configuredUrl, apartment.smoobuApartmentId)
+  const url = duplicate ? null : apartment
+    ? smoobuApartmentEmbedUrl(configuredUrl, apartment.smoobuApartmentId, process.env.SMOOBU_SINGLE_EMBEDS)
     : smoobuEmbedUrl(configuredUrl);
-  return <><div className="breadcrumbs"><Link href="/">Startseite</Link> / Buchung</div><div className="eyebrow">IHRE REISE BEGINNT HIER</div><h1>Verfügbarkeit & Buchung</h1>
-    {apartment ? <><h2>{apartment.title}</h2><p>Prüfen Sie die Verfügbarkeit dieser Unterkunft für Ihre Reisedaten im Formular auf dieser Seite. Preise, Bedingungen und Buchungsbestätigung werden von Smoobu bereitgestellt.</p><p><Link href="/buchen">Alle Unterkünfte durchsuchen</Link></p></>
-      : <p>Wählen Sie Ihre Unterkunft und Reisedaten im Formular auf dieser Seite. Preise, Bedingungen und Buchungsbestätigung werden von Smoobu bereitgestellt.</p>}
-    {url ? <BookingEmbed key={url} url={url}/> : <div className="status-panel" role="status"><h2>Online-Buchung derzeit nicht verfügbar</h2>
-      <p>{apartment ? 'Das Buchungsformular für diese Unterkunft ist derzeit nicht verfügbar. Nutzen Sie die Suche über alle Unterkünfte oder nehmen Sie Kontakt auf.' : 'Bitte nehmen Sie Kontakt auf.'} Es wurde keine Reservierung vorgenommen.</p><Link href="/kontakt">Zum Kontakt</Link></div>}
+  return <><div className="breadcrumbs">{apartment
+    ? <Link href={`/ferienwohnungen/${apartment.slug}${guests ? '?gaeste=' + guests : ''}`}>Zurück zur Wohnung</Link>
+    : <Link href="/">Startseite</Link>} / Buchung</div>
+    <h1>{apartment ? apartment.title + ' buchen' : 'Verfügbarkeit & Buchung'}</h1>
+    {url ? <>
+      <p>{apartment ? 'Wählen Sie Ihre Reisedaten und die Gästezahl für diese Wohnung.'
+        : 'Wählen Sie Ihre Unterkunft, Reisedaten und Gästezahl.'} Den Gesamtpreis und die Bedingungen sehen Sie vor dem Abschluss.</p>
+      <BookingEmbed key={url} url={url} slug={apartment?.slug} title={apartment?.title}/>
+    </> : <div id="buchungsformular" className="status-panel" role="status"><h2>Online-Buchung derzeit nicht verfügbar</h2>
+      <p>Bitte nehmen Sie Kontakt auf. Es wurde keine Reservierung vorgenommen.</p><Link href="/kontakt">Zum Kontakt</Link></div>}
   </>;
 }

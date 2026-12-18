@@ -1,8 +1,29 @@
 # Actionable backlog
 
+## Scope correction | 18 December 2026
+
+- [x] Add inline help, a duplicate mapping check and an operator walkthrough. Prepare all work with simulated data.
+- [ ] Amir demonstrates the complete workflow to Finn on the reviewed version. Finn repeats it on his own.
+- [ ] Finn provides only the approved imprint and privacy notice to Amir. Finn creates and maintains the real content in the admin area and Smoobu independently.
+- [ ] Finish review CI and separately authorized staging and access checks. Keep release approval separate from developer handover.
+
+## Work through Wednesday, 23 December 2026
+
+Use the [December review](REVIEW_2026-12-18.md) as the current change log and acceptance record.
+
+- [x] Complete the local build, CMS migration and integration tests, isolated browser runs and synthetic recovery exercise. Recheck both navigation defects after the fixes.
+- [ ] Transfer the verified candidate to the review branch and check Quality on its commit. The connector rejected writes with HTTP 403 at packaging.
+- [ ] Integrate the approved imprint and privacy policy when supplied. These are the only missing content inputs to development.
+- [ ] Once separately approved, back up staging, deploy the reviewed commit, verify the migration and record hosted acceptance. Refresh operator instructions against that revision.
+- [ ] Hand over the actual results and outstanding dependencies on Wednesday. Keep release approval separate.
+
+## Scope update — 18 December 2026
+
+The developer owns code, isolated tests, build, review and technical handover. Finn owns commercial terms and live inventory in Smoobu. Live Smoobu checks are excluded from developer acceptance. Preserve earlier transaction results as history. Finn took the apartment photos. The internal CMS note can refer to a single approval covering both sets.
+
 ## Current status & remaining release prerequisites — 18 December 2026
 
-Authoritative QA evidence and scores for **Design Apartments Winterberg**: [QA_STATUS.md](QA_STATUS.md) (`505e10b` on `review/quality-gate`; last documented staging deployment `dep-dcg9epmc6qcc73e57p4g` / `866b014`), [TEST_PLAN.md](TEST_PLAN.md), [DEPLOYMENT.md](DEPLOYMENT.md), and [DECISIONS.md](DECISIONS.md). All sections dated 19–30 November 2026 below are preserved strictly as **historical implementation milestones**.
+Authoritative QA evidence and scores for **Design Apartments Winterberg**: [QA_STATUS.md](QA_STATUS.md) (review source `3206e09` on `review/quality-gate`; last documented staging deployment `dep-dcg9epmc6qcc73e57p4g` / `866b014`), [TEST_PLAN.md](TEST_PLAN.md), [DEPLOYMENT.md](DEPLOYMENT.md), and [DECISIONS.md](DECISIONS.md). All sections dated 19–30 November 2026 below are preserved strictly as **historical implementation milestones**.
 
 ### Completed & verified in staging / isolated local QA (not production sign-off)
 
@@ -26,29 +47,34 @@ Authoritative QA evidence and scores for **Design Apartments Winterberg**: [QA_S
 
 ### Launch priorities — 18 December 2026
 
-1. **Prepare the site while content is pending.** Keep staging private. The source at `f0a26c3` always shows the development notice in `src/app/(website)/layout.tsx`, blocks every crawler in `src/app/robots.ts` and returns an empty sitemap in `src/app/sitemap.ts`. Prepare production behavior behind the launch controls. Verify staging stays protected and the approved public configuration lists only published URLs. No live cutover or runtime test was performed during this review.
-2. **Collect the operator's inputs in parallel.** Obtain the two real apartment records and photos, rates, restrictions, payment and cancellation rules, final legal and contact copy and approval for the About draft. Confirm whether the guest guide link meets the QR requirement.
-3. **Run one focused acceptance round.** Verify each real apartment through the website, Smoobu, calendar and guest confirmation. Check reply assignment, hosted contact and admin recovery. Keep the skipped bank transfer unscored. No repeat PayPal charge is needed to verify the existing receipt. Complete portal sync before opening inventory on Booking.com.
-4. **Agree on recovery and handover.** The operator plans to set up separate backups on the client computer after launch. [Deployment](DEPLOYMENT.md) still calls for an encrypted recovery rehearsal before release. Resolve the timing and name the responsible operator before sign-off. The synthetic run does not cover recovery of actual Render data. Confirm access, costs, domain, HTTPS and final acceptance.
+1. **Technical work independent of customer input.** Prepared the release controls, sitemap, canonical URLs, CMS homepage search and German booking reset guidance locally. Check the [local results and limits](QA_STATUS.md). The approved review push and full CI run are blocked by repository access. Staging remains private.
+2. **Customer input.** Amir needs only the imprint and privacy policy. Finn enters and maintains inventory, photos, descriptions, editorial pages and Smoobu settings. Keep the QR versus personal-link decision in the operator handover.
+3. **Developer acceptance.** The synthetic booking flow and isolated mail checks passed. Keep live Smoobu data, bookings, messages and payments outside this pass.
+4. **Recovery and handover.** Finn plans to keep independent backups on his computer after launch. [Deployment](DEPLOYMENT.md) still calls for an encrypted recovery rehearsal before release. Agree on timing, owner and retention before sign-off. Confirm access, costs, domain, HTTPS and acceptance.
 
-The checklist below tracks the individual items. See [QA status](QA_STATUS.md) and [test evidence](TEST_PLAN.md) for completed work.
+Amir excluded Smoobu reply assignment from release scope on 18 December. Historical evidence is retained. No retest or support ticket is planned.
 
-### Remaining release prerequisites (all open)
+### Remaining release prerequisites
 
-- [ ] **Hosted entry from each CMS apartment.** The Render listing page currently has no published apartment links. After approved publication, follow both mapped detail links and repeat the [hosted booking checks](TEST_PLAN.md) on desktop and phone widths. Confirm the selected heading remains clear when a guest starts a general search. Use approved rates and real mappings. Leave test listings unpublished.
+The items below are operational or release steps. They are separate from the two content inputs Amir needs to finish the development handover. Finn maintains production inventory.
+
+- [x] **Local gallery and nightly examples.** The generated gallery passed all three browser profiles. Simulated quotes passed unit and component checks. Live rates and image release remain with Finn.
+
+- [ ] **Review branch and CI.** Apply the checked changes to the current `review/quality-gate` source and verify the Quality workflow before requesting a separate staging deployment. Keep `main` and Render unchanged.
+- [ ] **Property facts and hosted booking.** Exercise the staging migration, then use two synthetic IDs and a stubbed initializer on an isolated host. Check the listing links, header, menu, footer, copied URL and general entry. Keep test listings out of customer inventory.
+
 - [ ] **Hosted mail and ownership.** After operator approval of the privacy page and recipient, verify hosted contact and recovery delivery, create the customer admin, remove temporary bootstrap settings and retire review access.
 - [ ] **Operating costs.** Keep paid staging resources unchanged. Review the existing recurring costs with the operator before launch. No additional resource or upgrade is authorized.
-- [ ] **Media on real listings.** After authorized uploads, verify original images, previews, ordering and public approval for both units.
+- [ ] **Media on real listings.** Finn uploads his own photos. Match each to its apartment, confirm usage rights and credit, choose covers, supply German alt text and check approved gallery order, preview crops and withdrawal after upload.
 - [ ] **Backups and recovery.** Paid staging readiness and synthetic tests are documented. Actual Render restore tracks remain open. Coordinate separate copies, retention and restore steps with Finn.
 - [ ] **About page.** The operator confirmed the saved German draft on 18 December. Keep it private until approved. After publication check the text and metadata on `/ueber-uns`. See [test plan](TEST_PLAN.md).
-- [ ] **Approved customer content & licensed photography:** replace all development/placeholder copy with approved German rental texts for **Design Apartments Winterberg** (`home`, `ueber-uns`, `kontakt`, `support-topics`/`/faq`, SEO metadata) and upload 7–10 licensed landscape photos per real apartment with alt/rights/approval.
-- [ ] **Approved legal notices:** publish operator-supplied `Impressum` (§ 5 DDG), `Datenschutzerklärung` (GDPR + Smoobu AVV), and `Buchungsbedingungen`/AGB (§ 312g Abs. 2 Nr. 9 BGB no-withdrawal notice, PAngV total-price compliance).
+- [ ] **Approved customer content & licensed photography:** replace all development/placeholder copy with approved German rental texts for **Design Apartments Winterberg** (`home`, `ueber-uns`, `kontakt`, `support-topics`/`/faq`, SEO metadata) and prepare the approved photos for each apartment.
+- [ ] **Operator notices.** Publish approved `Impressum` and `Datenschutzerklärung`. Finn maintains payment, booking and cancellation conditions in Smoobu. Additional public CMS terms are optional.
 - [ ] **Booking.com opening (BOOKING-COM-SYNC).** Confirm which real listings Finn wants to open and match each Booking.com property and room to the approved Smoobu unit. Confirm cancellation policies, collection and payouts in the Extranet. Reconcile bookings and manual closures, verify production rates and run the [calendar checks](TEST_PLAN.md) before opening sales. Smoobu still showed “Verbinden” on 17 December.
-- [ ] **Smoobu production setup & transaction/QR verification (`SMOOBU-TX-CONFIRM`):** replace temporary `100 EUR` QA rates/capacities with approved production rates, seasonal rules, mandatory fees/cleaning/taxes, cancellation policies, and OTA connections; treat `3587886` and `3587887` as test records only. Verify each real `smoobuApartmentId` in the CMS and update the template scope. The [controlled pay-on-arrival check](TEST_PLAN.md) passed for automatic delivery on one test unit. STRATO sender, inbox receipt, manual reset, cancellation and availability were verified. The follow-up verified the branded reply alias in the email, the EUR label and personal guide access before and after cancellation. No QR image was included. Obtain operator acceptance of the link, verify the real addresses and map pins, repeat checkout and delivery for the real units with approval and follow the reply issue below. Confirm which methods and default Finn wants at launch. On 17 December both direct forms offered PayPal, invoice (selected) and pay on arrival. Stripe card was disabled in Smoobu. The EUR 2.00 Silbach invoice booking, date block, cancellation and release passed. No invoice was generated. Confirm payment instructions and invoicing before opening sales. The EUR 2.00 Neuastenberg PayPal checkout, receipt, calendar block and release passed. Both bookings were cancelled and the temporary code was removed. The recipient reported EUR 1.55 credited. No repeat charge is needed. Verify any refund separately and keep decline handling open.
-- [ ] **SMOOBU-REPLY — incorrect reservation matching (4/10).** The branded alias received the reply, but it appeared on another cancelled stay with the same mailbox, unit and arrival. Review Smoobu guidance and retest with approval. Verify the quoted reference and dates manually before acting. Active stays and the previous alias remain untested. See [test evidence](TEST_PLAN.md).
+- [ ] **Operator handover.** Finn replaces temporary values, selects real apartments and controls rates, occupancy, availability, fees, payment choices, terms and guest confirmations. Finn maps each entry to its Smoobu number himself during onboarding. Preserve the earlier transaction evidence in QA_STATUS.md. No live retests are requested.
 
-- [ ] **Guest payment instructions before launch.** The operator skipped the live bank transfer test. Keep it unscored. Confirm who sends transfer details and reconciles receipts. Verify the approved payee, bank details, amount, reference and due date for invoice guests. Keep paid PayPal guests free of further payment requests and distinguish pay on arrival. Check delivery on the final units with approval. See the [message review](TEST_PLAN.md).
-- [ ] **Final cross-device audit, domain cutover & client acceptance:** complete final visual & accessibility audit with customer content/branding on physical mobile/tablet/desktop devices (including Android Chrome & iOS Safari), disable staging Basic Auth (`STAGING_MODE=false`), bind production domain + HTTPS, enable indexing (`SITE_INDEXABLE=true` + `robots.ts`) only upon launch sign-off, obtain formal client acceptance, and start 30-calendar-day post-launch support.
+- [ ] **Guest payment instructions.** Finn controls payment collection and guest instructions in Smoobu. No developer payment, invoice or bank transfer tests are in scope.
+- [ ] **Final cross-device audit, domain cutover & client acceptance:** complete final visual & accessibility audit with customer content/branding on physical mobile/tablet/desktop devices (including Android Chrome & iOS Safari), disable staging Basic Auth (`STAGING_MODE=false`), bind production domain + HTTPS, enable indexing under the [release controls](DEPLOYMENT.md) only upon launch sign-off, obtain formal client acceptance, and start 30-calendar-day post-launch support.
 
 ---
 
