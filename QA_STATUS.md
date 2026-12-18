@@ -1,6 +1,10 @@
-# QA status — 17 December 2026
+# QA status — 18 December 2026
 
 This checkpoint tracks the current QA status, scores, blockers, and next steps; historical evidence remains in [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) and in the preserved sections below.
+
+## About page — 18 December 2026 (CET)
+
+**Saved as a draft, confirmed by the operator after reopening.** The supplied About text is in Payload. The staging authentication gate and private database prevented independent verification. Publication and the guest view are still open. See [test plan](TEST_PLAN.md).
 
 ## Guest reply assigned to a different reservation — 17 December 2026 (CET)
 
