@@ -1,6 +1,6 @@
 # Actionable backlog
 
-## Current status & remaining release prerequisites — 17 December 2026
+## Current status & remaining release prerequisites — 18 December 2026
 
 Authoritative QA evidence and scores for **Design Apartments Winterberg**: [QA_STATUS.md](QA_STATUS.md) (`505e10b` on `review/quality-gate`; last documented staging deployment `dep-dcg9epmc6qcc73e57p4g` / `866b014`), [TEST_PLAN.md](TEST_PLAN.md), [DEPLOYMENT.md](DEPLOYMENT.md), and [DECISIONS.md](DECISIONS.md). All sections dated 19–30 November 2026 below are preserved strictly as **historical implementation milestones**.
 
@@ -31,6 +31,7 @@ Authoritative QA evidence and scores for **Design Apartments Winterberg**: [QA_S
 - [ ] **Operating costs.** Keep paid staging resources unchanged. Review the existing recurring costs with the operator before launch. No additional resource or upgrade is authorized.
 - [ ] **Media on real listings.** After authorized uploads, verify original images, previews, ordering and public approval for both units.
 - [ ] **Backups and recovery.** Paid staging readiness and synthetic tests are documented. Actual Render restore tracks remain open. Coordinate separate copies, retention and restore steps with Finn.
+- [ ] **About page.** The operator confirmed the saved German draft on 18 December. Keep it private until approved. After publication check the text and metadata on `/ueber-uns`. See [test plan](TEST_PLAN.md).
 - [ ] **Approved customer content & licensed photography:** replace all development/placeholder copy with approved German rental texts for **Design Apartments Winterberg** (`home`, `ueber-uns`, `kontakt`, `support-topics`/`/faq`, SEO metadata) and upload 7–10 licensed landscape photos per real apartment with alt/rights/approval.
 - [ ] **Approved legal notices:** publish operator-supplied `Impressum` (§ 5 DDG), `Datenschutzerklärung` (GDPR + Smoobu AVV), and `Buchungsbedingungen`/AGB (§ 312g Abs. 2 Nr. 9 BGB no-withdrawal notice, PAngV total-price compliance).
 - [ ] **Booking.com opening (BOOKING-COM-SYNC).** Confirm which real listings Finn wants to open and match each Booking.com property and room to the approved Smoobu unit. Confirm cancellation policies, collection and payouts in the Extranet. Reconcile bookings and manual closures, verify production rates and run the [calendar checks](TEST_PLAN.md) before opening sales. Smoobu still showed “Verbinden” on 17 December.
