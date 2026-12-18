@@ -24,6 +24,15 @@ Authoritative QA evidence and scores for **Design Apartments Winterberg**: [QA_S
 
 - [x] **Automatic guest confirmation, 17 December.** Enabled and verified the saved **Buchung → Sofort senden** rule for both test units on the website channel only. Check scope again before adding or replacing units. Delivery with production listings remains open.
 
+### Launch priorities — 18 December 2026
+
+1. **Prepare the site while content is pending.** Keep staging private. The source at `f0a26c3` always shows the development notice in `src/app/(website)/layout.tsx`, blocks every crawler in `src/app/robots.ts` and returns an empty sitemap in `src/app/sitemap.ts`. Prepare production behavior behind the launch controls. Verify staging stays protected and the approved public configuration lists only published URLs. No live cutover or runtime test was performed during this review.
+2. **Collect the operator's inputs in parallel.** Obtain the two real apartment records and photos, rates, restrictions, payment and cancellation rules, final legal and contact copy and approval for the About draft. Confirm whether the guest guide link meets the QR requirement.
+3. **Run one focused acceptance round.** Verify each real apartment through the website, Smoobu, calendar and guest confirmation. Check reply assignment, hosted contact and admin recovery. Keep the skipped bank transfer unscored. No repeat PayPal charge is needed to verify the existing receipt. Complete portal sync before opening inventory on Booking.com.
+4. **Agree on recovery and handover.** The operator plans to set up separate backups on the client computer after launch. [Deployment](DEPLOYMENT.md) still calls for an encrypted recovery rehearsal before release. Resolve the timing and name the responsible operator before sign-off. The synthetic run does not cover recovery of actual Render data. Confirm access, costs, domain, HTTPS and final acceptance.
+
+The checklist below tracks the individual items. See [QA status](QA_STATUS.md) and [test evidence](TEST_PLAN.md) for completed work.
+
 ### Remaining release prerequisites (all open)
 
 - [ ] **Hosted entry from each CMS apartment.** The Render listing page currently has no published apartment links. After approved publication, follow both mapped detail links and repeat the [hosted booking checks](TEST_PLAN.md) on desktop and phone widths. Confirm the selected heading remains clear when a guest starts a general search. Use approved rates and real mappings. Leave test listings unpublished.
