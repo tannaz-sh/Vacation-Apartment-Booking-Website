@@ -1,5 +1,11 @@
 # Test plan and evidence
 
+## About page — 18 December 2026 (CET)
+
+**CMS About draft — operator confirmed.** The operator entered the supplied German text under **Seitentexte → Über uns**, reopened the entry and confirmed that the text was saved as **Entwurf**. The project code selects the published page for `/ueber-uns` and displays fallback content when there is no published version.
+
+**Independent staging check — BLOCKED, unscored.** The browser required staging authentication. Render refused the read-only database check because external access is disabled. Neither the stored copy nor the rendered output was independently verified. No access settings, content, publication state or deployment were changed by Codex. After approval and publication, check the heading, introduction, paragraphs and SEO fields against the approved text.
+
 ## Guest replies to website confirmations — 17 December 2026 (CET)
 
 **SMOOBU-REPLY — mailbox delivery PASS (9/10), reservation matching FAIL (4/10).** The operator approved one reply to the revised 15 December confirmation. Both test stays were already cancelled. They shared a guest mailbox, Neuastenberg and arrival on 10 February 2027. Booking A ended on 14 February and booking B on 12 February.
