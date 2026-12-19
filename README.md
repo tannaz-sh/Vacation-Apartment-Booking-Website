@@ -1,6 +1,6 @@
 # Design Apartments Winterberg
 
-German holiday-rental website for **Design Apartments Winterberg** (Winterberg, Sauerland). Work in progress; not production-ready. *(Technical package and existing staging resource identifiers such as `rf-sauerland-immobilien` and `rf-sauerland-form-test-cjwe` are intentionally retained unchanged).*
+German holiday-rental website for **Design Apartments Winterberg** (Winterberg, Sauerland). Protected staging is active. The [19 December release record](LAUNCH_2026-12-19.md) covers the current checks, operator tasks, backup windows, pending DNS change and guarded release command. Older hosting estimates and rollout checklists are historical.
 
 ## Run
 
@@ -51,22 +51,14 @@ against the built application. It requires the exact isolated database name
   Q&As, keyboard close/focus return, and contact link.
 - Hardened contact endpoint (`POST /api/kontakt`), concurrent-submit protection &
   unconfirmed-delivery handling (`ContactForm`), PostgreSQL HMAC rate limiting
-  (`mail_rate_limits`), and configurable TLS SMTP / Resend mail adapter (verified
-  locally over TLS 1.3 SMTP; kept disabled on staging via `CONTACT_ENABLED=false`
-  until live sender and privacy notice are approved).
-- Private HTTP Basic Auth-protected Render Free staging (`rf-sauerland-form-test-cjwe`,
-  Frankfurt, `$0/month` `Hobby` workspace).
+  (`mail_rate_limits`) and configurable TLS SMTP / Resend mail adapter. Contact
+  requires configured mail and a published privacy notice. Confirm inbox delivery separately.
+- Protected Render staging in Frankfurt with persistent media storage and managed PostgreSQL.
+- Listing galleries, optional Smoobu facts, dated nightly examples and a unit-specific
+  booking route. Smoobu determines availability and total prices.
 
-See [ADMIN_GUIDE.md](ADMIN_GUIDE.md) for CMS operations, [QA_STATUS.md](QA_STATUS.md)
-and [TEST_PLAN.md](TEST_PLAN.md) for current verification (`505e10b` locally;
-`dep-dcdgive1egvs73adaqtg` / `41373bc` on Render staging), and
-[DEPLOYMENT.md](DEPLOYMENT.md) / [TASKS.md](TASKS.md) for all remaining open
-release prerequisites (staging rollout of `505e10b`, paid Render Persistent Disk &
-backup/restore, live external email `LOCAL-LIVE-CONTACT`/`LOCAL-LIVE-RECOVERY`/`MAIL-LIVE`,
-approved customer copy/licensed photography & German legal texts, production Smoobu
-rates/transactions/confirmation/QR `SMOOBU-TX-CONFIRM`, and final client acceptance).
-No real reservation, successful external email delivery, or paid Render upgrade has
-been executed.
+See [ADMIN_GUIDE.md](ADMIN_GUIDE.md) for CMS operations. The
+[18 December review](REVIEW_2026-12-18.md) details the application changes and earlier tests.
 
 ## Verification and delivery
 
