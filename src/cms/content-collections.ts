@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { APIError, type CollectionConfig, type Field } from 'payload';
 import { propertyReader } from '../lib/smoobu-apartments.ts';
+import { photoLimitMiB } from '../lib/photo-upload.ts';
 import { isAdmin, publishedOrAdmin } from './access.ts';
 
 const editorialAccess = { create: isAdmin, read: publishedOrAdmin, update: isAdmin, delete: isAdmin, readVersions: isAdmin };
@@ -12,7 +13,7 @@ const seo: Field = { name: 'seo', label: 'Suchmaschinen', type: 'group', fields:
 export const Media: CollectionConfig = {
   slug: 'media', labels: { singular: 'Bild', plural: 'Bilder' },
   admin: { useAsTitle: 'alt', defaultColumns: ['alt', 'filename', 'approved'],
-    description: 'Laden Sie hier Ihre Fotos hoch. Geben Sie nur Bilder frei, die öffentlich erreichbar sein dürfen. Ordnen Sie die Fotos anschließend unter Ferienwohnungen in der Bildergalerie zu.' },
+    description: `JPG, PNG, WebP oder AVIF bis ${photoLimitMiB} MB pro Bild. Geben Sie nur Bilder frei, die öffentlich erreichbar sein dürfen. Ordnen Sie die Fotos anschließend unter Ferienwohnungen in der Bildergalerie zu.` },
   access: { create: isAdmin, read: ({ req }) => req.user?.collection === 'admins' ? true : { approved: { equals: true } }, update: isAdmin, delete: isAdmin },
   // Runtime uploads live on a separately mounted volume, not in the build bundle.
   upload: { staticDir: path.resolve(/* turbopackIgnore: true */ process.env.MEDIA_DIR || 'media'),

@@ -1,4 +1,10 @@
-# QA status — 18 December 2026
+# QA status - 20 December 2026
+
+## Large apartment photos | 20 December 2026
+
+**PASS 9/10 locally.** On 20 December the protected service logged repeated truncated media requests at 10 MiB followed by incomplete form errors. The review change accepts 25 MiB per image with 1 MiB for multipart overhead. The build, type check, lint and all 49 unit tests passed. A disposable PostgreSQL run passed 37 media HTTP checks, including the exact limit, both oversized cases and gallery rendering, plus 16 bootstrap, 47 content/mail, 37 CMS checks and publication integration. The isolated Windows test copy used a fixed temporary directory label for tsx because the OS username lookup failed. No customer files or production data were used. Remote CI and protected deployment are separate checks.
+
+**Desktop verification.** The isolated Chrome bulk upload drawer saved a 24,401,142-byte uncompressed PNG and listed it after reload. A 26,214,401-byte input returned 413 and showed the German limit message. A secondary server action logged a 1 MB warning during that rejection. Its independent limit is unchanged. The browser check used synthetic files on desktop only.
 
 ## Operator self-service | 18 December 2026
 

@@ -79,11 +79,27 @@ export async function checkMediaHTTP(payload: Payload, origin: string, cookie: s
     verify(page.ok && html.includes(publicData.alt) && html.includes(publicPath) && html.includes('Original test caption'), 'Public apartment must render the approved image and caption.');
     verify(!html.includes(privateData.alt) && !html.includes(imagePath), 'Unapproved supplied image must stay out of the public page.');
     verify(!html.includes('Nächstes Foto'), 'One approved image must have no carousel controls.');
+    // Exercise the real Next proxy and Payload parser, including multipart overhead.
+    // Pad the generated PNG after its end marker to control the exact file length.
+    const maxBytes = 25 * 1024 * 1024;
+    const largePhoto = Buffer.alloc(maxBytes);
+    fixture.copy(largePhoto);
     const extra = await request('media', { method: 'POST', body: form({ ...publicData, alt: 'Second test photo' },
-      { bytes: fixture, name: `second-${marker}.png`, type: 'image/png' }) });
-    verify(extra.status === 201, 'A second generated image must upload.');
+      { bytes: largePhoto, name: `second-${marker}.png`, type: 'image/png' }) });
+    verify(extra.status === 201, `A 25 MiB photo including multipart fields must upload, received ${extra.status}.`);
     const second = (await extra.json()).doc;
     ids.push(second.id);
+    verify(second.mimeType === 'image/webp' && second.width === 2400 && second.sizes?.card?.width === 800,
+      'A full-size upload must still produce an optimized image and thumbnail.');
+    for (const size of [maxBytes + 1, 27 * 1024 * 1024]) {
+      const tooLarge = Buffer.alloc(size);
+      fixture.copy(tooLarge);
+      const rejected = await request('media', { method: 'POST', body: form(privateData,
+        { bytes: tooLarge, name: `oversize-${marker}.png`, type: 'image/png' }) });
+      verify(rejected.status === 413, `Expected 413 for ${size} bytes, received ${rejected.status}.`);
+      verify((await rejected.json()).errors?.[0]?.message?.includes('höchstens 25 MB'),
+        'Oversized photos must return a German size hint to the upload drawer.');
+    }
     const two = await request(`apartments/${apartmentId}`, { method: 'PATCH',
       body: form({ gallery: [...data.gallery, { image: second.id }], _status: 'published' }) });
     verify(two.ok, 'Two approved images and the unapproved file can be assigned together.');

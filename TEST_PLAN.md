@@ -1,5 +1,9 @@
 # Test plan and evidence
 
+## Large apartment photos | 20 December 2026
+
+Run the production build and `pnpm test:cms` against the disposable local PostgreSQL database. The media HTTP test posts a synthetic PNG padded to exactly 25 MiB through the actual proxy and verifies WebP conversion, resizing, thumbnail generation and gallery assignment. Check that both a file one byte over the limit and a 27 MiB file receive HTTP 413 with a German 25 MB hint. Preserve the existing access, approval and withdrawal checks.
+
 ## Latest run | 18 December 2026
 
 The [December review](REVIEW_2026-12-18.md) supersedes earlier partial runs below. Full local checks passed after the two navigation fixes. The workflow below is for a fresh environment. The local run reused installed dependencies and a temporary PostgreSQL launcher as documented in the review.

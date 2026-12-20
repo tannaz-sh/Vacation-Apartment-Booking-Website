@@ -1,10 +1,15 @@
 import { REST_DELETE, REST_GET, REST_OPTIONS, REST_PATCH, REST_POST, REST_PUT } from '@payloadcms/next/routes';
 import config from '@/payload.config';
 import { cmsConfigured } from '@/lib/cms-settings';
+import { photoRequestBytes, photoSizeError } from '@/lib/photo-upload';
 
 const guard = (handler: ReturnType<typeof REST_GET>) => async (request: Request, context: Parameters<typeof handler>[1]) => {
   if (!cmsConfigured()) return Response.json({ error: 'cms_unavailable' }, { status: 503 });
   const { slug } = await context.params;
+  // Next can truncate the body before Payload sees it. Keep the error readable in the bulk uploader.
+  if (slug?.[0] === 'media' && Number(request.headers.get('content-length')) > photoRequestBytes) {
+    return Response.json({ errors: [{ message: photoSizeError }] }, { status: 413 });
+  }
   if (slug?.[0] === 'admins' && slug[1] === 'first-register') {
     return Response.json({ error: 'registration_disabled' }, { status: 403 });
   }

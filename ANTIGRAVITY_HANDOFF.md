@@ -187,7 +187,7 @@ Coordinate any resulting deploy/restart before uploading the test image.
    1, and order 0. Leave Smoobu ID empty. Save as a draft.
 3. Under **Bildergalerie**, add one row. In **Bild**, create a new media record.
    Select exactly one owned PNG or JPEG, ideally at least 1200 x 900 pixels and
-   below 10 MiB. Record its dimensions and file size, not private file paths.
+   at most 25 MiB. Record its dimensions and file size, not private file paths.
 4. Confirm file selection/preview works. Enter **Bildbeschreibung
    (Alternativtext)** and **Interner Nachweis der Nutzungsrechte**. Leave the
    publication approval unchecked. Save the media and select it for the gallery.
