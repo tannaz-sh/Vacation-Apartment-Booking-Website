@@ -32,6 +32,23 @@ async function expectOnly(page: Page, unit: number, guests = 1) {
   await expect(page.getByRole('button', { name: 'Buchen', exact: true })).toHaveCount(0);
 }
 
+test('default homepage shows the first public cover and opens its own listing', async ({ page }) => {
+  const calls = await isolateBooking(page);
+  await page.goto('/');
+  const panel = page.locator('.feature-panel');
+  await expect(panel.getByRole('heading')).toHaveText('Testwohnung 1');
+  const photo = panel.getByRole('img', { name: 'Testfoto 1' });
+  await photo.scrollIntoViewIfNeeded();
+  await expect(photo).toBeVisible();
+  await expect.poll(() => photo.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(panel.getByRole('link', { name: 'Alle Ferienwohnungen' })).toHaveAttribute('href', '/ferienwohnungen');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await panel.getByRole('link', { name: 'Wohnung ansehen' }).click();
+  await expect(page).toHaveURL('/ferienwohnungen/' + listing(1));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Testwohnung 1');
+  expect(calls).toHaveLength(0);
+});
+
 test('published cards, gallery and detail buttons open only the requested unit', async ({ page }) => {
   const calls = await isolateBooking(page);
   await page.goto('/ferienwohnungen?gaeste=2');

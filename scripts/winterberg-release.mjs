@@ -6,7 +6,7 @@ const service = 'srv-dc7k2cp7lnhs73c0o7ng';
 const api = 'https://api.render.com/v1/services/' + service;
 const preview = 'https://rf-sauerland-form-test-cjwe.onrender.com';
 const apex = 'https://designapartments-winterberg.de';
-const revision = '9387fe40480457daffc2df3b1c6e8995b427e783';
+const revision = '3259122ff349d46db0f34fc1759cf858c8b5881e';
 const locked = { STAGING_MODE: 'true', SITE_INDEXABLE: 'false', SITE_URL: preview };
 // Remove the access barrier last. Never replace unrelated service variables.
 const live = { SITE_URL: apex, SITE_INDEXABLE: 'true', STAGING_MODE: 'false' };
@@ -93,6 +93,8 @@ export async function release(args, key, request = fetch, wait = delay) {
         unit.title?.trim() && !/^(?:testwohnung|test|demo|synthetic)\b/i.test(unit.title.trim()) &&
         typeof unit.slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(unit.slug),
       'Review missing, duplicate or test apartment mappings.');
+      ensure(typeof unit.description === 'string' && /[\p{L}\p{N}]/u.test(unit.description),
+        'Replace the placeholder description for ' + unit.slug + ' before publication.');
       ids.add(id);
     }
     ensure(approved.length === ids.size && approved.every(id => ids.has(id)), 'Approved IDs differ from published inventory.');

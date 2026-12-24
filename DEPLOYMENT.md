@@ -1,5 +1,11 @@
 # Deployment, recovery, and release prerequisites
 
+## Reviewed staging revision | 24 December 2026
+
+The release command now targets `3259122ff349d46db0f34fc1759cf858c8b5881e` on Render, including the 25 MiB photo limit and the homepage cover. The later operator-script, test and documentation changes do not require a web redeploy. Keep the application revision pinned until another deployment has been tested. The [release procedure](LAUNCH_2026-12-19.md) still applies. Its original deployment ID and inventory observations are historical.
+
+Before public release, publish the operator-approved privacy text, verify the contact form and check final apartment descriptions, photos, room counts, price display and intended inventory. Reconfirm the exact list of published Smoobu **accommodation** IDs. Keep sample and booking reference numbers out of the command. Verify DNS, certificates and the www redirect with the preview lock on after authorization to update STRATO. Run the read-only check with a securely supplied Render API key. Public release still requires a separate go-ahead.
+
 ## Default homepage | 24 December 2026
 
 The existing CMS order determines the first published apartment with an approved photo. The default homepage uses its first approved photo, alternative text and optional credit. Changing the gallery or revoking a photo in Payload updates this panel without a deploy. A published custom home page continues to replace the default content. Manage the imprint and privacy statement separately under **Seitentexte**. Keep the staging password in place while reviewing them.

@@ -1,5 +1,13 @@
 # QA status - 24 December 2026
 
+## Protected deployment | 24 December 2026
+
+**Staging PASS 9/10. Public launch on hold.** [Quality 51632581217](https://github.com/tannaz-sh/Vacation-Apartment-Booking-Website/actions/runs/51632581217) passed for `3259122`. Render deployed that revision on the protected service. Health returned 200 and anonymous requests to home, listings, admin and both notice pages returned 401. With preview access, the homepage displayed a decoded 2400 px cover and linked to its own apartment. The footer imprint matched the approved content. Privacy still displayed the draft notice. The browser reached the matching Smoobu form, which offered 1–3 people and initially selected 1 even after filtering for 3. No availability search, reservation or payment was submitted.
+
+The hosted preview showed one listing with two gallery images, a punctuation-only description and no example rate. Verify the intended inventory, final description, room counts and rates with the operator. Both domain entries were waiting for DNS. The database recovery screen showed three days of point-in-time recovery. The disk showed daily snapshots through 24 December with seven-day retention. No restore was performed.
+
+After updating the operator script, 51 local unit tests passed including 22 release checks. TypeScript, targeted lint and 15 isolated CMS browser cases passed across desktop, tablet and phone profiles. The Windows test server was stopped at teardown after all 15 cases completed. Only local synthetic content was used for browser automation of edits. No public release command was executed.
+
 ## Homepage cover and operator notice | 24 December 2026
 
 **Local PASS 9/10. Public release pending.** The default homepage now shows the first approved cover from a published, non-fixture listing in CMS order and links to that listing. No cover means no promotional panel. A custom CMS homepage still takes precedence. The operator-approved imprint was published via Payload on protected staging and checked via the footer. Its contents stay in the CMS.

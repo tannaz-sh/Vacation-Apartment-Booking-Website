@@ -2,6 +2,8 @@
 
 ## Homepage cover and imprint | 24 December 2026
 
+Run the isolated CMS browser suite for the cover, link target, first image load and horizontal overflow in all three browser profiles. The operator tests use mocked responses. Verify that the release check accepts a section-only imprint and stops before writes for a missing or punctuation-only description. Verify real DNS and privacy publication separately.
+
 Run the production build and the CMS integration suite against disposable PostgreSQL. Verify that a draft supplies no cover, an unapproved first photo is skipped, the approved image and link match the same apartment, the preparation message disappears and revocation removes the cover on the next request. Check the protected site at desktop and mobile widths. Follow the footer to the published imprint and compare the rendered lines to the operator's approved copy. Check that the missing privacy statement still prevents publication.
 
 ## Large apartment photos | 20 December 2026

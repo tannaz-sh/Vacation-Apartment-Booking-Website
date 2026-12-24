@@ -5,8 +5,8 @@ import { release } from '../scripts/winterberg-release.mjs';
 const preview = 'https://rf-sauerland-form-test-cjwe.onrender.com';
 const apex = 'https://designapartments-winterberg.de';
 const service = 'srv-dc7k2cp7lnhs73c0o7ng';
-const commit = { id: '9387fe40480457daffc2df3b1c6e8995b427e783' };
-const unit = { _status: 'published', title: 'Talblick', slug: 'talblick', smoobuApartmentId: '512345' };
+const commit = { id: '3259122ff349d46db0f34fc1759cf858c8b5881e' };
+const unit = { _status: 'published', title: 'Talblick', description: 'Südseite mit Balkon.', slug: 'talblick', smoobuApartmentId: '512345' };
 const publish = ['--publish-approved', unit.smoobuApartmentId];
 const protectedEnv = { SITE_URL: preview, SITE_INDEXABLE: 'false', STAGING_MODE: 'true' };
 
@@ -78,7 +78,9 @@ function fixture(options = {}) {
 }
 
 test('check is read only and approval is explicit', async () => {
-  const f = fixture();
+  const f = fixture({
+    '/impressum': '<article class="editorial-content"><h1>Impressum</h1><section><p class="preserve-lines">Example</p></section></article>',
+  });
   await f.run(['--check', '512345']);
   for (const args of [[], ['--publish'], ['--publish-approved'], [...publish, '512345']]) {
     await assert.rejects(f.run(args));
@@ -97,6 +99,8 @@ for (const [label, options] of Object.entries({
   'empty inventory': { units: [] },
   'partial inventory': { more: true },
   'withdrawn listing': { units: [{ ...unit, _status: 'draft' }] },
+  'missing description': { units: [{ ...unit, description: undefined }] },
+  'punctuation-only description': { units: [{ ...unit, description: ' /// ' }] },
   'wrong ID': { units: [{ ...unit, smoobuApartmentId: '512344' }] },
   'disabled booking shell': { booking: 'Online-Buchung derzeit nicht verfügbar' },
   'reused ID': { units: [unit, { ...unit, slug: 'berg' }] },
