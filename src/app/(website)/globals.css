@@ -126,6 +126,11 @@
 .photo-strip button[aria-current="true"]{border-color:var(--pine)}
 .photo-strip button:focus-visible{outline-offset:-4px}
 .photo-strip img{width:100%;height:56px;object-fit:cover;border-radius:6px}
+.feature-photo{position:relative;margin:0;min-height:clamp(240px,32vw,420px)}
+.feature-photo figcaption{position:absolute;bottom:0;right:0;max-width:100%;padding:5px 12px;color:white;background:#14291dd9;font-size:.8rem;overflow-wrap:anywhere}
+.feature-copy{align-self:center;min-width:0;overflow-wrap:anywhere}
+.feature-links{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.feature-links a:not(.button){text-decoration:underline;text-underline-offset:4px}
 @media(max-width:800px){
   .rental-grid,.rental-detail{grid-template-columns:minmax(0,1fr);gap:20px}
   .rental-booking-end{align-items:stretch;flex-direction:column}

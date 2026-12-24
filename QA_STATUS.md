@@ -1,4 +1,10 @@
-# QA status - 20 December 2026
+# QA status - 24 December 2026
+
+## Homepage cover and operator notice | 24 December 2026
+
+**Local PASS 9/10. Public release pending.** The default homepage now shows the first approved cover from a published, non-fixture listing in CMS order and links to that listing. No cover means no promotional panel. A custom CMS homepage still takes precedence. The operator-approved imprint was published via Payload on protected staging and checked via the footer. Its contents stay in the CMS.
+
+The local production build with TypeScript, targeted ESLint, 49 unit tests and the isolated PostgreSQL suite passed. The suite covered 16 bootstrap, 47 content/mail, 41 media and 37 CMS checks plus publication integration. The first dependency copy was incomplete. A clean copy matching the lockfile built successfully. Only the disposable Windows test copy used a fixed tsx temporary-directory label because the OS account lookup failed. No real mail or booking was submitted.
 
 ## Large apartment photos | 20 December 2026
 

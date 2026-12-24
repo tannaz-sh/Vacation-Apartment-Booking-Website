@@ -72,6 +72,12 @@ export async function checkMediaHTTP(payload: Payload, origin: string, cookie: s
     const persisted = await (await request(`apartments/${apartmentId}?draft=true&depth=0`)).json();
     verify(persisted.gallery?.[0]?.image === image.id && persisted.gallery?.[1]?.image === publicImage.id, 'Both image assignments must persist.');
     verify([401, 403, 404].includes((await fetch(`${origin}/api/cms/apartments/${apartmentId}`)).status), 'Draft apartment must not be public.');
+    const home = async () => {
+      const response = await fetch(origin + '/');
+      if (!response.ok) throw new Error('Homepage request failed');
+      return response.text();
+    };
+    verify(!(await home()).includes(publicPath), 'A draft cannot supply the homepage cover.');
     const publish = await request(`apartments/${apartmentId}?draft=false`, { method: 'PATCH', body: form({ ...data, _status: 'published' }) });
     verify(publish.ok && (await publish.json()).doc._status === 'published', 'Apartment must publish through multipart HTTP.');
     const page = await fetch(`${origin}/ferienwohnungen/${data.slug}`);
@@ -79,6 +85,11 @@ export async function checkMediaHTTP(payload: Payload, origin: string, cookie: s
     verify(page.ok && html.includes(publicData.alt) && html.includes(publicPath) && html.includes('Original test caption'), 'Public apartment must render the approved image and caption.');
     verify(!html.includes(privateData.alt) && !html.includes(imagePath), 'Unapproved supplied image must stay out of the public page.');
     verify(!html.includes('Nächstes Foto'), 'One approved image must have no carousel controls.');
+    const featured = await home();
+    verify(featured.includes(publicPath) && featured.includes(publicData.alt) &&
+      featured.includes(`href="/ferienwohnungen/${data.slug}"`), 'The homepage links the first approved cover to its own apartment.');
+    verify(!featured.includes(imagePath) && !featured.includes(privateData.alt) &&
+      !featured.includes('werden gerade für Sie vorbereitet'), 'The homepage omits private photos and stale preview copy.');
     // Exercise the real Next proxy and Payload parser, including multipart overhead.
     // Pad the generated PNG after its end marker to control the exact file length.
     const maxBytes = 25 * 1024 * 1024;
@@ -117,6 +128,7 @@ export async function checkMediaHTTP(payload: Payload, origin: string, cookie: s
     verify((await request(`media/${publicImage.id}`, { method: 'PATCH', body: form({ approved: false }) })).ok, 'Approval can be revoked.');
     verify([401, 403, 404].includes((await fetch(`${origin}${publicPath}`)).status), 'Revoked file must be denied immediately.');
     verify(!(await (await fetch(`${origin}/ferienwohnungen/${data.slug}`)).text()).includes(publicPath), 'Revoked image must disappear from the rendered gallery.');
+    verify(!(await home()).includes(publicPath), 'Revocation also removes the homepage cover without rebuilding.');
     console.log(`Media HTTP integration: ${checks} checks passed; ${supplied ? 'user-supplied image' : 'generated fixture'} uploaded, decoded and assigned; no customer records changed.`);
   } finally {
     if (apartmentId) await payload.delete({ collection: 'apartments', id: apartmentId, overrideAccess: true });

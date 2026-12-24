@@ -1,5 +1,9 @@
 # Test plan and evidence
 
+## Homepage cover and imprint | 24 December 2026
+
+Run the production build and the CMS integration suite against disposable PostgreSQL. Verify that a draft supplies no cover, an unapproved first photo is skipped, the approved image and link match the same apartment, the preparation message disappears and revocation removes the cover on the next request. Check the protected site at desktop and mobile widths. Follow the footer to the published imprint and compare the rendered lines to the operator's approved copy. Check that the missing privacy statement still prevents publication.
+
 ## Large apartment photos | 20 December 2026
 
 Run the production build and `pnpm test:cms` against the disposable local PostgreSQL database. The media HTTP test posts a synthetic PNG padded to exactly 25 MiB through the actual proxy and verifies WebP conversion, resizing, thumbnail generation and gallery assignment. Check that both a file one byte over the limit and a 27 MiB file receive HTTP 413 with a German 25 MB hint. Preserve the existing access, approval and withdrawal checks.

@@ -1,5 +1,9 @@
 # Deployment, recovery, and release prerequisites
 
+## Default homepage | 24 December 2026
+
+The existing CMS order determines the first published apartment with an approved photo. The default homepage uses its first approved photo, alternative text and optional credit. Changing the gallery or revoking a photo in Payload updates this panel without a deploy. A published custom home page continues to replace the default content. Manage the imprint and privacy statement separately under **Seitentexte**. Keep the staging password in place while reviewing them.
+
 ## Content responsibility | 18 December 2026
 
 Finn manages both real properties, images, descriptions and operator choices directly. The developer prepares the integration, demonstrates it and installs the approved imprint and privacy policy. Requests for the operator to provide inventory for data entry below are superseded. Do not populate real listings, share credentials or make test transactions during the developer handover.
